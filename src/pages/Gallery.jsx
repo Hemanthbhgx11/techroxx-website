@@ -206,7 +206,7 @@ const Gallery = () => {
                                                 height: '38px', 
                                                 borderRadius: '6px', 
                                                 overflow: 'hidden', 
-                                                border: idx === activeImageIndex ? '2px solid var(--primary-brand)' : '1px solid rgba(234, 88, 12, 0.12)', 
+                                                border: idx === activeImageIndex ? '2px solid var(--primary-brand)' : '1px solid rgba(201, 182, 192, 0.4)', 
                                                 opacity: idx === activeImageIndex ? 1 : 0.4, 
                                                 cursor: 'pointer',
                                                 transition: 'all 0.3s',
@@ -268,10 +268,10 @@ const Gallery = () => {
                                     fontSize: '0.9rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
-                                    background: activeFilter === cat ? 'linear-gradient(135deg, var(--primary-brand), var(--primary-brand))' : 'var(--bg-panel)',
+                                    background: activeFilter === cat ? 'linear-gradient(135deg, var(--primary-brand), var(--primary-brand-hover))' : 'var(--bg-panel)',
                                     color: activeFilter === cat ? 'white' : 'var(--text-muted)',
-                                    border: '1px solid rgba(234, 88, 12, 0.08)',
-                                    boxShadow: activeFilter === cat ? '0 4px 15px rgba(234, 88, 12, 0.3)' : 'none'
+                                    border: activeFilter === cat ? '1px solid var(--accent-rose)' : '1px solid rgba(201, 182, 192, 0.4)',
+                                    boxShadow: activeFilter === cat ? '0 4px 15px rgba(59, 16, 33, 0.35)' : 'none'
                                 }}
                             >
                                 {getCategoryLabel(cat)}
@@ -287,7 +287,7 @@ const Gallery = () => {
                             ))}
                         </div>
                     ) : filteredGroups.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '50px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(234, 88, 12, 0.1)' }}>
+                        <div className="glass-panel" style={{ padding: '50px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(201, 182, 192, 0.3)' }}>
                             <i className="fas fa-images" style={{ fontSize: '2.5rem', color: 'var(--text-muted)', marginBottom: '15px' }}></i>
                             <h4 style={{ color: 'var(--text-main)', fontWeight: 700 }}>No gallery assets found</h4>
                             <p style={{ color: 'var(--text-muted)', maxWidth: '400px', margin: '8px auto 0' }}>We are currently updating our database catalog. Check back soon for beautiful tech showcases!</p>
@@ -456,7 +456,7 @@ const Gallery = () => {
                                     <h4 style={{ fontSize: '1.05rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, margin: '0 0 8px', textDecoration: 'none' }}>{post.title}</h4>
                                     <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{post.desc}</p>
                                 </div>
-                                <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--secondary-orange)', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary-brand)', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                     View on Instagram <i className="fas fa-external-link-alt" style={{ fontSize: '0.75rem' }}></i>
                                 </div>
                             </a>

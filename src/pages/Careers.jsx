@@ -925,7 +925,7 @@ const Careers = () => {
                 <div className="intern-profile-inner">
                     <button 
                         onClick={() => navigate('/careers')} 
-                        className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[var(--surface-primary)] hover:bg-[#ea580c] text-[var(--text-main)] hover:text-white font-bold rounded-full border border-[var(--border)] hover:border-[#ea580c] transition-all duration-300 hover:-translate-x-1 hover:shadow-lg hover:shadow-red-500/25 cursor-pointer mb-5 text-sm shadow-sm"
+                        className="inline-flex items-center gap-2.5 px-5 py-2.5 bg-[var(--surface-primary)] hover:bg-[#3B1021] text-[var(--text-main)] hover:text-white font-bold rounded-full border border-[var(--border)] hover:border-[#3B1021] transition-all duration-300 hover:-translate-x-1 hover:shadow-lg hover:shadow-red-500/25 cursor-pointer mb-5 text-sm shadow-sm"
                     >
                         <i className="fas fa-arrow-left"></i> Back to Intern Directory
                     </button>
@@ -935,7 +935,7 @@ const Careers = () => {
                             
                             <div className="profile-card-grid" style={{ display: 'contents' }}>
                             <div className="profile-card-image-panel">
-                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(234,88,12,0.1) 0%, rgba(100,116,139,0.1) 100%)', zIndex: 0 }}></div>
+                                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(59,16,33,0.06) 0%, rgba(201,182,192,0.1) 100%)', zIndex: 0 }}></div>
                                 {hasImage ? (
                                     <div style={{ width: '100%', height: '100%', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                                         <img src={imageUrl} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(20px)', opacity: 0.3, transform: 'scale(1.1)', pointerEvents: 'none' }} />
@@ -947,9 +947,9 @@ const Careers = () => {
                             </div>
 
                             <div className="profile-card-info-panel">
-                                <span style={{ display: 'inline-block', alignSelf: 'flex-start', background: 'rgba(234,88,12,0.08)', color: 'var(--primary-brand)', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '5px 14px', borderRadius: '999px', marginBottom: '12px' }}>Active Intern</span>
+                                <span style={{ display: 'inline-block', alignSelf: 'flex-start', background: 'rgba(59,16,33,0.08)', color: 'var(--primary-brand)', fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', padding: '5px 14px', borderRadius: '999px', marginBottom: '12px' }}>Active Intern</span>
                                 
-                                <h1 style={{ fontSize: 'clamp(1.1rem, 4vw, 1.5rem)', fontWeight: 900, background: 'linear-gradient(135deg, rgba(234,88,12,0.1) 0%, rgba(234,88,12,0.03) 100%)', border: '1px solid rgba(234,88,12,0.2)', borderLeft: '4px solid var(--primary-brand)', padding: '12px 16px', borderRadius: '12px', marginBottom: '10px', lineHeight: 1.3 }}>
+                                <h1 style={{ fontSize: 'clamp(1.1rem, 4vw, 1.5rem)', fontWeight: 900, background: 'linear-gradient(135deg, rgba(59,16,33,0.06) 0%, rgba(201,182,192,0.05) 100%)', border: '1px solid rgba(201,182,192,0.4)', borderLeft: '4px solid var(--primary-brand)', padding: '12px 16px', borderRadius: '12px', marginBottom: '10px', lineHeight: 1.3 }}>
                                     <span style={{ color: 'var(--text-main)' }}>{intern.name}</span>
                                 </h1>
                                 <h2 style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--color-cse)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>{intern.role}</h2>
@@ -985,7 +985,7 @@ const Careers = () => {
                                                 <i className={`fas ${icon}`} style={{ color: 'var(--primary-brand)' }}></i>
                                                 <span className="hidden sm:inline">{label}:</span>
                                             </span>
-                                            <span style={{ background: 'rgba(234,88,12,0.08)', color: 'var(--primary-brand)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700, fontSize: '0.68rem', textAlign: 'right', wordBreak: 'break-all' }}>{value}</span>
+                                            <span style={{ background: 'rgba(59,16,33,0.08)', color: 'var(--primary-brand)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700, fontSize: '0.68rem', textAlign: 'right', wordBreak: 'break-all' }}>{value}</span>
                                         </div>
                                     ))}
                                     {intern.university && (
@@ -993,7 +993,7 @@ const Careers = () => {
                                             <span style={{ color: 'var(--text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
                                                 <i className="fas fa-graduation-cap" style={{ color: 'var(--primary-brand)' }}></i> College:
                                             </span>
-                                            <span style={{ background: 'rgba(234,88,12,0.08)', color: 'var(--primary-brand)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700, fontSize: '0.68rem', textAlign: 'right' }}>{intern.university}</span>
+                                            <span style={{ background: 'rgba(59,16,33,0.08)', color: 'var(--primary-brand)', padding: '3px 8px', borderRadius: '6px', fontWeight: 700, fontSize: '0.68rem', textAlign: 'right' }}>{intern.university}</span>
                                         </div>
                                     )}
                                 </div>
@@ -1039,7 +1039,7 @@ const Careers = () => {
                         {/* 1. Modal Pinned Header */}
                         <div className="modal-header">
                             <div>
-                                <span className="modal-badge-role" style={{ display: 'inline-block', background: 'rgba(234, 88, 12, 0.08)', color: 'var(--primary-brand)', padding: '4px 12px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
+                                <span className="modal-badge-role" style={{ display: 'inline-block', background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', padding: '4px 12px', borderRadius: '20px', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>
                                     {showApplyForm ? 'Quick Application' : 'Internship Track Offer'}
                                 </span>
                                 <h2 style={{ color: 'var(--text-main)', fontSize: '1.6rem', fontWeight: 800, margin: '0 0 5px 0', fontFamily: 'var(--font-head)', lineHeight: 1.2 }}>

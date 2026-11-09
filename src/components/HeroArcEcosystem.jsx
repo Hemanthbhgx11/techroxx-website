@@ -74,7 +74,7 @@ export const ECOSYSTEM_NODES = [
     name: 'SERVICES',
     shortLabel: 'Enterprise & R&D',
     iconName: 'Settings',
-    color: '#ff6200',
+    color: '#521830',
     accentColor: '#ff8a00',
     tagline: 'Custom Software, AI Integration & Digital Transformation',
     description: 'We empower enterprises and high-growth startups with battle-tested engineering, scalable cloud infrastructure, and frontier AI research solutions tailored to modern industry demands.',
@@ -120,7 +120,7 @@ export const ECOSYSTEM_NODES = [
     name: 'CAREERS',
     shortLabel: 'Talent & Hiring',
     iconName: 'Briefcase',
-    color: '#ff5500',
+    color: '#3B1021',
     accentColor: '#ff3700',
     tagline: 'Direct Pipeline to High-Impact Tech Roles & Internships',
     description: 'Connect directly with top tech companies, venture-backed startups, and innovation labs seeking passionate developers, data scientists, and creative technologists.',
@@ -220,14 +220,14 @@ export const CosmicSmokeCanvas = () => {
         className="absolute inset-0 w-full h-full transition-opacity duration-500"
         style={{
           background: isLight ? `
-            radial-gradient(ellipse 85% 70% at 50% 100%, rgba(234, 88, 12, 0.16) 0%, rgba(147, 51, 234, 0.1) 45%, transparent 80%),
+            radial-gradient(ellipse 85% 70% at 50% 100%, rgba(59, 16, 33, 0.16) 0%, rgba(147, 51, 234, 0.1) 45%, transparent 80%),
             radial-gradient(circle 600px at 15% 95%, rgba(249, 115, 22, 0.2), transparent 70%),
             radial-gradient(circle 700px at 5% 80%, rgba(251, 146, 60, 0.15), transparent 60%),
             radial-gradient(circle 600px at 85% 95%, rgba(168, 85, 247, 0.18), transparent 70%),
             radial-gradient(circle 700px at 95% 80%, rgba(99, 102, 241, 0.15), transparent 60%),
             radial-gradient(ellipse 90% 70% at 50% 50%, #ffffff 0%, #f1f5f9 100%)
           ` : `
-            radial-gradient(ellipse 85% 70% at 50% 100%, rgba(255, 85, 0, 0.45) 0%, rgba(147, 51, 234, 0.35) 45%, transparent 80%),
+            radial-gradient(ellipse 85% 70% at 50% 100%, rgba(59, 16, 33, 0.45) 0%, rgba(147, 51, 234, 0.35) 45%, transparent 80%),
             radial-gradient(circle 600px at 15% 95%, rgba(255, 68, 0, 0.65), transparent 70%),
             radial-gradient(circle 700px at 5% 80%, rgba(255, 110, 0, 0.5), transparent 60%),
             radial-gradient(circle 600px at 85% 95%, rgba(168, 85, 247, 0.6), transparent 70%),
@@ -253,10 +253,10 @@ export const CosmicSmokeCanvas = () => {
         }}
       />
       {/* VIBRANT BOTTOM COSMIC SMOKE GLOW ORBS */}
-      <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${isLight ? 'bg-[#ea580c]/15' : 'bg-[#F2630A]/30'}`} />
+      <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-64 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${isLight ? 'bg-[#3B1021]/15' : 'bg-[#521830]/30'}`} />
       <div className={`absolute bottom-2 left-1/4 -translate-x-1/2 w-96 h-48 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${isLight ? 'bg-[#7C3AED]/10' : 'bg-[#7C3AED]/20'}`} />
       <div className={`absolute bottom-2 right-1/4 translate-x-1/2 w-96 h-48 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${isLight ? 'bg-[#7C3AED]/10' : 'bg-[#7C3AED]/20'}`} />
-      <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full blur-xs pointer-events-none ${isLight ? 'bg-[#ea580c]' : 'bg-white'}`} />
+      <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full blur-xs pointer-events-none ${isLight ? 'bg-[#3B1021]' : 'bg-white'}`} />
     </div>
   );
 };
@@ -274,12 +274,12 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           --bg-surface: #0c0e17;
           --bg-elevated: #131724;
           --border-subtle: rgba(255, 255, 255, 0.08);
-          --border-accent: rgba(212, 71, 6, 0.4);
+          --border-accent: rgba(59, 16, 33, 0.4);
           --text-primary: #F1F3F9;
           --text-secondary: #94A0B8;
           --text-muted: #4F596F;
-          --c-orange: #D44706;
-          --c-orange-bright: #FF7833;
+          --c-orange: #3B1021;
+          --c-orange-bright: #C9B6C0;
           --c-purple: #8B5CF6;
           --c-gold: #FBBF24;
           --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -292,7 +292,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           --bg-surface: #F1F5F9;
           --bg-elevated: #E2E8F0;
           --border-subtle: rgba(15, 23, 42, 0.1);
-          --border-accent: rgba(212, 71, 6, 0.5);
+          --border-accent: rgba(59, 16, 33, 0.5);
           --text-primary: #0F172A;
           --text-secondary: #475569;
           --text-muted: #64748B;
@@ -315,9 +315,9 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           position: absolute;
           inset: 0;
           background:
-            radial-gradient(circle at 50% 30%, rgba(212, 71, 6, 0.12), transparent 50%),
+            radial-gradient(circle at 50% 30%, rgba(59, 16, 33, 0.12), transparent 50%),
             radial-gradient(circle at 20% 70%, rgba(139, 92, 246, 0.08), transparent 40%),
-            radial-gradient(circle at 80% 60%, rgba(212, 71, 6, 0.06), transparent 45%);
+            radial-gradient(circle at 80% 60%, rgba(59, 16, 33, 0.06), transparent 45%);
           pointer-events: none;
         }
 
@@ -484,15 +484,15 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
 
         /* TECH: Solid Vibrant Orange (NO GRADIENT) with Ambient Backlight */
         .hero-brand-tech {
-          color: #FF5500 !important;
+          color: #3B1021 !important;
           font-size: inherit !important;
           font-weight: 900 !important;
           line-height: inherit !important;
           background: none !important;
-          -webkit-text-fill-color: #FF5500 !important;
+          -webkit-text-fill-color: #3B1021 !important;
           display: inline-block !important;
           letter-spacing: -0.025em !important;
-          text-shadow: 0 0 38px rgba(255, 85, 0, 0.45), 0 2px 10px rgba(255, 85, 0, 0.3) !important;
+          text-shadow: 0 0 38px rgba(59, 16, 33, 0.45), 0 2px 10px rgba(59, 16, 33, 0.3) !important;
           transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -540,7 +540,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           justify-content: center;
           padding: 0.48rem 2.2rem;
           border-radius: 9999px;
-          background: linear-gradient(135deg, #FF4500 0%, #FF5A00 45%, #FF7700 100%);
+          background: linear-gradient(135deg, #3B1021 0%, #FF5A00 45%, #FF7700 100%);
           color: #FFFFFF !important;
           font-family: var(--font-heading), sans-serif;
           font-weight: 800;
@@ -550,7 +550,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           text-transform: uppercase;
           border: none;
           cursor: pointer;
-          box-shadow: 0 6px 24px rgba(255, 85, 0, 0.45), 0 0 35px rgba(255, 85, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+          box-shadow: 0 6px 24px rgba(59, 16, 33, 0.45), 0 0 35px rgba(59, 16, 33, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4);
           transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
           margin: 0 !important;
           user-select: none;
@@ -559,7 +559,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
 
         .hero-ecosystem-pill:hover {
           transform: translateY(-2px) scale(1.05);
-          box-shadow: 0 10px 32px rgba(255, 85, 0, 0.62), 0 0 45px rgba(255, 85, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+          box-shadow: 0 10px 32px rgba(59, 16, 33, 0.62), 0 0 45px rgba(59, 16, 33, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.5);
           color: #FFFFFF !important;
         }
 
@@ -582,9 +582,9 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
         }
 
         .hero-subtitle-highlight {
-          color: #FF5500;
+          color: #3B1021;
           font-weight: 800;
-          text-shadow: 0 0 20px rgba(255, 85, 0, 0.4);
+          text-shadow: 0 0 20px rgba(59, 16, 33, 0.4);
         }
 
         /* Motto: LEARN • BUILD • INNOVATE (No Pill Container, Aesthetic Spacing) */
@@ -615,14 +615,14 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
         }
 
         .motto-word:hover {
-          color: #FF5500;
-          text-shadow: 0 0 16px rgba(255, 85, 0, 0.55);
+          color: #3B1021;
+          text-shadow: 0 0 16px rgba(59, 16, 33, 0.55);
         }
 
         .motto-diamond {
-          color: #FF5500;
+          color: #3B1021;
           font-size: 0.8em;
-          filter: drop-shadow(0 0 8px rgba(255, 85, 0, 0.85));
+          filter: drop-shadow(0 0 8px rgba(59, 16, 33, 0.85));
         }
 
         /* Narrative Paragraph */
@@ -654,7 +654,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           align-items: center;
           gap: 0.65rem;
           padding: 0.9rem 2.2rem;
-          background: linear-gradient(135deg, #FF4500 0%, #FF6000 50%, #FF7A29 100%);
+          background: linear-gradient(135deg, #3B1021 0%, #521830 50%, #C9B6C0 100%);
           color: #FFFFFF !important;
           border-radius: 12px;
           font-weight: 700;
@@ -662,7 +662,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
           letter-spacing: 0.02em;
           text-decoration: none;
           transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-          box-shadow: 0 4px 22px rgba(255, 85, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+          box-shadow: 0 4px 22px rgba(59, 16, 33, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
           cursor: pointer;
           border: none;
           position: relative;
@@ -671,7 +671,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
 
         .btn-primary:hover {
           transform: translateY(-2px) scale(1.02);
-          box-shadow: 0 8px 32px rgba(255, 85, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+          box-shadow: 0 8px 32px rgba(59, 16, 33, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.4);
           color: #FFFFFF !important;
         }
 
@@ -695,11 +695,11 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
         }
 
         .btn-secondary:hover {
-          border-color: rgba(255, 85, 0, 0.6);
+          border-color: rgba(59, 16, 33, 0.6);
           background: var(--bg-elevated);
           transform: translateY(-2px);
           color: var(--text-primary) !important;
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 0 15px rgba(255, 85, 0, 0.15);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12), 0 0 15px rgba(59, 16, 33, 0.15);
         }
 
         /* Desktop Floating Symmetrical Orbit Nodes */
@@ -855,24 +855,24 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
       <svg className="trajectory-art" viewBox="0 0 1000 560" aria-hidden="true">
         <defs>
           <linearGradient id="trajectory-fill" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D44706" stopOpacity="0.8" />
-            <stop offset="25%" stopColor="#FF7833" stopOpacity="0.95" />
+            <stop offset="0%" stopColor="#3B1021" stopOpacity="0.8" />
+            <stop offset="25%" stopColor="#C9B6C0" stopOpacity="0.95" />
             <stop offset="50%" stopColor="#FFA028" stopOpacity="1" />
-            <stop offset="75%" stopColor="#FF7833" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#D44706" stopOpacity="0.8" />
+            <stop offset="75%" stopColor="#C9B6C0" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#3B1021" stopOpacity="0.8" />
           </linearGradient>
 
           <linearGradient id="trajectory-line" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D44706" stopOpacity="0.7" />
-            <stop offset="35%" stopColor="#FF7833" />
+            <stop offset="0%" stopColor="#3B1021" stopOpacity="0.7" />
+            <stop offset="35%" stopColor="#C9B6C0" />
             <stop offset="50%" stopColor="#FBBF24" />
-            <stop offset="65%" stopColor="#FF7833" />
+            <stop offset="65%" stopColor="#C9B6C0" />
             <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.7" />
           </linearGradient>
 
           <linearGradient id="arrow-shaft-grad" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#D44706" stopOpacity="0.15" />
-            <stop offset="50%" stopColor="#FF7833" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="#3B1021" stopOpacity="0.15" />
+            <stop offset="50%" stopColor="#C9B6C0" stopOpacity="0.8" />
             <stop offset="100%" stopColor="#FBBF24" stopOpacity="1" />
           </linearGradient>
 
@@ -906,7 +906,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
         {/* DISTINCT ARROWHEAD AS BEFORE (POINTING UPWARDS AT THE APEX) */}
         <polygon
           points="500,80 487,118 496,113 498,122 502,122 504,113 513,118"
-          fill="#FF7833"
+          fill="#C9B6C0"
           stroke="#FBBF24"
           strokeWidth="1.5"
           filter="url(#arc-glow)"
@@ -914,7 +914,7 @@ export const HeroArcEcosystem = ({ onSelectNode, onExploreEcosystem, activeNodeI
 
         {/* APEX GLOW & PULSE */}
         <circle cx="500" cy="80" r="4.5" fill="#FBBF24" />
-        <circle cx="500" cy="80" r="14" fill="#FF7833" opacity="0.35" className="pulse-dot" />
+        <circle cx="500" cy="80" r="14" fill="#C9B6C0" opacity="0.35" className="pulse-dot" />
       </svg>
 
 
@@ -982,7 +982,7 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#090c16] border border-[#ff6200]/40 p-6 sm:p-8 text-white">
+      <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#090c16] border border-[#521830]/40 p-6 sm:p-8 text-white">
         <button onClick={onClose} className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white flex items-center justify-center">
           <Icon name="X" className="w-5 h-5" />
         </button>
@@ -991,7 +991,7 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
             <Icon name="Sparkles" className="w-7 h-7" />
           </div>
           <div>
-            <span className="text-xs font-mono-tech uppercase tracking-widest text-[#ff8800]">{node.shortLabel}</span>
+            <span className="text-xs font-mono-tech uppercase tracking-widest text-[#C9B6C0]">{node.shortLabel}</span>
             <h2 className="text-2xl sm:text-3xl font-heading font-extrabold text-white mt-0.5">{node.name}</h2>
             <p className="text-sm text-gray-300">{node.tagline}</p>
           </div>
@@ -1015,7 +1015,7 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
           <div className="grid sm:grid-cols-2 gap-2.5">
             {node.highlights.map((item, idx) => (
               <div key={idx} className="flex items-start gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-gray-200">
-                <Icon name="CheckCircle2" className="w-4 h-4 shrink-0 mt-0.5 text-[#ff6200]" />
+                <Icon name="CheckCircle2" className="w-4 h-4 shrink-0 mt-0.5 text-[#521830]" />
                 <span>{item}</span>
               </div>
             ))}
@@ -1024,7 +1024,7 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
 
         <div className="mt-8 pt-6 border-t border-white/10">
           {formSubmitted ? (
-            <div className="p-6 rounded-xl bg-[#ff5500]/10 border border-[#ff5500]/40 text-center">
+            <div className="p-6 rounded-xl bg-[#3B1021]/10 border border-[#3B1021]/40 text-center">
               <h4 className="font-heading font-bold text-lg text-white">Application Received!</h4>
               <p className="text-xs text-gray-300 mt-1">Our coordinator will contact you at <span className="text-[#ffaa33]">{formData.email}</span>.</p>
             </div>
@@ -1035,8 +1035,8 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
                 <span>{node.actionLabel}</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Full Name" className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 text-xs text-white focus:border-[#ff6200] focus:outline-none" />
-                <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="Email Address" className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 text-xs text-white focus:border-[#ff6200] focus:outline-none" />
+                <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Full Name" className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 text-xs text-white focus:border-[#521830] focus:outline-none" />
+                <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="Email Address" className="w-full px-3.5 py-2.5 rounded-lg bg-black/60 border border-white/10 text-xs text-white focus:border-[#521830] focus:outline-none" />
               </div>
               <div className="flex justify-between items-center gap-3 pt-2">
                 {node.path && onNavigate ? (
@@ -1047,7 +1047,7 @@ export const EcosystemDetailModal = ({ node, onClose, onNavigate }) => {
                 ) : <div />}
                 <div className="flex gap-2">
                   <button type="button" onClick={onClose} className="px-4 py-2 text-xs text-gray-400 hover:text-white">Cancel</button>
-                  <button type="submit" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#ff5500] hover:bg-[#ff6600] text-white text-xs font-bold shadow-[0_0_20px_rgba(255,85,0,0.5)]">
+                  <button type="submit" className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#3B1021] hover:bg-[#521830] text-white text-xs font-bold shadow-[0_0_20px_rgba(59, 16, 33,0.5)]">
                     <span>Submit Inquiry</span>
                     <Icon name="Send" className="w-3.5 h-3.5" />
                   </button>
@@ -1083,16 +1083,16 @@ export const EcosystemOverviewDrawer = ({ isOpen, onClose, onSelectNode }) => {
   if (!isOpen) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
-      <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#090c17] border border-[#ff6200]/40 text-white p-6 sm:p-10">
+      <div className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#090c17] border border-[#521830]/40 text-white p-6 sm:p-10">
         <button onClick={onClose} className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white flex items-center justify-center">
           <Icon name="X" className="w-5 h-5" />
         </button>
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff5500]/10 border border-[#ff5500]/30 text-[#ff8800] text-xs font-mono-tech font-bold uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#3B1021]/10 border border-[#3B1021]/30 text-[#C9B6C0] text-xs font-mono-tech font-bold uppercase mb-3">
             <Icon name="Sparkles" className="w-3.5 h-3.5" />
             <span>THE TECH ROXX BLUEPRINT</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight">Bridging Academics to <span className="text-[#ff6200]">Industry</span></h2>
+          <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight">Bridging Academics to <span className="text-[#521830]">Industry</span></h2>
           <p className="mt-3 text-sm sm:text-base text-gray-300">TECH ROXX unifies talent, mentorship, and commercial deployments into an interactive loop.</p>
         </div>
 
@@ -1103,7 +1103,7 @@ export const EcosystemOverviewDrawer = ({ isOpen, onClose, onSelectNode }) => {
             <h3 className="text-xl font-heading font-bold mt-1">Academics & Talent</h3>
             <p className="text-xs text-gray-300 mt-2">60+ partner universities engaged in verified project labs and AI masterclasses.</p>
           </div>
-          <div className="p-6 rounded-2xl bg-gradient-to-b from-[#ff5500]/15 to-transparent border border-[#ff6200]/50">
+          <div className="p-6 rounded-2xl bg-gradient-to-b from-[#3B1021]/15 to-transparent border border-[#521830]/50">
             <Icon name="Cpu" className="w-6 h-6 text-[#ff9900] mb-4" />
             <span className="text-xs font-mono-tech text-[#ffaa44] uppercase">Phase 02</span>
             <h3 className="text-xl font-heading font-bold mt-1">Real-World Sprints</h3>
@@ -1121,9 +1121,9 @@ export const EcosystemOverviewDrawer = ({ isOpen, onClose, onSelectNode }) => {
           <h3 className="text-xs font-mono-tech uppercase text-gray-400 font-bold mb-4">Explore All 5 Dedicated Tracks</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {ECOSYSTEM_NODES.map((node) => (
-              <button key={node.id} onClick={() => { onClose(); onSelectNode(node); }} className="p-4 rounded-xl bg-black/40 border border-white/10 hover:border-[#ff6200] text-left transition-all">
+              <button key={node.id} onClick={() => { onClose(); onSelectNode(node); }} className="p-4 rounded-xl bg-black/40 border border-white/10 hover:border-[#521830] text-left transition-all">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono-tech text-[#ff8800] font-bold">{node.name}</span>
+                  <span className="text-xs font-mono-tech text-[#C9B6C0] font-bold">{node.name}</span>
                   <Icon name="ArrowRight" className="w-3.5 h-3.5 text-gray-400" />
                 </div>
                 <p className="text-xs text-gray-300 mt-2 font-medium">{node.shortLabel}</p>

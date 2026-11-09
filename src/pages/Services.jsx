@@ -76,8 +76,8 @@ const Services = () => {
                             {[1, 2, 3].map(i => (
                                 <div key={i} className="glass-panel" style={{ height: '180px', padding: '30px', position: 'relative', overflow: 'hidden' }}>
                                     <div className="skeleton-pulse" style={{ height: '30px', width: '60%', backgroundColor: 'rgba(139, 92, 246, 0.1)', borderRadius: '4px', marginBottom: '15px' }}></div>
-                                    <div className="skeleton-pulse" style={{ height: '15px', width: '90%', backgroundColor: 'rgba(234, 88, 12, 0.1)', borderRadius: '4px', marginBottom: '10px' }}></div>
-                                    <div className="skeleton-pulse" style={{ height: '15px', width: '80%', backgroundColor: 'rgba(234, 88, 12, 0.1)', borderRadius: '4px' }}></div>
+                                    <div className="skeleton-pulse" style={{ height: '15px', width: '90%', backgroundColor: 'rgba(201, 182, 192, 0.2)', borderRadius: '4px', marginBottom: '10px' }}></div>
+                                    <div className="skeleton-pulse" style={{ height: '15px', width: '80%', backgroundColor: 'rgba(201, 182, 192, 0.2)', borderRadius: '4px' }}></div>
                                 </div>
                             ))}
                         </div>
@@ -91,7 +91,7 @@ const Services = () => {
                                     style={{ 
                                         borderRadius: '16px', 
                                         cursor: 'pointer',
-                                        border: '1px solid rgba(234, 88, 12, 0.08)',
+                                        border: '1px solid rgba(201, 182, 192, 0.35)',
                                         boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.05)',
                                         background: 'var(--bg-panel)',
                                         backdropFilter: 'blur(16px)',
@@ -214,7 +214,7 @@ const Services = () => {
                             style={{ 
                                 background: 'var(--bg-panel)', 
                                 borderRadius: '16px', 
-                                border: '1px solid rgba(234, 88, 12, 0.1)', 
+                                border: '1px solid rgba(201, 182, 192, 0.35)', 
                                 padding: '30px',
                                 display: 'flex',
                                 flexDirection: 'column',

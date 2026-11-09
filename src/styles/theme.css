@@ -4,11 +4,22 @@
     --font-head: 'Montserrat', sans-serif;
     --font-body: 'Montserrat', sans-serif;
 
-    /* Primary (Orange) */
-    --orange-400: #FF7833;
-    --orange-500: #F2630A;
-    --orange-600: #D44706;
-    --orange-700: #B13706;
+    /* Primary Palette (Burgundy & Muted Rose Grey) */
+    --burgundy-primary: #3B1021;
+    --burgundy-hover: #521830;
+    --burgundy-deep: #270915;
+    --burgundy-rgb: 59, 16, 33;
+
+    --rose-grey: #C9B6C0;
+    --rose-grey-light: #F4EFF2;
+    --rose-grey-border: rgba(201, 182, 192, 0.45);
+    --rose-grey-rgb: 201, 182, 192;
+
+    /* Legacy Orange Aliases Mapped to Burgundy/Rose */
+    --orange-400: #C9B6C0;
+    --orange-500: #521830;
+    --orange-600: #3B1021;
+    --orange-700: #270915;
 
     /* Secondary (Purple) */
     --purple-400: #A878F5;
@@ -26,21 +37,25 @@
     --warning: #F59E0B;
     --error: #EF4444;
 
-    /* Base Aliases (Light Professional Theme) */
-    --bg-primary: #FAFAF9;
-    --bg-secondary: #FFFFFF;
-    --surface-primary: #FFFFFF;
-    --surface-secondary: #F4F4F3;
-    --border: #E7E5E4;
+    /* Base Aliases (Almond / Desert Sand Theme) */
+    --bg-primary: #E3D5CA;
+    --bg-secondary: #EDE0D8;
+    --surface-primary: #F5EDE7;
+    --surface-secondary: #DFD0C4;
+    --border: #C8B8AD;
     
-    --text-main: #1C1917;
-    --text-muted: #78716C;
+    --text-main: #1A0E14;
+    --text-muted: #6B5B53;
 
-    /* Legacy Brand Aliases */
-    --primary-brand: #D44706;
-    --primary-brand-hover: #F2630A;
-    --primary-brand-rgb: 212, 71, 6;
+    /* Primary Brand Aliases (Burgundy & Rose Grey) */
+    --primary-brand: #3B1021;
+    --primary-brand-hover: #521830;
+    --primary-brand-rgb: 59, 16, 33;
     --primary-brand-contrast: #ffffff;
+    
+    --accent-rose: #C9B6C0;
+    --accent-rose-rgb: 201, 182, 192;
+    --accent-rose-border: rgba(201, 182, 192, 0.45);
     
     --secondary-blue: #7C3AED;
     --secondary-blue-hover: #8B5CF6;
@@ -52,7 +67,7 @@
     --radius-badge: 6px;
     
     --shadow-card: 0 8px 32px 0 rgba(28, 25, 23, 0.05);
-    --shadow-card-hover: 0 12px 40px 0 rgba(212, 71, 6, 0.12);
+    --shadow-card-hover: 0 12px 40px 0 rgba(59, 16, 33, 0.14);
     
     --glass-border: 1px solid var(--border);
     --glass-bg: var(--surface-primary);
@@ -65,7 +80,7 @@
 *:focus-visible {
     outline: 2px solid var(--primary-brand);
     outline-offset: 3px;
-    box-shadow: 0 0 8px rgba(242, 99, 10, 0.4);
+    box-shadow: 0 0 8px rgba(201, 182, 192, 0.6);
 }
 
 /* --- REDUCED MOTION ACCESSIBILITY --- */

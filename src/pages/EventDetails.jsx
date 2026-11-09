@@ -336,7 +336,7 @@ const EventDetails = () => {
                                     fontSize: '0.72rem', 
                                     fontWeight: 800, 
                                     textTransform: 'uppercase',
-                                    background: isCompleted ? 'rgba(34, 197, 94, 0.12)' : (isOngoing ? 'rgba(59, 130, 246, 0.12)' : 'rgba(234, 88, 12, 0.12)'),
+                                    background: isCompleted ? 'rgba(34, 197, 94, 0.12)' : (isOngoing ? 'rgba(59, 130, 246, 0.12)' : 'rgba(59, 16, 33, 0.12)'),
                                     color: isCompleted ? '#22c55e' : (isOngoing ? '#3b82f6' : 'var(--primary-brand)')
                                 }}>
                                     ● {event.status}
@@ -345,7 +345,7 @@ const EventDetails = () => {
 
                             {/* Impact Score Display */}
                             {event.impactScore && (
-                                <div style={{ background: 'rgba(234, 88, 12, 0.05)', border: '1px solid rgba(234, 88, 12, 0.15)', padding: '12px 20px', borderRadius: '16px', textAlign: 'center' }}>
+                                <div style={{ background: 'rgba(59, 16, 33, 0.05)', border: '1px solid rgba(59, 16, 33, 0.15)', padding: '12px 20px', borderRadius: '16px', textAlign: 'center' }}>
                                     <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--primary-brand)' }}>{event.impactScore}/100</div>
                                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Ecosystem Impact</div>
                                 </div>
@@ -752,7 +752,7 @@ const EventDetails = () => {
                                                 </svg>
                                             )}
                                         </div>
-                                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--primary-brand)', background: 'rgba(234,88,12,0.08)', padding: '3px 8px', borderRadius: '10px', textTransform: 'uppercase' }}>
+                                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--primary-brand)', background: 'rgba(59, 16, 33,0.08)', padding: '3px 8px', borderRadius: '10px', textTransform: 'uppercase' }}>
                                             {doc.type}
                                         </span>
                                     </div>

@@ -20,36 +20,37 @@
     outline: none;
 }
 
-/* Primary Button: Solid Brand Orange, High-Contrast Text */
+/* Primary Button: Solid Brand Burgundy, High-Contrast Text */
 .btn-primary {
     background: var(--primary-brand);
     color: var(--primary-brand-contrast) !important;
-    border: 1px solid var(--primary-brand);
-    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.25);
+    border: 1px solid rgba(201, 182, 192, 0.4);
+    box-shadow: 0 4px 15px rgba(59, 16, 33, 0.25);
 }
 
 .btn-primary:hover {
     transform: translateY(-3px);
     background: var(--primary-brand-hover);
-    border-color: var(--primary-brand-hover);
-    box-shadow: 0 8px 24px rgba(194, 65, 12, 0.4);
+    border-color: var(--accent-rose);
+    box-shadow: 0 8px 24px rgba(59, 16, 33, 0.4);
 }
 
 .btn-primary:active {
     transform: translateY(-1px);
 }
 
-/* Secondary Button: Outlined Brand Orange, Slate Border */
+/* Secondary Button: Outlined with Muted Rose Grey Border */
 .btn-secondary {
     background: transparent;
     color: var(--primary-brand) !important;
-    border: 2px solid var(--primary-brand);
+    border: 1.5px solid var(--accent-rose, #C9B6C0);
 }
 
 .btn-secondary:hover {
     background: var(--primary-brand);
     color: var(--primary-brand-contrast) !important;
-    box-shadow: 0 6px 20px rgba(234, 88, 12, 0.25);
+    border-color: var(--primary-brand);
+    box-shadow: 0 6px 20px rgba(59, 16, 33, 0.25);
     transform: translateY(-3px);
 }
 

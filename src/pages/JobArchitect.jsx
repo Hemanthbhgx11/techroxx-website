@@ -101,7 +101,7 @@ const JobArchitect = () => {
                     </button>
                     <div style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
                         <h2 className="section-title" style={{ marginBottom: 0, fontSize: '2rem' }}>Job Architect</h2>
-                        <span style={{fontSize:'0.7rem', padding:'2px 6px', background:'#ea580c', color:'white', borderRadius:'4px', fontWeight:'bold', textTransform:'uppercase'}}>Beta</span>
+                        <span style={{fontSize:'0.7rem', padding:'2px 6px', background:'#3B1021', color:'white', borderRadius:'4px', fontWeight:'bold', textTransform:'uppercase'}}>Beta</span>
                     </div>
                 </div>
 
@@ -146,7 +146,7 @@ const JobArchitect = () => {
                                         <div key={idx} style={{background: 'var(--bg-panel)', padding: '20px', borderRadius: '10px', border: 'var(--glass-border)', boxShadow: '0 2px 5px rgba(0,0,0,0.05)'}}>
                                             <h4 style={{color: 'var(--text-main)', fontSize: '1.1rem', marginBottom: '8px', fontWeight: 'bold'}}>{item.sectionName}</h4>
                                             <p style={{color: 'var(--text-muted)', fontSize: '0.9rem', marginBottom: '15px', lineHeight: '1.5'}}>{item.description}</p>
-                                            <div style={{fontSize: '0.8rem', color: '#ea580c', fontWeight: '600', textTransform: 'uppercase'}}>Strategic Reason:</div>
+                                            <div style={{fontSize: '0.8rem', color: '#3B1021', fontWeight: '600', textTransform: 'uppercase'}}>Strategic Reason:</div>
                                             <p style={{color: 'var(--text-muted)', fontSize: '0.85rem', fontStyle: 'italic'}}>{item.reason}</p>
                                         </div>
                                     ))}

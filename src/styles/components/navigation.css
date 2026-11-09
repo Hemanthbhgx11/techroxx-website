@@ -96,7 +96,7 @@ nav.scrolled {
 .nav-links > li:hover,
 .nav-links > li.active,
 .nav-links > li.active a { 
-    color: #FF5500 !important; 
+    color: #3B1021 !important; 
 }
 
 .nav-links > li:hover {
@@ -107,7 +107,7 @@ nav.scrolled {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #FF5500 !important;
+    background: #3B1021 !important;
     color: #ffffff !important;
     font-family: var(--font-head);
     font-weight: 700 !important;
@@ -118,17 +118,18 @@ nav.scrolled {
     border-radius: 8px !important;
     text-decoration: none;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(255, 85, 0, 0.35);
-    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
+    box-shadow: 0 4px 14px rgba(59, 16, 33, 0.35);
+    border: 1px solid rgba(201, 182, 192, 0.5) !important;
+    transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
     margin-left: 8px;
-    border: none !important;
 }
 
 .nav-contact-btn:hover {
-    background: #e04b00 !important;
+    background: #521830 !important;
     color: #ffffff !important;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 85, 0, 0.5);
+    border-color: #C9B6C0 !important;
+    box-shadow: 0 6px 20px rgba(59, 16, 33, 0.45);
 }
 
 .mobile-toggle { 

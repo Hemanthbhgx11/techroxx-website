@@ -18,7 +18,7 @@ export const COURSES = {
   <title>Page Title</title>
   <style>
     body { font-family: sans-serif; text-align: center; background-color: #f0f4f8; padding: 40px; }
-    h1 { color: #ea580c; }
+    h1 { color: #3B1021; }
   </style>
 </head>
 <body>
@@ -447,7 +447,7 @@ export const COURSES = {
   <form style="display: flex; flex-direction: column; gap: 10px; max-width: 200px;">
     <label for="fname">First Name:</label>
     <input type="text" id="fname" name="fname">
-    <input type="submit" value="Submit" style="cursor: pointer; background: #ea580c; color: white; border: none; padding: 8px; border-radius: 4px;">
+    <input type="submit" value="Submit" style="cursor: pointer; background: #3B1021; color: white; border: none; padding: 8px; border-radius: 4px;">
   </form>
 </body>
 </html>`,
@@ -582,7 +582,7 @@ export const COURSES = {
     title: "ESP32 Telemetry & IoT",
     category: "Embedded & IoT",
     icon: "fas fa-microchip",
-    color: "#ea580c",
+    color: "#3B1021",
     description: "A deep-dive technical guide explaining ESP32 architecture, sensor interfacing, and MQTT telemetry.",
     chapters: [
       {
@@ -866,7 +866,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -903,7 +903,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -940,7 +940,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -977,7 +977,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1014,7 +1014,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1051,7 +1051,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1088,7 +1088,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1125,7 +1125,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1162,7 +1162,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1199,7 +1199,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1236,7 +1236,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1273,7 +1273,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1310,7 +1310,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1347,7 +1347,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1384,7 +1384,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1421,7 +1421,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1458,7 +1458,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1495,7 +1495,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1532,7 +1532,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1569,7 +1569,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1606,7 +1606,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1643,7 +1643,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1680,7 +1680,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1717,7 +1717,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1754,7 +1754,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1791,7 +1791,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1828,7 +1828,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1865,7 +1865,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>
@@ -1902,7 +1902,7 @@ class SimulatedModel:
 obj = SimulatedModel()
 print(obj.get_message())
   </pre>
-  <button id="runBtn" style="background: #ea580c; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
+  <button id="runBtn" style="background: #3B1021; border: none; color: white; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">Run Simulation</button>
   <div id="output" style="margin-top: 15px; font-family: monospace; font-size: 1.1rem; color: #10b981; padding: 10px; background: #020617; border-radius: 4px; border: 1px solid #1e293b; min-height: 40px; display: flex; alignItems: center;">Click Run to execute Python output simulation.</div>
 </div>
 <script>

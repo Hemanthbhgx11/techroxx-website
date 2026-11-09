@@ -18,7 +18,7 @@ const CodeSandbox = () => {
 <head>
 <style>
   body { font-family: sans-serif; background-color: #f4f6f9; color: #333; padding: 30px; text-align: center; }
-  h1 { color: #ea580c; }
+  h1 { color: #3B1021; }
   .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: inline-block; }
 </style>
 </head>
@@ -103,7 +103,7 @@ const CodeSandbox = () => {
                         <i className="fas fa-arrow-left" style={{ marginRight: '8px' }}></i> Back to Learn
                     </button>
                     <h2 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <i className="fas fa-terminal" style={{ color: '#ea580c' }}></i> Sandbox Editor
+                        <i className="fas fa-terminal" style={{ color: '#3B1021' }}></i> Sandbox Editor
                     </h2>
                 </div>
 
@@ -143,7 +143,7 @@ const CodeSandbox = () => {
                     <button 
                         onClick={handleRun}
                         style={{
-                            background: '#ea580c',
+                            background: '#3B1021',
                             border: 'none',
                             color: 'white',
                             padding: '8px 24px',
@@ -151,7 +151,7 @@ const CodeSandbox = () => {
                             cursor: 'pointer',
                             fontSize: '0.85rem',
                             fontWeight: 700,
-                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.3)',
+                            boxShadow: '0 4px 12px rgba(59, 16, 33, 0.3)',
                             transition: '0.2s'
                         }}
                         className="sandbox-run-btn"

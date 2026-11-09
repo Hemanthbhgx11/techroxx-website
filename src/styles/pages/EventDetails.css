@@ -12,7 +12,7 @@
 .glow-red {
     top: -100px;
     left: -100px;
-    background: radial-gradient(circle, rgba(234, 88, 12, 0.05) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(59, 16, 33, 0.05) 0%, transparent 70%);
 }
 .glow-blue {
     bottom: -100px;
@@ -35,7 +35,7 @@
     position: relative;
     border-radius: 24px;
     overflow: hidden;
-    border: 1px solid rgba(234, 88, 12, 0.1);
+    border: 1px solid rgba(59, 16, 33, 0.1);
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
     margin-bottom: 30px;
 }
@@ -92,8 +92,8 @@
     width: 38px;
     height: 38px;
     border-radius: 8px;
-    background: rgba(234, 88, 12, 0.08);
-    border: 1px solid rgba(234, 88, 12, 0.15);
+    background: rgba(59, 16, 33, 0.08);
+    border: 1px solid rgba(59, 16, 33, 0.15);
     color: var(--primary-brand);
     display: flex;
     align-items: center;
@@ -139,7 +139,7 @@
 .related-card:hover {
     border-color: var(--primary-brand);
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(234, 88, 12, 0.12);
+    box-shadow: 0 10px 25px rgba(59, 16, 33, 0.12);
 }
 .related-img {
     width: 100%;
@@ -156,7 +156,7 @@
     font-weight: 800;
     letter-spacing: 1.5px;
     color: var(--primary-brand);
-    background: rgba(234, 88, 12, 0.08);
+    background: rgba(59, 16, 33, 0.08);
     padding: 5px 12px;
     border-radius: 30px;
     text-transform: uppercase;
@@ -347,7 +347,7 @@ input:checked + .slider:before {
     color: white;
     background: var(--primary-brand);
     border-color: var(--primary-brand);
-    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.25);
+    box-shadow: 0 4px 15px rgba(59, 16, 33, 0.25);
 }
 
 /* 4. Champions Podium Layout */
@@ -433,9 +433,9 @@ input:checked + .slider:before {
     z-index: 2;
 }
 .podium-first .podium-card-glass {
-    border-color: rgba(234, 88, 12, 0.35);
-    background: linear-gradient(180deg, rgba(234, 88, 12, 0.05) 0%, rgba(255, 255, 255, 0.03) 100%);
-    box-shadow: 0 15px 40px rgba(234, 88, 12, 0.15);
+    border-color: rgba(59, 16, 33, 0.35);
+    background: linear-gradient(180deg, rgba(59, 16, 33, 0.05) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 15px 40px rgba(59, 16, 33, 0.15);
     padding-top: 40px;
     padding-bottom: 25px;
 }
@@ -443,8 +443,8 @@ input:checked + .slider:before {
     stroke: var(--primary-brand);
 }
 .base-first {
-    background: linear-gradient(180deg, rgba(234, 88, 12, 0.25) 0%, rgba(234, 88, 12, 0.08) 100%);
-    border: 1px solid rgba(234, 88, 12, 0.3);
+    background: linear-gradient(180deg, rgba(59, 16, 33, 0.25) 0%, rgba(59, 16, 33, 0.08) 100%);
+    border: 1px solid rgba(59, 16, 33, 0.3);
     border-top: none;
     height: 100px;
     color: var(--primary-brand);
@@ -612,7 +612,7 @@ input:checked + .slider:before {
     transform: translateY(-2px);
 }
 .social-icon-btn.ln:hover { background: #0077b5; border-color: #0077b5; box-shadow: 0 4px 12px rgba(0,119,181,0.3); }
-.social-icon-btn.pt:hover { background: #ea580c; border-color: #ea580c; box-shadow: 0 4px 12px rgba(234,88,12,0.3); }
+.social-icon-btn.pt:hover { background: #3B1021; border-color: #3B1021; box-shadow: 0 4px 12px rgba(59, 16, 33,0.3); }
 .social-icon-btn.rs:hover { background: #ef4444; border-color: #ef4444; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
 
 /* Initials Avatar fallback */
@@ -652,7 +652,7 @@ input:checked + .slider:before {
 .performer-achievement-card:hover {
     transform: translateY(-5px);
     border-color: var(--primary-brand);
-    box-shadow: 0 12px 28px rgba(234, 88, 12, 0.08);
+    box-shadow: 0 12px 28px rgba(59, 16, 33, 0.08);
 }
 .card-top-badges {
     position: absolute;
@@ -662,8 +662,8 @@ input:checked + .slider:before {
 .category-pill-card {
     font-size: 0.65rem;
     font-weight: 800;
-    background: rgba(234, 88, 12, 0.1);
-    border: 1px solid rgba(234, 88, 12, 0.2);
+    background: rgba(59, 16, 33, 0.1);
+    border: 1px solid rgba(59, 16, 33, 0.2);
     color: var(--primary-brand);
     padding: 3px 8px;
     border-radius: 30px;
@@ -772,8 +772,8 @@ input:checked + .slider:before {
 
 /* Recruiter View specific details */
 .recruiter-talent-details {
-    background: rgba(234, 88, 12, 0.04);
-    border: 1px solid rgba(234, 88, 12, 0.1);
+    background: rgba(59, 16, 33, 0.04);
+    border: 1px solid rgba(59, 16, 33, 0.1);
     border-radius: 12px;
     padding: 12px;
     margin-bottom: 16px;
@@ -900,7 +900,7 @@ input:checked + .slider:before {
 }
 .testimonial-masonry-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(234, 88, 12, 0.3);
+    border-color: rgba(59, 16, 33, 0.3);
 }
 .star-rating {
     color: #eab308;
@@ -967,7 +967,7 @@ input:checked + .slider:before {
 }
 .review-filter-pill.active {
     color: white;
-    background: rgba(234, 88, 12, 0.15);
+    background: rgba(59, 16, 33, 0.15);
     border-color: var(--primary-brand);
 }
 
@@ -1058,7 +1058,7 @@ input:checked + .slider:before {
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    border: 4px solid rgba(234, 88, 12, 0.2);
+    border: 4px solid rgba(59, 16, 33, 0.2);
     padding: 4px;
 }
 .initials-avatar-lg {
@@ -1072,7 +1072,7 @@ input:checked + .slider:before {
     font-weight: 800;
     color: white;
     font-size: 3rem;
-    border: 4px solid rgba(234, 88, 12, 0.2);
+    border: 4px solid rgba(59, 16, 33, 0.2);
 }
 .modal-score-badge {
     position: absolute;
@@ -1265,8 +1265,8 @@ input:checked + .slider:before {
 .journey-step.completed .journey-icon-circle {
     border-color: var(--primary-brand);
     color: var(--primary-brand);
-    background: rgba(234, 88, 12, 0.08);
-    box-shadow: 0 0 15px rgba(234, 88, 12, 0.2);
+    background: rgba(59, 16, 33, 0.08);
+    box-shadow: 0 0 15px rgba(59, 16, 33, 0.2);
 }
 .journey-title {
     font-size: 0.72rem;
@@ -1476,7 +1476,7 @@ input:checked + .slider:before {
     transition: border-color 0.2s;
 }
 .partner-logo-card:hover {
-    border-color: rgba(234, 88, 12, 0.2);
+    border-color: rgba(59, 16, 33, 0.2);
 }
 .partner-logo-img {
     height: 48px;
@@ -1550,8 +1550,8 @@ input:checked + .slider:before {
 
 /* 6. Celebrating Excellence signature banner */
 .celebrating-banner {
-    background: linear-gradient(135deg, rgba(234, 88, 12, 0.05) 0%, rgba(59, 130, 246, 0.03) 100%);
-    border: 1px solid rgba(234, 88, 12, 0.15);
+    background: linear-gradient(135deg, rgba(59, 16, 33, 0.05) 0%, rgba(59, 130, 246, 0.03) 100%);
+    border: 1px solid rgba(59, 16, 33, 0.15);
     border-radius: 28px;
     padding: 50px 40px;
     margin: 80px 0 30px;
@@ -1704,7 +1704,7 @@ input:checked + .slider:before {
     width: 50px;
     height: 50px;
     border-radius: 12px;
-    background: rgba(234, 88, 12, 0.08);
+    background: rgba(59, 16, 33, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1745,7 +1745,7 @@ input:checked + .slider:before {
     z-index: 2;
 }
 .corporate-cta-card {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(234, 88, 12, 0.04) 100%);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 16, 33, 0.04) 100%);
     border: 1px solid rgba(59, 130, 246, 0.2);
     border-radius: 28px;
     padding: 50px 40px;
@@ -1792,7 +1792,7 @@ input:checked + .slider:before {
 .btn-corp-primary {
     background: var(--primary-brand);
     color: white;
-    box-shadow: 0 4px 15px rgba(234, 88, 12, 0.3);
+    box-shadow: 0 4px 15px rgba(59, 16, 33, 0.3);
     border: none;
 }
 .btn-corp-primary:hover {

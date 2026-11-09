@@ -1,234 +1,257 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from 'lucide-react';
 import slide1 from '../assets/hero-slide-1.png';
 import slide2 from '../assets/hero-slide-2.png';
 import slide3 from '../assets/hero-slide-3.png';
 
-const ORIGINAL_SLIDES = [slide1, slide2, slide3];
-// Clone last at beginning and first at end for infinite loop
-const SLIDES = [ORIGINAL_SLIDES[2], ...ORIGINAL_SLIDES, ORIGINAL_SLIDES[0]];
+const ORIGINAL_SLIDES = [
+    {
+        src: slide1,
+        title: 'Real-World Project Prototyping',
+        caption: 'Hands-on Hardware & Software Labs'
+    },
+    {
+        src: slide2,
+        title: 'Industry Mentorship & Sprints',
+        caption: 'Learn Directly from Active Engineers'
+    },
+    {
+        src: slide3,
+        title: 'Direct Placement Pathways',
+        caption: 'Verified Portfolio & Career Support'
+    }
+];
 
 export const HomeHero = () => {
     const navigate = useNavigate();
-    const [currentIndex, setCurrentIndex] = useState(1);
-    const [isTransitioning, setIsTransitioning] = useState(false);
-    const [transitionEnabled, setTransitionEnabled] = useState(true);
+    const [currentSlide, setCurrentSlide] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
-    const transitionTimeoutRef = useRef(null);
 
-    // Active dot indicator calculation
-    const getActiveDot = () => {
-        if (currentIndex === 0 || currentIndex === 3) return 2; // Image 3
-        if (currentIndex === 4 || currentIndex === 1) return 0; // Image 1
-        if (currentIndex === 2) return 1; // Image 2
-        return 0;
-    };
-
-    const activeDot = getActiveDot();
-
-    // Next slide handler
-    const handleNext = () => {
-        if (isTransitioning) return;
-        setIsTransitioning(true);
-        setTransitionEnabled(true);
-        setCurrentIndex((prev) => prev + 1);
-    };
-
-    // Previous slide handler
-    const handlePrev = () => {
-        if (isTransitioning) return;
-        setIsTransitioning(true);
-        setTransitionEnabled(true);
-        setCurrentIndex((prev) => prev - 1);
-    };
-
-    // Dot click handler
-    const handleDotClick = (dotIdx) => {
-        if (isTransitioning) return;
-        const targetIndex = dotIdx + 1;
-        if (targetIndex === currentIndex) return;
-        setIsTransitioning(true);
-        setTransitionEnabled(true);
-        setCurrentIndex(targetIndex);
-    };
-
-    // Handle seamless infinite loop jump when transition completes
-    const handleTransitionEnd = (e) => {
-        if (e.target !== e.currentTarget) return;
-        setIsTransitioning(false);
-
-        if (currentIndex === SLIDES.length - 1) {
-            // Reached clone of Image 1 at end -> jump to real Image 1 (index 1)
-            setTransitionEnabled(false);
-            setCurrentIndex(1);
-        } else if (currentIndex === 0) {
-            // Reached clone of Image 3 at start -> jump to real Image 3 (index 3)
-            setTransitionEnabled(false);
-            setCurrentIndex(ORIGINAL_SLIDES.length);
+    // Slide navigation handlers with direct state update - always reliable
+    const handleNext = (e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
+        setCurrentSlide((prev) => (prev + 1) % ORIGINAL_SLIDES.length);
     };
 
-    // Re-enable transition after seamless position snap
-    useEffect(() => {
-        if (!transitionEnabled) {
-            const raf1 = requestAnimationFrame(() => {
-                const raf2 = requestAnimationFrame(() => {
-                    setTransitionEnabled(true);
-                });
-                transitionTimeoutRef.current = raf2;
-            });
-            return () => {
-                cancelAnimationFrame(raf1);
-                if (transitionTimeoutRef.current) {
-                    cancelAnimationFrame(transitionTimeoutRef.current);
-                }
-            };
+    const handlePrev = (e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
         }
-    }, [transitionEnabled]);
+        setCurrentSlide((prev) => (prev === 0 ? ORIGINAL_SLIDES.length - 1 : prev - 1));
+    };
 
-    // Autoplay: horizontally slides every 5 seconds, paused on hover
+    const handleDotClick = (idx, e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        setCurrentSlide(idx);
+    };
+
+    // Keyboard support for arrow navigation
+    const handleKeyDown = (e) => {
+        if (e.key === 'ArrowLeft') handlePrev(e);
+        if (e.key === 'ArrowRight') handleNext(e);
+    };
+
+    // Autoplay: smooth crossfade every 5 seconds, paused on hover
     useEffect(() => {
         if (isHovered) return;
 
         const timer = setInterval(() => {
-            handleNext();
+            setCurrentSlide((prev) => (prev + 1) % ORIGINAL_SLIDES.length);
         }, 5000);
 
         return () => clearInterval(timer);
-    }, [isHovered, currentIndex, isTransitioning]);
+    }, [isHovered]);
 
     return (
         <section
-            className="w-full bg-[#000000] relative overflow-hidden flex flex-col lg:flex-row min-h-[560px] lg:h-[calc(100vh-80px)] lg:min-h-[640px] lg:max-h-[820px] select-none"
+            className="relative w-full overflow-hidden select-none outline-hidden"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+            style={{
+                background: 'radial-gradient(ellipse 90% 80% at 20% 30%, #2A0917 0%, #14040C 45%, #080205 100%)',
+                borderBottom: '1px solid rgba(201, 182, 192, 0.25)',
+            }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
-            {/* ==========================================
-                LEFT SIDE: STATIC CONTENT (NEVER MOVES)
-               ========================================== */}
-            <div className="w-full lg:w-[48%] xl:w-[46%] bg-[#000000] z-10 relative flex flex-col justify-center px-6 sm:px-12 lg:pl-16 xl:pl-20 lg:pr-8 py-16 lg:py-0">
-                <div className="max-w-xl">
-                    {/* Eyebrow */}
-                    <div className="mb-4">
-                        <span className="text-[#FF5500] font-bold text-xs sm:text-sm tracking-[0.25em] uppercase block">
-                            TECH ROXX ECOSYSTEM
-                        </span>
-                    </div>
+            {/* Ambient Background Glows */}
+            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#521830]/35 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-[#C9B6C0]/12 rounded-full blur-[140px] pointer-events-none" />
+            
+            {/* Fine Geometric Dot Matrix Pattern */}
+            <div
+                className="absolute inset-0 pointer-events-none opacity-20"
+                style={{
+                    backgroundImage: 'radial-gradient(rgba(201, 182, 192, 0.3) 1px, transparent 1px)',
+                    backgroundSize: '32px 32px',
+                    maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)',
+                    WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)'
+                }}
+            />
 
-                    {/* Main Heading */}
-                    <h1 className="text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem] font-black text-white leading-[1.1] tracking-tight mb-6">
-                        Bridging <span style={{ color: '#FF5500' }}>Technology</span>,<br />
-                        <span style={{ color: '#FF5500' }}>Talent</span> &amp; Innovation
-                    </h1>
-
-                    {/* Description */}
-                    <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-lg mb-8 font-normal">
-                        A unified ecosystem connecting students, professionals, and industries through practical learning, enterprise innovation, and real-world engineering projects.
-                    </p>
-
-                    {/* CTA Button */}
-                    <div>
-                        <button
-                            onClick={() => navigate('/services')}
-                            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#FF5500] text-white font-bold text-base hover:bg-[#e04b00] transition-all duration-300 shadow-[0_4px_20px_rgba(255,85,0,0.35)] hover:shadow-[0_6px_28px_rgba(255,85,0,0.55)] cursor-pointer group"
-                        >
-                            <span>Explore Programs</span>
-                            <span className="transition-transform duration-300 group-hover:translate-x-1 font-mono">→</span>
-                        </button>
-                    </div>
-                </div>
-
-                {/* Diagonal Slanted Separation (Desktop Only) */}
-                <div
-                    className="hidden lg:block absolute top-0 bottom-0 pointer-events-none z-20"
-                    style={{
-                        left: 'calc(100% - 2px)',
-                        width: '72px',
-                        height: '100%',
-                        background: '#000000',
-                        clipPath: 'polygon(0 0, 72px 0, 0 100%)',
-                    }}
-                />
-            </div>
-
-            {/* ==========================================
-                RIGHT SIDE: HORIZONTAL IMAGE CAROUSEL
-               ========================================== */}
-            <div className="w-full lg:w-[55%] xl:w-[56%] lg:absolute lg:right-0 lg:top-0 lg:bottom-0 h-[400px] sm:h-[480px] lg:h-full z-0 overflow-hidden relative">
-                {/* Horizontal Image Track */}
-                <div
-                    onTransitionEnd={handleTransitionEnd}
-                    style={{
-                        display: 'flex',
-                        height: '100%',
-                        width: '100%',
-                        transform: `translateX(-${currentIndex * 100}%)`,
-                        transition: transitionEnabled
-                            ? 'transform 700ms cubic-bezier(0.25, 1, 0.5, 1)'
-                            : 'none',
-                    }}
-                >
-                    {SLIDES.map((slideSrc, idx) => (
-                        <div
-                            key={idx}
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                flexShrink: 0,
-                                position: 'relative',
-                            }}
-                        >
-                            <img
-                                src={slideSrc}
-                                alt={`Tech Roxx slide ${idx}`}
-                                style={{
-                                    width: '100%',
-                                    height: '100%',
-                                    objectFit: 'cover',
-                                    objectPosition: 'center',
-                                    display: 'block',
-                                }}
-                                draggable={false}
-                            />
+            {/* Main Content Container - Perfect alignment with max-w-7xl site grid */}
+            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    {/* LEFT COLUMN: Clear Typography & Action Callouts */}
+                    <div className="lg:col-span-5 xl:col-span-5 flex flex-col justify-center text-left">
+                        
+                        {/* Eyebrow Badge */}
+                        <div className="mb-5 sm:mb-6">
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-[#C9B6C0] border border-[#C9B6C0]/40 bg-[#3B1021]/70 shadow-[0_4px_16px_rgba(59,16,33,0.35)] backdrop-blur-xs">
+                                <span className="w-2 h-2 rounded-full bg-[#C9B6C0] animate-pulse" />
+                                Practical Engineering &amp; Technology
+                            </span>
                         </div>
-                    ))}
-                </div>
 
-                {/* Circular Carousel Controls */}
-                <button
-                    onClick={handlePrev}
-                    aria-label="Previous image"
-                    className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-[#000000]/70 hover:bg-[#FF5500] text-white border border-white/20 hover:border-[#FF5500] transition-colors duration-200 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.6)] group"
-                >
-                    <ChevronLeft className="w-6 h-6 transition-transform duration-200 group-hover:-translate-x-0.5" />
-                </button>
+                        {/* Main Hero Heading */}
+                        <h1 className="text-4xl sm:text-5xl lg:text-[3.1rem] xl:text-[3.5rem] font-black text-white leading-[1.12] tracking-tight mb-6 font-heading">
+                            Bridging <span className="text-[#C9B6C0]">Technology</span>,<br className="hidden sm:inline" />
+                            <span className="text-[#C9B6C0]">Talent</span> &amp; Industry
+                        </h1>
 
-                <button
-                    onClick={handleNext}
-                    aria-label="Next image"
-                    className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-[#000000]/70 hover:bg-[#FF5500] text-white border border-white/20 hover:border-[#FF5500] transition-colors duration-200 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.6)] group"
-                >
-                    <ChevronRight className="w-6 h-6 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </button>
+                        {/* Description */}
+                        <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-xl mb-8 sm:mb-10 font-normal">
+                            We empower students and early-career engineers with industry-vetted skills, real-world project sprints, and direct placement pathways into top engineering teams.
+                        </p>
 
-                {/* Pagination Indicators */}
-                <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3">
-                    {[0, 1, 2].map((dotIdx) => {
-                        const isActive = activeDot === dotIdx;
-                        return (
+                        {/* CTA Buttons */}
+                        <div className="flex flex-wrap items-center gap-4">
                             <button
-                                key={dotIdx}
-                                onClick={() => handleDotClick(dotIdx)}
-                                aria-label={`Go to image ${dotIdx + 1}`}
-                                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                                    isActive
-                                        ? 'w-3.5 h-3.5 bg-[#FF5500] shadow-[0_0_8px_#FF5500]'
-                                        : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/80'
-                                }`}
-                            />
-                        );
-                    })}
+                                type="button"
+                                onClick={() => navigate('/services')}
+                                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#3B1021] text-white font-bold text-base hover:bg-[#521830] transition-all duration-300 border border-[#C9B6C0]/50 shadow-[0_8px_24px_rgba(59,16,33,0.55)] hover:shadow-[0_10px_32px_rgba(201,182,192,0.3)] hover:-translate-y-0.5 cursor-pointer group"
+                            >
+                                <span>Explore Programs</span>
+                                <ArrowRight className="w-5 h-5 text-[#C9B6C0] transition-transform duration-300 group-hover:translate-x-1" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => navigate('/about')}
+                                className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/5 text-white/90 font-bold text-base hover:text-white hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-[#C9B6C0] cursor-pointer"
+                            >
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* RIGHT COLUMN: Enlarged Framed Interactive Showcase Card */}
+                    <div className="lg:col-span-7 xl:col-span-7 flex justify-center items-center">
+                        <div className="relative w-full max-w-2xl lg:max-w-none">
+                            
+                            {/* Decorative ambient backlight behind card */}
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[#3B1021] to-[#C9B6C0]/35 rounded-3xl blur-2xl opacity-45 transition duration-500 pointer-events-none" />
+
+                            {/* Outer Showcase Frame */}
+                            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C9B6C0]/35 bg-[#17050E] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]">
+                                
+                                {/* Enlarged Carousel Slider Screen */}
+                                <div className="relative h-[360px] sm:h-[460px] lg:h-[500px] xl:h-[540px] w-full overflow-hidden bg-black/80">
+                                    
+                                    {/* Crossfade Slides */}
+                                    {ORIGINAL_SLIDES.map((slide, idx) => {
+                                        const isActive = idx === currentSlide;
+                                        return (
+                                            <div
+                                                key={idx}
+                                                className={`absolute inset-0 w-full h-full transition-all duration-700 ease-in-out ${
+                                                    isActive
+                                                        ? 'opacity-100 scale-100 z-10 pointer-events-auto'
+                                                        : 'opacity-0 scale-105 z-0 pointer-events-none'
+                                                }`}
+                                            >
+                                                <img
+                                                    src={slide.src}
+                                                    alt={slide.title}
+                                                    style={{
+                                                        width: '100%',
+                                                        height: '100%',
+                                                        objectFit: 'cover',
+                                                        objectPosition: 'center',
+                                                        display: 'block',
+                                                    }}
+                                                    draggable={false}
+                                                />
+                                            </div>
+                                        );
+                                    })}
+
+                                    {/* Bottom gradient shadow for readable captions */}
+                                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none z-20" />
+
+                                    {/* Floating Live Status Badge */}
+                                    <div className="absolute top-4 left-4 z-20">
+                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-black/65 backdrop-blur-md text-white border border-white/20 shadow-md">
+                                            <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+                                            Active Training Ecosystem
+                                        </span>
+                                    </div>
+
+                                    {/* Enlarged Left Arrow Button */}
+                                    <button
+                                        type="button"
+                                        onClick={handlePrev}
+                                        aria-label="Previous slide"
+                                        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#3B1021] text-white border border-white/30 hover:border-[#C9B6C0] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
+                                    >
+                                        <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:-translate-x-0.5" />
+                                    </button>
+
+                                    {/* Enlarged Right Arrow Button */}
+                                    <button
+                                        type="button"
+                                        onClick={handleNext}
+                                        aria-label="Next slide"
+                                        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#3B1021] text-white border border-white/30 hover:border-[#C9B6C0] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
+                                    >
+                                        <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                    </button>
+
+                                    {/* Pill Pagination Indicators */}
+                                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20">
+                                        {ORIGINAL_SLIDES.map((_, dotIdx) => {
+                                            const isActive = currentSlide === dotIdx;
+                                            return (
+                                                <button
+                                                    type="button"
+                                                    key={dotIdx}
+                                                    onClick={(e) => handleDotClick(dotIdx, e)}
+                                                    aria-label={`Switch to slide ${dotIdx + 1}`}
+                                                    className={`transition-all duration-300 rounded-full cursor-pointer ${
+                                                        isActive
+                                                            ? 'w-8 h-2.5 bg-[#C9B6C0] shadow-[0_0_10px_#C9B6C0]'
+                                                            : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/80'
+                                                    }`}
+                                                />
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+
+                                {/* Card Footer Bar with Slide Context */}
+                                <div className="px-6 py-4 bg-[#19050F] border-t border-[#C9B6C0]/25 flex items-center justify-between">
+                                    <div className="flex items-center gap-2.5 min-w-0 pr-3">
+                                        <Sparkles className="w-4 h-4 text-[#C9B6C0] shrink-0" />
+                                        <span className="text-xs sm:text-sm font-semibold text-white/95 truncate">
+                                            {ORIGINAL_SLIDES[currentSlide]?.title}
+                                        </span>
+                                    </div>
+                                    <span className="text-xs font-mono text-[#C9B6C0] font-bold shrink-0 bg-[#3B1021]/70 px-3 py-1 rounded-md border border-[#C9B6C0]/25">
+                                        0{currentSlide + 1} / 0{ORIGINAL_SLIDES.length}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>

@@ -179,10 +179,10 @@ const About = () => {
                         <div className="about-intro-text">
                             <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 15px 0' }}>Our Core Mission</h2>
                             <p className="intro-lead">
-                                At Tech Roxx, we do not teach theory; we build competencies. Our educational philosophy revolves around continuous practical engagement, experimental labs, and direct industry alignment.
+                                At Tech Roxx, we focus on real skills. Our approach centers on practical projects, hands-on labs, and direct industry relevance.
                             </p>
                             <p className="intro-body">
-                                Students from Computing, Electronics, and Business disciplines join Tech Roxx to escape passive textbook studying. Here, they engage in **Vibe Coding** with AI assistants, build cloud-connected IoT home automation nodes, design production-grade printed circuit boards (PCBs), and master international university admissions processes. We provide the ecosystem that powers professional technical success.
+                                Students join Tech Roxx to get beyond passive theory. Here, you write real code, build cloud-connected IoT devices, design working circuit boards, and prepare for high-impact technical roles. We provide the guidance, tools, and mentorship that turn learning into real career success.
                             </p>
                         </div>
                         <div className="about-intro-visual">
@@ -190,8 +190,8 @@ const About = () => {
                                 <div className="glowing-border-element"></div>
                                 <div className="visual-content">
                                     <i className="fas fa-cubes visual-icon"></i>
-                                    <h4>360° Academic & Advisory Support</h4>
-                                    <p>From programming foundations to securing study-abroad visas, we handle the entire trajectory of student growth.</p>
+                                    <h4>360° Academic &amp; Career Guidance</h4>
+                                    <p>From programming foundations to project portfolios and career support, we guide you through every milestone.</p>
                                 </div>
                             </div>
                         </div>
@@ -301,10 +301,10 @@ const About = () => {
             </section>
 
             {/* MEET OUR TEAM SECTION */}
-            <section className="section-padding team-section" style={{ background: 'var(--bg-dark)', borderTop: '1px solid rgba(234, 88, 12, 0.08)' }}>
+            <section className="section-padding team-section" style={{ background: 'var(--bg-dark)', borderTop: '1px solid rgba(201, 182, 192, 0.3)' }}>
                 <div className="container">
                     <h2 className="section-title">Meet Our Team</h2>
-                    <p className="section-subtitle">The Visionaries & Innovators Behind Tech Roxx</p>
+                    <p className="section-subtitle">The Engineers &amp; Mentors Behind Tech Roxx</p>
                     
                     {loading ? (
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '30px', marginTop: '40px' }}>
@@ -313,7 +313,7 @@ const About = () => {
                             ))}
                         </div>
                     ) : team.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '45px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(234, 88, 12, 0.1)', marginTop: '40px' }}>
+                        <div className="glass-panel" style={{ padding: '45px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(201, 182, 192, 0.3)', marginTop: '40px' }}>
                             <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 600 }}>Leadership profile is currently updating.</p>
                         </div>
                     ) : (
@@ -376,10 +376,10 @@ const About = () => {
 
                             {/* COO Spotlight Block */}
                             {cooMember && (
-                                <div className="ceo-spotlight-container" style={{ marginTop: '40px', background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.03), rgba(100, 116, 139, 0.03))' }}>
+                                <div className="ceo-spotlight-container" style={{ marginTop: '40px', background: 'linear-gradient(135deg, rgba(59, 16, 33, 0.03), rgba(201, 182, 192, 0.05))' }}>
                                     <div className="ceo-card-column animate-enter">
-                                        <div className="ceo-img-card" style={{ borderColor: 'rgba(100, 116, 139, 0.15)', boxShadow: '0 15px 35px rgba(100, 116, 139, 0.2)' }}>
-                                            <div className="ceo-avatar-bg" style={{ background: 'radial-gradient(circle, rgba(100, 116, 139, 0.3) 0%, transparent 70%)' }}></div>
+                                        <div className="ceo-img-card" style={{ borderColor: 'rgba(201, 182, 192, 0.35)', boxShadow: '0 15px 35px rgba(59, 16, 33, 0.15)' }}>
+                                            <div className="ceo-avatar-bg" style={{ background: 'radial-gradient(circle, rgba(201, 182, 192, 0.3) 0%, transparent 70%)' }}></div>
                                             <img 
                                                 src={cooMember.image} 
                                                 alt={`${cooMember.name} - COO at Tech Roxx Hyderabad`} 
@@ -403,26 +403,26 @@ const About = () => {
                                         </div>
                                     </div>
                                     <div className="ceo-vision-column animate-enter">
-                                        <div className="vision-badge" style={{ background: 'rgba(234, 88, 12, 0.15)', color: 'var(--primary-brand)', border: '1px solid rgba(234, 88, 12, 0.25)' }}>
+                                        <div className="vision-badge" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', border: '1px solid rgba(201, 182, 192, 0.45)' }}>
                                             <i className="fas fa-quote-left"></i> Operational Vision
                                         </div>
-                                        <h3 className="vision-title" style={{ color: 'var(--primary-brand)' }}>Driving Operational & Scaling Excellence</h3>
+                                        <h3 className="vision-title" style={{ color: 'var(--primary-brand)' }}>Driving Operational &amp; Program Excellence</h3>
                                         <p className="vision-quote">
-                                            "Operations and execution are the core engines of technology delivery. At TechRoxx, we ensure every program, workshop, and training sprint runs with standard-grade professional rigour, transforming students into highly capable, future-ready professionals."
+                                            "Execution is the key to real learning. At TechRoxx, we ensure every workshop, sprint, and training program is delivered with hands-on practice, helping students build genuine technical confidence."
                                         </p>
                                         <div className="vision-details">
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(234, 88, 12, 0.1)', color: 'var(--primary-brand)' }}><i className="fas fa-running"></i></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)' }}><i className="fas fa-running"></i></div>
                                                 <div className="detail-text">
-                                                    <strong>Operational & Training Sprints</strong>
-                                                    <span>Directing program execution, active hackathons, and intensive engineering bootcamps.</span>
+                                                    <strong>Hands-on Training Sprints</strong>
+                                                    <span>Directing practical workshops, active hackathons, and engineering bootcamps.</span>
                                                 </div>
                                             </div>
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(100, 116, 139, 0.1)', color: 'var(--secondary-blue)' }}><i className="fas fa-graduation-cap"></i></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(201, 182, 192, 0.2)', color: 'var(--primary-brand)' }}><i className="fas fa-graduation-cap"></i></div>
                                                 <div className="detail-text">
-                                                    <strong>Corporate Placement Portals</strong>
-                                                    <span>Linking student portfolios directly with hiring industries and corporate networks for rapid recruitment.</span>
+                                                    <strong>Career Pathways &amp; Hiring</strong>
+                                                    <span>Connecting student project portfolios directly with hiring companies and industry opportunities.</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -436,7 +436,7 @@ const About = () => {
                                     <h3 className="core-team-heading" style={{ borderLeft: '4px solid var(--primary-brand)', paddingLeft: '15px' }}>Our Core Team</h3>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '30px', marginTop: '25px' }}>
                                         {coreTeam.map(member => (
-                                            <div key={member.id} className="team-card" onClick={() => setSelectedMember(member)} style={{ cursor: 'pointer', background: 'var(--bg-panel)', border: '1px solid rgba(234,88,12,0.1)', borderRadius: '24px', overflow: 'hidden', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'all 0.3s' }}>
+                                            <div key={member.id} className="team-card" onClick={() => setSelectedMember(member)} style={{ cursor: 'pointer', background: 'var(--bg-panel)', border: '1px solid rgba(201, 182, 192, 0.35)', borderRadius: '24px', overflow: 'hidden', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'all 0.3s' }}>
                                                 <div className="team-img-wrapper" style={{ width: '100%', height: '220px', borderRadius: '16px', overflow: 'hidden', position: 'relative' }}>
                                                     <img 
                                                         src={member.image} 

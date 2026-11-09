@@ -11,7 +11,7 @@ const TermsOfService = () => {
             fontFamily: 'Inter, sans-serif'
         }}>
             <h1 className="text-4xl font-extrabold mb-8 tracking-tight" style={{
-                background: 'linear-gradient(135deg, var(--primary-brand, #ea580c) 0%, var(--secondary-blue, #1d4ed8) 100%)',
+                background: 'linear-gradient(135deg, var(--primary-brand, #3B1021) 0%, var(--secondary-blue, #1d4ed8) 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
             }}>Terms of Service</h1>
@@ -86,7 +86,7 @@ const TermsOfService = () => {
             <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4 text-slate-800 dark:text-white">9. Contact Us</h2>
                 <p className="mb-4">
-                    If you have any questions about these Terms of Service, please contact us at <strong>management@techroxx.in</strong>.
+                    If you have any questions about these Terms of Service, please contact us at <strong>ceo@techroxx.in</strong>.
                 </p>
             </section>
         </div>

@@ -35,8 +35,8 @@ export const getInitials = (name) => {
 
 // Random background color for initials avatar
 export const getAvatarBg = (name) => {
-    if (!name) return '#ea580c';
-    const colors = ['#ea580c', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4'];
+    if (!name) return '#3B1021';
+    const colors = ['#3B1021', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4'];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
         hash = name.charCodeAt(i) + ((hash << 5) - hash);

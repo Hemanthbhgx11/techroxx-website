@@ -11,7 +11,7 @@ const PrivacyPolicy = () => {
             fontFamily: 'Inter, sans-serif'
         }}>
             <h1 className="text-4xl font-extrabold mb-8 tracking-tight" style={{
-                background: 'linear-gradient(135deg, var(--primary-brand, #ea580c) 0%, var(--secondary-blue, #1d4ed8) 100%)',
+                background: 'linear-gradient(135deg, var(--primary-brand, #3B1021) 0%, var(--secondary-blue, #1d4ed8) 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
             }}>Privacy Policy</h1>
@@ -67,7 +67,7 @@ const PrivacyPolicy = () => {
             <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4 text-slate-800 dark:text-white">Google DoubleClick DART Cookie</h2>
                 <p className="mb-4">
-                    Google is one of the third-party vendors on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to www.website.com and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at the following URL: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline">https://policies.google.com/technologies/ads</a>
+                    Google is one of the third-party vendors on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to www.website.com and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at the following URL: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" className="text-[#3B1021] hover:underline">https://policies.google.com/technologies/ads</a>
                 </p>
             </section>
 
@@ -108,7 +108,7 @@ const PrivacyPolicy = () => {
             <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4 text-slate-800 dark:text-white">Contact Us</h2>
                 <p className="mb-4">
-                    If you have any questions about our Privacy Policy, please contact us by email at <strong>management@techroxx.in</strong> or <strong>info.e@techroxx.in</strong>.
+                    If you have any questions about our Privacy Policy, please contact us by email at <strong>ceo@techroxx.in</strong>.
                 </p>
             </section>
         </div>

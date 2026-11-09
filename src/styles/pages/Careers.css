@@ -63,7 +63,7 @@
                 .job-card:hover {
                     transform: translateY(-8px) scale(1.01);
                     border-color: var(--primary-brand) !important;
-                    box-shadow: 0 20px 40px rgba(234, 88, 12, 0.15) !important;
+                    box-shadow: 0 20px 40px rgba(59, 16, 33, 0.15) !important;
                     background-color: var(--bg-card) !important;
                 }
                 .job-card:hover .job-card-glow {
@@ -84,7 +84,7 @@
                 }
                 .careers-form-input:focus {
                     border-color: var(--primary-brand);
-                    box-shadow: 0 0 10px rgba(234, 88, 12, 0.15);
+                    box-shadow: 0 0 10px rgba(59, 16, 33, 0.15);
                 }
 
                 /* --- Interns Section Styling --- */
@@ -97,7 +97,7 @@
                     justify-content: space-between;
                     align-items: center;
                     padding-bottom: 12px;
-                    border-bottom: 1px solid rgba(234, 88, 12, 0.08);
+                    border-bottom: 1px solid rgba(59, 16, 33, 0.08);
                     margin-bottom: 25px;
                     flex-wrap: wrap;
                     gap: 10px;
@@ -139,7 +139,7 @@
                     position: relative;
                     background: var(--bg-panel);
                     backdrop-filter: blur(15px);
-                    border: 1px solid rgba(234, 88, 12, 0.1);
+                    border: 1px solid rgba(59, 16, 33, 0.1);
                     border-radius: 20px;
                     padding: 30px 20px;
                     display: flex;
@@ -157,7 +157,7 @@
                     left: -50%;
                     width: 200%;
                     height: 200%;
-                    background: radial-gradient(circle, rgba(234, 88, 12, 0.03) 0%, transparent 60%);
+                    background: radial-gradient(circle, rgba(59, 16, 33, 0.03) 0%, transparent 60%);
                     opacity: 0;
                     transition: opacity 0.4s ease;
                     pointer-events: none;
@@ -167,7 +167,7 @@
                 .intern-card:hover {
                     transform: translateY(-8px);
                     border-color: var(--primary-brand);
-                    box-shadow: 0 15px 35px rgba(234, 88, 12, 0.15);
+                    box-shadow: 0 15px 35px rgba(59, 16, 33, 0.15);
                 }
                 
                 .intern-card:hover .intern-card-glow {
@@ -208,7 +208,7 @@
                     width: 100%;
                     border: none;
                     height: 1px;
-                    background: linear-gradient(to right, transparent, rgba(234, 88, 12, 0.25), transparent);
+                    background: linear-gradient(to right, transparent, rgba(59, 16, 33, 0.25), transparent);
                     margin: 18px 0;
                     z-index: 1;
                 }
@@ -434,7 +434,7 @@
                     transform: translateY(-2px);
                     border-color: var(--primary-brand);
                     color: var(--primary-brand);
-                    box-shadow: 0 4px 10px rgba(234, 88, 12, 0.15);
+                    box-shadow: 0 4px 10px rgba(59, 16, 33, 0.15);
                 }
                 
                 .intern-card-social-icon.linkedin:hover {

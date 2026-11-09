@@ -25,7 +25,7 @@ const Navbar = () => {
         <nav className={`${!isHomePage ? 'nav-light' : ''} ${isScrolled ? 'scrolled' : ''}`}>
             <div className="nav-container">
                 <Link to="/" className="logo" onClick={() => setIsMenuOpen(false)}>
-                    <img src={logo} alt="Techroxx Technology and Innovation Ecosystem logo" className="h-10 w-10 object-contain" style={{borderRadius:'50%'}} fetchpriority="high" />
+                    <img src={logo} alt="TechRoxx logo" className="h-10 w-10 object-contain" style={{borderRadius:'50%'}} fetchpriority="high" />
                     <span className="logo-text">TECH ROXX</span>
                 </Link>
                 <div className="mobile-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>

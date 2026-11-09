@@ -202,7 +202,7 @@ const Learn = () => {
                     }}>
                         <div className="container" style={{ width: '100%' }}>
                             <div className="page-header-content" style={{ maxWidth: '800px' }}>
-                                <span className="learning-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(234, 88, 12, 0.12)', border: '1px solid rgba(234, 88, 12, 0.3)', color: 'var(--primary-brand)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '20px' }}>
+                                <span className="learning-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(59, 16, 33, 0.12)', border: '1px solid #C9B6C0', color: 'var(--primary-brand)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '20px' }}>
                                     <i className="fas fa-graduation-cap"></i> Tech Roxx Learn Hub
                                 </span>
                                 <h1 className="page-header-title" style={{ fontSize: '3.2rem', fontWeight: 900, marginBottom: '15px', color: '#ffffff' }}>Learning & Directory Portal</h1>
@@ -283,7 +283,7 @@ const Learn = () => {
                                                     position: 'absolute',
                                                     top: '15px',
                                                     left: '15px',
-                                                    background: item.type === 'guide' ? 'rgba(234, 88, 12, 0.85)' : 'rgba(16, 185, 129, 0.85)',
+                                                    background: item.type === 'guide' ? 'rgba(59, 16, 33, 0.85)' : 'rgba(16, 185, 129, 0.85)',
                                                     backdropFilter: 'blur(4px)',
                                                     color: 'white',
                                                     border: '1px solid rgba(255,255,255,0.1)',
@@ -342,7 +342,7 @@ const Learn = () => {
                     
                                                     <button
                                                         onClick={() => navigate(item.type === 'guide' ? '/learn/placement-guide' : `/learn/${item.id}`)}
-                                                        className="btn btn-orange"
+                                                        className="btn btn-secondary"
                                                         style={{
                                                             background: 'var(--primary-brand)',
                                                             color: 'white',
@@ -356,7 +356,7 @@ const Learn = () => {
                                                             display: 'flex',
                                                             alignItems: 'center',
                                                             gap: '8px',
-                                                            boxShadow: '0 4px 12px rgba(234, 88, 12, 0.2)'
+                                                            boxShadow: '0 4px 12px rgba(59, 16, 33, 0.2)'
                                                         }}
                                                     >
                                                         <i className={item.type === 'guide' ? 'fas fa-folder-open' : 'fas fa-book-open'}></i> {item.type === 'guide' ? 'Open Directory' : 'Start Learning'}
@@ -418,7 +418,7 @@ const Learn = () => {
                                                             setActiveBranch(category);
                                                             setIsSidebarOpen(false);
                                                         }}
-                                                        style={{ padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700, transition: '0.2s', background: isActive ? 'linear-gradient(135deg, rgba(234, 88, 12, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', borderLeft: isActive ? '3px solid var(--primary-brand)' : '3px solid transparent', color: isActive ? 'var(--primary-brand)' : 'var(--text-muted)' }}
+                                                        style={{ padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700, transition: '0.2s', background: isActive ? 'linear-gradient(135deg, rgba(59, 16, 33, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', borderLeft: isActive ? '3px solid var(--primary-brand)' : '3px solid transparent', color: isActive ? 'var(--primary-brand)' : 'var(--text-muted)' }}
                                                     >
                                                         <i className="fas fa-filter" style={{ marginRight: '8px', fontSize: '0.72rem', opacity: 0.7 }}></i>
                                                         {category}
@@ -461,7 +461,7 @@ const Learn = () => {
                                                                     fontSize: '0.85rem', 
                                                                     fontWeight: isActive ? 800 : 600, 
                                                                     transition: '0.2s', 
-                                                                    background: isActive ? 'linear-gradient(135deg, rgba(234, 88, 12, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', 
+                                                                    background: isActive ? 'linear-gradient(135deg, rgba(59, 16, 33, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', 
                                                                     borderLeft: isActive ? `3px solid ${activeCourse.color}` : '3px solid transparent', 
                                                                     color: isActive ? 'var(--text-main)' : 'var(--text-muted)',
                                                                     display: 'flex',
@@ -531,7 +531,7 @@ const Learn = () => {
                                         /* RENDER: Placement Directory */
                                         <div className="animate-enter guide-content-render">
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                                                <span style={{ background: 'rgba(234, 88, 12, 0.08)', color: 'var(--primary-brand)', fontSize: '0.78rem', fontWeight: 800, padding: '5px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                                <span style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', fontSize: '0.78rem', fontWeight: 800, padding: '5px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                     Careers & Recruitment
                                                 </span>
                                                 <span className="catalog-difficulty-badge directory">
@@ -540,7 +540,7 @@ const Learn = () => {
                                             </div>
 
                                             <div className="static-guide-content-reader">
-                                                <h2 style={{ fontSize: '2.2rem', fontFamily: 'var(--font-head)', fontWeight: 900, color: 'var(--text-main)', margin: '15px 0 25px', borderBottom: '1px solid rgba(234, 88, 12, 0.1)', paddingBottom: '15px' }}>
+                                                <h2 style={{ fontSize: '2.2rem', fontFamily: 'var(--font-head)', fontWeight: 900, color: 'var(--text-main)', margin: '15px 0 25px', borderBottom: '1px solid rgba(59, 16, 33, 0.1)', paddingBottom: '15px' }}>
                                                     Placement Directory
                                                 </h2>
                                                 
@@ -550,9 +550,9 @@ const Learn = () => {
                                                 </div>
 
                                                 <div style={{ marginTop: '30px' }} className="animate-enter">
-                                                    <div style={{ marginBottom: '45px', padding: '35px', background: 'linear-gradient(135deg, rgba(234, 88, 12, 0.03), rgba(100, 116, 139, 0.03))', borderRadius: '20px', border: '1px solid rgba(234, 88, 12, 0.12)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(0, 0, 0, 0.02)', position: 'relative', overflow: 'hidden' }}>
+                                                    <div style={{ marginBottom: '45px', padding: '35px', background: 'linear-gradient(135deg, rgba(59, 16, 33, 0.03), rgba(100, 116, 139, 0.03))', borderRadius: '20px', border: '1px solid rgba(59, 16, 33, 0.12)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(0, 0, 0, 0.02)', position: 'relative', overflow: 'hidden' }}>
                                                         <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(100, 116, 139, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
-                                                        <div style={{ position: 'absolute', bottom: '-50px', left: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
+                                                        <div style={{ position: 'absolute', bottom: '-50px', left: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(59, 16, 33, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
 
                                                         <h3 style={{ fontSize: '1.4rem', fontFamily: 'var(--font-head)', fontWeight: 800, color: 'var(--text-main)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                                             <i className="fas fa-rocket" style={{ color: 'var(--primary-brand)' }}></i> Placement Success Portal
@@ -567,7 +567,7 @@ const Learn = () => {
                                                                 target="_blank" 
                                                                 rel="noreferrer" 
                                                                 className="wa-glow-btn"
-                                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--primary-brand)', color: 'white', fontSize: '0.9rem', padding: '12px 24px', borderRadius: '30px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 15px rgba(234, 88, 12, 0.35)', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
+                                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--primary-brand)', color: 'white', fontSize: '0.9rem', padding: '12px 24px', borderRadius: '30px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 15px rgba(59, 16, 33, 0.35)', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
                                                             >
                                                                 <i className="fab fa-whatsapp" style={{ fontSize: '1.25rem' }}></i> Join WhatsApp Community
                                                             </a>
@@ -696,7 +696,7 @@ const Learn = () => {
                                                             border: 1px solid #334155;
                                                         }
                                                         .info-note {
-                                                            background: rgba(234, 88, 12, 0.05);
+                                                            background: rgba(59, 16, 33, 0.05);
                                                             border-left: 4px solid var(--primary-brand);
                                                             padding: 15px 20px;
                                                             border-radius: 4px 10px 10px 4px;
@@ -753,7 +753,7 @@ const Learn = () => {
                                                     {activeChapter.quiz && (
                                                         <div className="guides-quiz-container">
                                                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-                                                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(234, 88, 12, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-brand)' }}>
+                                                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(59, 16, 33, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-brand)' }}>
                                                                     <i className="fas fa-question-circle"></i>
                                                                 </div>
                                                                 <h4 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-main)' }}>Test Yourself (Quick Checkpoint)</h4>

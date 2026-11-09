@@ -277,7 +277,7 @@ const ChatWidget = () => {
                     case 'contact':
                         replyHTML = `<strong>Contact Tech Roxx:</strong><br/>` +
                                     `• <strong>Mobile / WhatsApp:</strong> +91 7659906008<br/>` +
-                                    `• <strong>Email:</strong> info.e@techroxx.in<br/><br/>` +
+                                    `• <strong>Email:</strong> ceo@techroxx.in<br/><br/>` +
                                     `Redirecting you to the <strong>Contact Us</strong> page for address, maps, and enrollment forms!` +
                                     `<div class='chat-quick-replies'>` +
                                     `<button class='chat-quick-reply-btn' data-query='Join WhatsApp Community'>WhatsApp Community</button>` +

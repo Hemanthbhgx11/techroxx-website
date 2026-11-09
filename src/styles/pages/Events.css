@@ -3,7 +3,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
 
 :root {
-    --primary-brand-light: rgba(234, 88, 12, 0.1);
+    --primary-brand-light: rgba(59, 16, 33, 0.1);
 }
 
 .events-page * { 
@@ -47,10 +47,11 @@
     z-index: 0;
     pointer-events: none;
 }
-.glow-orb-orange {
+.glow-orb-orange,
+.glow-orb-burgundy {
     top: -100px;
     right: -50px;
-    background: radial-gradient(circle, rgba(234, 88, 12, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(59, 16, 33, 0.15) 0%, transparent 70%);
 }
 .glow-orb-slate {
     bottom: -150px;
@@ -108,7 +109,7 @@
 .portfolio-card:hover {
     transform: translateY(-6px);
     border-color: var(--primary-brand);
-    box-shadow: 0 15px 35px rgba(234, 88, 12, 0.1);
+    box-shadow: 0 15px 35px rgba(59, 16, 33, 0.1);
 }
 .portfolio-card.completed-program:hover {
     border-color: #475569;
@@ -195,9 +196,9 @@
     border: none;
 }
 .events-page .btn-primary:hover {
-    background: #c2410c;
+    background: #3B1021;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
+    box-shadow: 0 8px 20px rgba(59, 16, 33, 0.25);
 }
 
 /* Corporate collaboration CTA banner styling */
