@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, Navigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { Sparkles, Target, UserPlus, Briefcase, ArrowRight, Settings, CheckCircle2, Calendar, Cpu, Rocket } from 'lucide-react';
 import { loadGlobalData } from '../utils/dataLoader';
 import { ParticipantExperiences, parsePerformersJSON } from '../components/AchievementPortal';
@@ -51,14 +50,7 @@ const SectionBadge = ({ children }) => (
 );
 
 const Home = () => {
-    const { isAuthenticated } = useAuth();
     const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
-    const allowPublic = searchParams.get('public') === 'true';
-
-    if (isAuthenticated && !allowPublic) {
-        return <Navigate to="/dashboard" replace />;
-    }
     const [events, setEvents] = useState([]);
     const [eventMetrics, setEventMetrics] = useState({ eventsOrganized: 0, participantsReached: 0 });
     const [gallery, setGallery] = useState([]);
