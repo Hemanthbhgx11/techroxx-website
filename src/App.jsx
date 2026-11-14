@@ -1,6 +1,8 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/ProtectedRoute';
 
 // Keep critical, small, or initial views synchronously imported to avoid initial loading flicker
 import Home from './pages/Home';
@@ -8,6 +10,9 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Dashboard from './pages/Dashboard';
 
 // Lazy load large/heavy pages
 const DepartmentDetails = lazy(() => import('./pages/DepartmentDetails'));
@@ -66,38 +71,73 @@ const LoadingFallback = () => (
 
 const App = () => {
     return (
-        <Router>
-            <Suspense fallback={<LoadingFallback />}>
-                <Routes>
-                    <Route path="learn/sandbox" element={<CodeSandbox />} />
-                    <Route path="/" element={<Layout />}>
-                        <Route index element={<Home />} />
-                        <Route path="about" element={<About />} />
-                        <Route path="departments" element={<Navigate to="/services" replace />} />
-                        <Route path="departments/:id" element={<Navigate to="/services" replace />} />
-                        <Route path="services" element={<Services />} />
-                        <Route path="services/:slug" element={<DepartmentDetails />} />
-                        <Route path="services/:slug/topic/:topicId" element={<TopicDetails />} />
-                        <Route path="services/programs/:id" element={<ProgramDetails />} />
-                        <Route path="services/consultancy/:id" element={<ConsultancyDetails />} />
-                        <Route path="services/job-roles" element={<JobRoles />} />
-                        <Route path="services/job-architect" element={<JobArchitect />} />
-                        <Route path="learn" element={<Learn />} />
-                        <Route path="learn/:courseId" element={<Learn />} />
-                        <Route path="learn/:courseId/:chapterSlug" element={<Learn />} />
-                        <Route path="careers" element={<Careers />} />
-                        <Route path="careers/:profileId" element={<Careers />} />
-                        <Route path="partners" element={<Navigate to="/careers" replace />} />
-                        <Route path="contact" element={<Contact />} />
-                        <Route path="gallery" element={<Gallery />} />
-                        <Route path="events" element={<Events />} />
-                        <Route path="events/:eventSlug" element={<EventDetails />} />
-                        <Route path="privacy-policy" element={<PrivacyPolicy />} />
-                        <Route path="terms-of-service" element={<TermsOfService />} />
-                    </Route>
-                </Routes>
-            </Suspense>
-        </Router>
+        <AuthProvider>
+            <Router>
+                <Suspense fallback={<LoadingFallback />}>
+                    <Routes>
+                        <Route path="learn/sandbox" element={<CodeSandbox />} />
+                        <Route path="login" element={<Login />} />
+                        <Route path="signup" element={<Signup />} />
+                        <Route
+                            path="dashboard"
+                            element={
+                                <ProtectedRoute>
+                                    <Dashboard />
+                                </ProtectedRoute>
+                            }
+                        />
+
+                        <Route path="/" element={<Layout />}>
+                            <Route index element={<Home />} />
+                            <Route path="about" element={<About />} />
+                            <Route path="departments" element={<Navigate to="/services" replace />} />
+                            <Route path="departments/:id" element={<Navigate to="/services" replace />} />
+                            <Route path="services" element={<Services />} />
+                            <Route path="services/:slug" element={<DepartmentDetails />} />
+                            <Route path="services/:slug/topic/:topicId" element={<TopicDetails />} />
+                            <Route path="services/programs/:id" element={<ProgramDetails />} />
+                            <Route path="services/consultancy/:id" element={<ConsultancyDetails />} />
+                            <Route path="services/job-roles" element={<JobRoles />} />
+                            <Route path="services/job-architect" element={<JobArchitect />} />
+                            <Route path="learn" element={<Learn />} />
+                            <Route
+                                path="learn/:courseId"
+                                element={
+                                    <ProtectedRoute>
+                                        <Learn />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route
+                                path="learn/:courseId/:chapterSlug"
+                                element={
+                                    <ProtectedRoute>
+                                        <Learn />
+                                    </ProtectedRoute>
+                                }
+                            />
+                            <Route path="events" element={<Events />} />
+                            <Route
+                                path="events/:eventSlug"
+                                element={
+                                    <ProtectedRoute>
+                                        <EventDetails />
+                                    </ProtectedRoute>
+                                }
+                            />
+
+                            <Route path="careers" element={<Careers />} />
+                            <Route path="careers/:profileId" element={<Careers />} />
+                            <Route path="partners" element={<Navigate to="/careers" replace />} />
+                            <Route path="contact" element={<Contact />} />
+                            <Route path="gallery" element={<Gallery />} />
+                            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+                            <Route path="terms-of-service" element={<TermsOfService />} />
+                        </Route>
+                    </Routes>
+                </Suspense>
+            </Router>
+        </AuthProvider>
     );
 };
 

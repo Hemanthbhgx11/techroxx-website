@@ -725,7 +725,7 @@ export const ParticipantExperiences = ({ performers = [], eventSlug = 'ignite-ai
 
     return (
         <section className="py-24 px-6 bg-[var(--bg-secondary)] border-y border-[var(--border)] overflow-hidden">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-6xl mx-auto">
                 {/* Community Moments / Media Strip */}
                 <div className="mb-24">
                     <div className="text-center mb-12">

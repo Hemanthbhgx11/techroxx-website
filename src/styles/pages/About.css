@@ -48,23 +48,21 @@
                     position: relative;
                     z-index: 10;
                 }
-                .hero-badge {
-                    display: inline-block;
-                    background: rgba(59, 16, 33, 0.08);
-                    border: 1px solid rgba(59, 16, 33, 0.2);
-                    color: var(--primary-brand);
+                .hero-badge, .page-header-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: rgba(59, 16, 33, 0.8) !important;
+                    border: 1px solid rgba(201, 182, 192, 0.45) !important;
+                    color: #F5EDE7 !important;
                     padding: 6px 16px;
-                    border-radius: 30px;
-                    font-size: 0.8rem;
+                    border-radius: 9999px;
+                    font-size: 0.78rem;
                     font-weight: 700;
-                    letter-spacing: 1.5px;
+                    letter-spacing: 1.2px;
                     text-transform: uppercase;
-                    margin-bottom: 25px;
-                }
-                html[data-theme='dark'] .hero-badge {
-                    background: rgba(59, 16, 33, 0.12);
-                    border: 1px solid rgba(59, 16, 33, 0.3);
-                    color: var(--primary-brand);
+                    margin-bottom: 16px;
+                    box-shadow: 0 4px 16px rgba(59, 16, 33, 0.4);
                 }
                 .about-hero-title {
                     font-family: var(--font-head);
@@ -170,7 +168,7 @@
                 }
                 .ecosystem-columns-container {
                     display: grid;
-                    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+                    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
                     gap: 30px;
                     margin-top: 40px;
                 }
@@ -825,6 +823,7 @@
                 .tour-btn-row {
                     display: flex;
                     justify-content: center;
+                    gap: 16px;
                 }
 
                 /* --- RESPONSIVE MEDIA ADAPTATION --- */

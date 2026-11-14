@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Lock, X, ArrowRight, UserPlus, ShieldCheck, BookOpen, CheckCircle2, Search, ArrowLeft, FolderOpen } from 'lucide-react';
 import { placementCompanies } from '../data/constants';
 import { COURSES } from '../data/coursesIndex';
 import { marked } from 'marked';
@@ -20,7 +22,7 @@ const getCourseImage = (id) => {
         case 'pcb-design': 
             return 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=600';
         case 'agentic-ai': 
-            return 'https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=600';
+            return 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=600';
         case 'mern-fullstack': 
             return 'https://images.unsplash.com/photo-1618477388954-7852f32655ec?q=80&w=600';
         case 'python-oop':
@@ -33,6 +35,11 @@ const getCourseImage = (id) => {
 const Learn = () => {
     const { courseId, chapterSlug } = useParams();
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
+
+    // Authentication Guard & Prompt Modal State
+    const [showAuthModal, setShowAuthModal] = useState(false);
+    const [pendingItem, setPendingItem] = useState(null);
 
     // Catalog filtering
     const [catalogSearch, setCatalogSearch] = useState('');
@@ -76,16 +83,33 @@ const Learn = () => {
         };
     }, [isSidebarOpen, courseId]);
 
+    // Access handler with authentication verification
+    const handleOpenGuide = (item) => {
+        if (!isAuthenticated) {
+            setPendingItem(item);
+            setShowAuthModal(true);
+            return;
+        }
+        navigate(item.type === 'guide' ? '/learn/placement-guide' : `/learn/${item.id}`);
+    };
+
+    // Prompt auth if user directly navigates to a tutorial or placement guide without active session
+    useEffect(() => {
+        if (courseId && !isAuthenticated) {
+            setShowAuthModal(true);
+        }
+    }, [courseId, isAuthenticated]);
+
     // Handle course/lesson routing defaults
     useEffect(() => {
-        if (courseId && courseId !== 'placement-guide') {
+        if (courseId && courseId !== 'placement-guide' && isAuthenticated) {
             const course = COURSES[courseId];
             if (course && !chapterSlug) {
                 // If course specified but no chapter slug, redirect to first chapter
                 navigate(`/learn/${courseId}/${course.chapters[0].slug}`, { replace: true });
             }
         }
-    }, [courseId, chapterSlug, navigate]);
+    }, [courseId, chapterSlug, navigate, isAuthenticated]);
 
     // Helper for icons and colors
     const getCourseIcon = (id, slug) => {
@@ -192,31 +216,25 @@ const Learn = () => {
         <>
             {!courseId ? (
                 /* --- SECTION A: HUB / LEARNING CATALOG --- */
-                <section className="section-padding learn-catalog-page animate-enter" style={{ background: 'var(--bg-dark)', padding: '120px 0 80px 0' }}>
-                    <div className="page-header-banner" style={{ 
-                        backgroundImage: `url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1200')`,
-                        height: 'auto',
-                        minHeight: '340px',
-                        padding: '65px 0',
-                        marginTop: '0px'
-                    }}>
-                        <div className="container" style={{ width: '100%' }}>
-                            <div className="page-header-content" style={{ maxWidth: '800px' }}>
-                                <span className="learning-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(59, 16, 33, 0.12)', border: '1px solid #C9B6C0', color: 'var(--primary-brand)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '20px' }}>
-                                    <i className="fas fa-graduation-cap"></i> Tech Roxx Learn Hub
+                <div className="learn-catalog-page animate-enter">
+                    <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1600')" }}>
+                        <div className="container relative z-10">
+                            <div className="page-header-content">
+                                <span className="page-header-badge">
+                                    <BookOpen size={14} className="inline mr-1" /> Tech Roxx Learn Hub
                                 </span>
-                                <h1 className="page-header-title" style={{ fontSize: '3.2rem', fontWeight: 900, marginBottom: '15px', color: '#ffffff' }}>Learning & Directory Portal</h1>
-                                <p className="page-header-desc" style={{ fontSize: '1.02rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>
+                                <h1 className="page-header-title">Learning &amp; Directory Portal</h1>
+                                <p className="page-header-desc">
                                     Master industry-aligned technical curricula, test your skills, and leverage direct career recruitment directories mapped for high-performance engineers.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="container" style={{ marginTop: '50px' }}>
+                    <div className="container" style={{ marginTop: '50px', paddingBottom: '80px' }}>
                         <div className="catalog-control-panel glass-panel" style={{ display: 'flex', gap: '20px', background: 'var(--bg-card)', border: 'var(--glass-border)', padding: '20px', borderRadius: '16px', marginBottom: '30px', flexWrap: 'wrap', alignItems: 'center' }}>
                             <div className="catalog-search-wrapper" style={{ flex: 1, position: 'relative', minWidth: '260px' }}>
-                                <i className="fas fa-search" style={{ position: 'absolute', left: '15px', top: '15px', color: 'var(--text-muted)' }}></i>
+                                <Search size={16} style={{ position: 'absolute', left: '15px', top: '15px', color: 'var(--text-muted)' }} />
                                 <input 
                                     type="text" 
                                     placeholder="Search directories & tutorials..." 
@@ -230,18 +248,20 @@ const Learn = () => {
 
                         {filteredCatalog.length === 0 ? (
                             <div className="glass-panel" style={{ padding: '60px 20px', textAlign: 'center', border: 'var(--glass-border)', borderRadius: '24px', marginTop: '30px' }}>
-                                <i className="fas fa-search-minus" style={{ fontSize: '3rem', color: 'var(--primary-brand)', marginBottom: '15px' }}></i>
+                                <Search size={40} className="text-[#3B1021] mx-auto mb-3 opacity-40" />
                                 <h2 style={{ color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: '1.5rem', margin: '0 0 10px 0' }}>No Results Found</h2>
                                 <p style={{ color: 'var(--text-muted)', maxWidth: '400px', margin: '8px auto' }}>Please adjust your search keywords.</p>
                             </div>
                         ) : (
-                            <div className="ecom-catalog-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '30px' }}>
+                            <div className="ecom-catalog-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '30px' }}>
                                 {filteredCatalog.map(item => {
                                     return (
                                         <div 
                                             key={item.id} 
                                             className="ecom-catalog-card"
+                                            onClick={() => handleOpenGuide(item)}
                                             style={{
+                                                cursor: 'pointer',
                                                 background: 'var(--bg-card)',
                                                 border: 'var(--glass-border)',
                                                 borderRadius: '20px',
@@ -264,6 +284,7 @@ const Learn = () => {
                                                     src={getCourseImage(item.id)} 
                                                     alt={item.title} 
                                                     className="card-banner-img"
+                                                    onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600'; }}
                                                     style={{
                                                         width: '100%',
                                                         height: '100%',
@@ -283,10 +304,10 @@ const Learn = () => {
                                                     position: 'absolute',
                                                     top: '15px',
                                                     left: '15px',
-                                                    background: item.type === 'guide' ? 'rgba(59, 16, 33, 0.85)' : 'rgba(16, 185, 129, 0.85)',
+                                                    background: item.type === 'guide' ? 'rgba(59, 16, 33, 0.9)' : 'rgba(82, 24, 48, 0.9)',
                                                     backdropFilter: 'blur(4px)',
                                                     color: 'white',
-                                                    border: '1px solid rgba(255,255,255,0.1)',
+                                                    border: '1px solid rgba(255,255,255,0.2)',
                                                     fontSize: '0.72rem',
                                                     fontWeight: 800,
                                                     padding: '4px 10px',
@@ -327,7 +348,7 @@ const Learn = () => {
                                                 <ul style={{ padding: 0, listStyle: 'none', margin: '0 0 25px 0', display: 'grid', gap: '8px' }}>
                                                     {item.features.slice(0, 3).map((f, i) => (
                                                         <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-main)' }}>
-                                                            <i className="fas fa-check" style={{ color: 'var(--primary-brand)', fontSize: '0.72rem' }}></i> {f}
+                                                            <CheckCircle2 size={13} className="text-[#3B1021] shrink-0" /> {f}
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -341,12 +362,15 @@ const Learn = () => {
                                                     </div>
                     
                                                     <button
-                                                        onClick={() => navigate(item.type === 'guide' ? '/learn/placement-guide' : `/learn/${item.id}`)}
-                                                        className="btn btn-secondary"
+                                                        onClick={(e) => {
+                                                             e.stopPropagation();
+                                                             handleOpenGuide(item);
+                                                        }}
+                                                        className="btn btn-primary"
                                                         style={{
-                                                            background: 'var(--primary-brand)',
-                                                            color: 'white',
-                                                            border: 'none',
+                                                            background: '#3B1021',
+                                                            color: '#ffffff',
+                                                            border: '1px solid rgba(201, 182, 192, 0.4)',
                                                             padding: '10px 22px',
                                                             borderRadius: '30px',
                                                             fontWeight: 700,
@@ -356,10 +380,11 @@ const Learn = () => {
                                                             display: 'flex',
                                                             alignItems: 'center',
                                                             gap: '8px',
-                                                            boxShadow: '0 4px 12px rgba(59, 16, 33, 0.2)'
+                                                            boxShadow: '0 4px 12px rgba(59, 16, 33, 0.25)'
                                                         }}
                                                     >
-                                                        <i className={item.type === 'guide' ? 'fas fa-folder-open' : 'fas fa-book-open'}></i> {item.type === 'guide' ? 'Open Directory' : 'Start Learning'}
+                                                        {item.type === 'guide' ? <FolderOpen size={15} color="#ffffff" /> : <BookOpen size={15} color="#ffffff" />}
+                                                        <span style={{ color: '#ffffff' }}>{item.type === 'guide' ? 'Open Directory' : 'Start Learning'}</span>
                                                     </button>
                                                 </div>
                                             </div>
@@ -369,7 +394,7 @@ const Learn = () => {
                             </div>
                         )}
                     </div>
-                </section>
+                </div>
             ) : (
                 /* --- SECTION B: INTERACTIVE READING WORKSPACE / DETAIL VIEWS --- */
                 <>
@@ -922,6 +947,210 @@ const Learn = () => {
                         </div>
                     </div>
                 </>
+            )}
+
+            {/* APPLE UI LIGHT THEME AUTHENTICATION MODAL */}
+            {showAuthModal && (
+                <div
+                    className="apple-auth-modal-overlay"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) {
+                            setShowAuthModal(false);
+                            if (courseId) navigate('/learn');
+                        }
+                    }}
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        zIndex: 99999,
+                        backgroundColor: 'rgba(26, 14, 20, 0.55)',
+                        backdropFilter: 'blur(12px)',
+                        WebkitBackdropFilter: 'blur(12px)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '20px',
+                    }}
+                >
+                    <div
+                        className="apple-auth-modal-card"
+                        style={{
+                            background: '#FFFFFF',
+                            borderRadius: '24px',
+                            padding: '36px 32px',
+                            maxWidth: '460px',
+                            width: '100%',
+                            boxShadow: '0 24px 60px rgba(59, 16, 33, 0.22)',
+                            border: '1px solid rgba(200, 184, 173, 0.55)',
+                            textAlign: 'center',
+                            position: 'relative',
+                            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif",
+                        }}
+                    >
+                        {/* Close Button */}
+                        <button
+                            onClick={() => {
+                                setShowAuthModal(false);
+                                if (courseId) navigate('/learn');
+                            }}
+                            style={{
+                                position: 'absolute',
+                                top: '20px',
+                                right: '20px',
+                                background: '#F5EDE7',
+                                border: 'none',
+                                borderRadius: '50%',
+                                width: '32px',
+                                height: '32px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                color: '#6B5B53',
+                                transition: 'all 0.2s ease',
+                            }}
+                            title="Close"
+                        >
+                            <X size={16} />
+                        </button>
+
+                        {/* Lock Icon Badge */}
+                        <div
+                            style={{
+                                width: '56px',
+                                height: '56px',
+                                borderRadius: '50%',
+                                background: '#F4EFF2',
+                                border: '1px solid rgba(59, 16, 33, 0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                                color: '#3B1021',
+                            }}
+                        >
+                            <Lock size={26} />
+                        </div>
+
+                        <span
+                            style={{
+                                display: 'inline-block',
+                                fontSize: '10px',
+                                fontWeight: 800,
+                                letterSpacing: '1.2px',
+                                textTransform: 'uppercase',
+                                color: '#3B1021',
+                                background: '#F4EFF2',
+                                padding: '4px 10px',
+                                borderRadius: '20px',
+                                marginBottom: '12px',
+                            }}
+                        >
+                            Authentication Required
+                        </span>
+
+                        <h3
+                            style={{
+                                fontSize: '22px',
+                                fontWeight: 800,
+                                color: '#1A0E14',
+                                margin: '0 0 10px',
+                                letterSpacing: '-0.3px',
+                            }}
+                        >
+                            Sign In to Access Guide
+                        </h3>
+
+                        <p
+                            style={{
+                                fontSize: '13.5px',
+                                color: '#6B5B53',
+                                lineHeight: 1.55,
+                                margin: '0 0 24px',
+                            }}
+                        >
+                            {pendingItem?.title ? (
+                                <>
+                                    Access to <strong style={{ color: '#1A0E14' }}>{pendingItem.title}</strong> and its interactive syllabus, live code compiler, and career placement resources requires an active Techroxx account.
+                                </>
+                            ) : (
+                                <>
+                                    Techroxx curriculum guides, interactive code sandboxes, and career tracks require an active account to track your progress and protect proprietary content.
+                                </>
+                            )}
+                        </p>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                            <button
+                                onClick={() => {
+                                    const targetPath = pendingItem
+                                        ? (pendingItem.type === 'guide' ? '/learn/placement-guide' : `/learn/${pendingItem.id}`)
+                                        : (courseId ? `/learn/${courseId}` : '/learn');
+                                    navigate('/login', { state: { from: targetPath } });
+                                }}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '8px',
+                                    background: '#3B1021',
+                                    color: '#FFFFFF',
+                                    border: 'none',
+                                    padding: '12px 20px',
+                                    borderRadius: '12px',
+                                    fontSize: '13.5px',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                    boxShadow: '0 4px 14px rgba(59, 16, 33, 0.25)',
+                                    transition: 'all 0.2s ease',
+                                }}
+                            >
+                                <span>Sign In to Access</span>
+                                <ArrowRight size={15} />
+                            </button>
+
+                            <button
+                                onClick={() => navigate('/signup')}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '8px',
+                                    background: '#F5EDE7',
+                                    color: '#1A0E14',
+                                    border: '1px solid rgba(200, 184, 173, 0.6)',
+                                    padding: '12px 20px',
+                                    borderRadius: '12px',
+                                    fontSize: '13.5px',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                }}
+                            >
+                                <UserPlus size={15} />
+                                <span>Create New Account</span>
+                            </button>
+
+                            <button
+                                onClick={() => {
+                                    setShowAuthModal(false);
+                                    if (courseId) navigate('/learn');
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    border: 'none',
+                                    color: '#6B5B53',
+                                    fontSize: '12.5px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    padding: '8px 0 0',
+                                }}
+                            >
+                                Cancel and return to catalog
+                            </button>
+                        </div>
+                    </div>
+                </div>
             )}
         </>
     );

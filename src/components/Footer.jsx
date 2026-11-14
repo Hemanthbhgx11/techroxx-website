@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../img/logo_techroxx.webp';
-import { Sparkles, Target, Briefcase, Cpu } from 'lucide-react';
+import { MapPin, Phone, Mail } from 'lucide-react';
 
 const Footer = () => {
     const location = useLocation();
@@ -8,7 +8,7 @@ const Footer = () => {
 
     return (
         <footer className={`bg-[var(--bg-primary)] border-t-2 border-t-[#C9B6C0] pt-20 pb-8 ${hasSidebar ? 'ml-0 md:ml-64' : ''}`}>
-            <div className="max-w-7xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
                     <div className="md:col-span-5">
                         <Link to="/" className="inline-flex items-center gap-3 mb-6">
@@ -19,19 +19,19 @@ const Footer = () => {
                             A practical technology academy and engineering lab in Hyderabad bridging the gap between college education and industry execution.
                         </p>
                         <div className="flex gap-4">
-                            <a href="#" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
+                            <a href="https://www.linkedin.com/in/tech-roxxln/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
                                 <i className="fab fa-linkedin-in"></i>
                             </a>
-                            <a href="#" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
-                                <i className="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
+                            <a href="https://instagram.com/tech_roxx.ig" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
                                 <i className="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://youtube.com/@techroxxyt" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-[var(--surface-primary)] border border-[#C9B6C0]/50 flex items-center justify-center text-[var(--text-main)] hover:bg-[#3B1021] hover:text-white hover:border-[#3B1021] transition-all">
+                                <i className="fab fa-youtube"></i>
                             </a>
                         </div>
                     </div>
                     
-                    <div className="md:col-span-2 md:col-start-7">
+                    <div className="md:col-span-3 md:col-start-6">
                         <h4 className="text-[var(--text-main)] font-bold mb-6 uppercase tracking-wider text-sm">Explore</h4>
                         <ul className="space-y-4">
                             <li><Link to="/about" className="text-[var(--text-muted)] hover:text-[#3B1021] transition-colors">Our Story</Link></li>
@@ -45,15 +45,15 @@ const Footer = () => {
                         <h4 className="text-[var(--text-main)] font-bold mb-6 uppercase tracking-wider text-sm">Contact Us</h4>
                         <ul className="space-y-4">
                             <li className="flex items-start gap-4">
-                                <div className="mt-1 text-[#3B1021]"><i className="fas fa-map-marker-alt"></i></div>
+                                <div className="mt-1 text-[#3B1021]"><MapPin size={16} /></div>
                                 <span className="text-[var(--text-muted)]">Hyderabad, India<br/>Innovation Hub</span>
                             </li>
                             <li className="flex items-center gap-4">
-                                <div className="text-[#3B1021]"><i className="fas fa-phone"></i></div>
+                                <div className="text-[#3B1021]"><Phone size={16} /></div>
                                 <a href="tel:+917659906008" className="text-[var(--text-muted)] hover:text-[#3B1021] transition-colors">+91 7659906008</a>
                             </li>
                             <li className="flex items-center gap-4">
-                                <div className="text-[#3B1021]"><i className="fas fa-envelope"></i></div>
+                                <div className="text-[#3B1021]"><Mail size={16} /></div>
                                 <a href="mailto:ceo@techroxx.in" className="text-[var(--text-muted)] hover:text-[#3B1021] transition-colors">ceo@techroxx.in</a>
                             </li>
                         </ul>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { Sparkles, Target, UserPlus, Briefcase, ArrowRight, Settings, CheckCircle2, Calendar, Cpu, Rocket } from 'lucide-react';
 import { loadGlobalData } from '../utils/dataLoader';
 import { ParticipantExperiences, parsePerformersJSON } from '../components/AchievementPortal';
@@ -50,7 +51,14 @@ const SectionBadge = ({ children }) => (
 );
 
 const Home = () => {
+    const { isAuthenticated } = useAuth();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const allowPublic = searchParams.get('public') === 'true';
+
+    if (isAuthenticated && !allowPublic) {
+        return <Navigate to="/dashboard" replace />;
+    }
     const [events, setEvents] = useState([]);
     const [eventMetrics, setEventMetrics] = useState({ eventsOrganized: 0, participantsReached: 0 });
     const [gallery, setGallery] = useState([]);
@@ -213,12 +221,12 @@ const Home = () => {
             <HomeHero />
 
             {/* ── 2. ABOUT — with accent bar cards + stat strip ── */}
-            <section className="w-full py-24 md:py-32 px-6" style={{ background: 'var(--bg-primary)', scrollMarginTop: '80px' }}>
-                <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <section className="w-full py-20 md:py-28 px-6" style={{ background: 'var(--bg-primary)', scrollMarginTop: '80px' }}>
+                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
                     {/* Left copy */}
                     <div>
                         <SectionBadge>About TechRoxx</SectionBadge>
-                        <h2 className="text-4xl md:text-5xl font-black text-[var(--text-main)] mb-6 font-heading leading-tight">
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[var(--text-main)] mb-6 font-heading leading-tight">
                             Bridging the Gap Between<br />
                             <span style={{ color: '#3B1021' }}>College and Career</span>
                         </h2>
@@ -229,30 +237,16 @@ const Home = () => {
                             No endless theory — just real engineering that prepares you for top industry roles.
                         </p>
 
-                        {/* Stat strip */}
-                        <div className="flex flex-wrap gap-8 mb-10">
-                            {[
-                                { num: '5+', label: 'Years Active' },
-                                { num: '10K+', label: 'Engineers Trained' },
-                                { num: '50+', label: 'Partners' },
-                            ].map(({ num, label }) => (
-                                <div key={label}>
-                                    <div className="text-3xl font-black text-[#3B1021] font-heading leading-none">{num}</div>
-                                    <div className="text-xs text-[var(--text-muted)] font-semibold uppercase tracking-wider mt-1">{label}</div>
-                                </div>
-                            ))}
-                        </div>
-
                         <div className="flex gap-4 flex-wrap">
                             <button
                                 onClick={() => navigate('/about')}
-                                className="bg-[#3B1021] hover:bg-[#521830] text-white px-8 py-3 rounded-lg font-bold transition-all border border-[#C9B6C0]/35 shadow-[0_4px_16px_rgba(59,16,33,0.25)] hover:shadow-[0_8px_28px_rgba(59,16,33,0.35)] hover:-translate-y-0.5"
+                                className="bg-[#3B1021] hover:bg-[#521830] text-white px-8 py-3 rounded-xl font-bold transition-all border border-[#C9B6C0]/35 shadow-[0_4px_16px_rgba(59,16,33,0.25)] hover:shadow-[0_8px_28px_rgba(59,16,33,0.35)] hover:-translate-y-0.5"
                             >
                                 Our Story
                             </button>
                             <button
                                 onClick={() => navigate('/contact')}
-                                className="bg-transparent border-2 border-[#C9B6C0] text-[var(--text-main)] hover:border-[#3B1021] hover:text-[#3B1021] px-8 py-3 rounded-lg font-bold transition-colors"
+                                className="bg-transparent border-2 border-[#C9B6C0] text-[var(--text-main)] hover:border-[#3B1021] hover:text-[#3B1021] px-8 py-3 rounded-xl font-bold transition-colors"
                             >
                                 Join Us
                             </button>
@@ -263,25 +257,19 @@ const Home = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         {[
                             { icon: <Sparkles size={22} />, title: 'Hands-on Learning', body: 'Build working projects instead of memorizing textbook slides.' },
-                            { icon: <Target size={22} />, title: 'Practical Skills', body: 'Focus on modern tools and coding standards used in real teams.', offset: true },
+                            { icon: <Target size={22} />, title: 'Practical Skills', body: 'Focus on modern tools and coding standards used in real teams.' },
                             { icon: <UserPlus size={22} />, title: 'Mentorship', body: 'Learn directly from engineers who guide you through real challenges.' },
-                            { icon: <Briefcase size={22} />, title: 'Career Support', body: 'Build a verified portfolio that proves your capabilities to employers.', offset: true },
-                        ].map(({ icon, title, body, offset }) => (
+                            { icon: <Briefcase size={22} />, title: 'Career Support', body: 'Build a verified portfolio that proves your capabilities to employers.' },
+                        ].map(({ icon, title, body }) => (
                             <div
                                 key={title}
-                                className={`bg-[var(--surface-primary)] rounded-2xl border border-[var(--border)] hover:border-[#3B1021] hover:shadow-[0_8px_32px_rgba(59,16,33,0.1)] transition-all duration-300 overflow-hidden group${offset ? ' sm:translate-y-6' : ''}`}
+                                className="bg-[var(--surface-primary)] rounded-2xl border border-[var(--border)] hover:border-[#3B1021] hover:shadow-[0_8px_32px_rgba(59,16,33,0.1)] transition-all duration-300 overflow-hidden group p-6"
                             >
-                                {/* Burgundy left accent bar */}
-                                <div className="flex">
-                                    <div className="w-1 bg-[#3B1021] group-hover:bg-[#521830] transition-colors shrink-0 rounded-l-2xl" />
-                                    <div className="p-6">
-                                        <div className="w-11 h-11 rounded-xl bg-[#C9B6C0]/25 text-[#3B1021] group-hover:bg-[#3B1021] group-hover:text-white flex items-center justify-center mb-4 transition-all duration-300">
-                                            {icon}
-                                        </div>
-                                        <h3 className="text-[var(--text-main)] font-bold mb-1.5">{title}</h3>
-                                        <p className="text-[var(--text-muted)] text-sm leading-relaxed">{body}</p>
-                                    </div>
+                                <div className="w-11 h-11 rounded-xl bg-[#C9B6C0]/25 text-[#3B1021] group-hover:bg-[#3B1021] group-hover:text-white flex items-center justify-center mb-4 transition-all duration-300">
+                                    {icon}
                                 </div>
+                                <h3 className="text-[var(--text-main)] font-bold mb-1.5 font-heading text-lg">{title}</h3>
+                                <p className="text-[var(--text-muted)] text-sm leading-relaxed">{body}</p>
                             </div>
                         ))}
                     </div>
@@ -293,7 +281,7 @@ const Home = () => {
                 className="w-full py-24 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
-                <div className="max-w-7xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <SectionBadge>What We Do</SectionBadge>
                         <h2 className="text-4xl font-black text-[var(--text-main)] mb-5 font-heading">
@@ -361,7 +349,7 @@ const Home = () => {
                 className="w-full py-24 px-6 overflow-hidden"
                 style={{ background: 'var(--bg-primary)', scrollMarginTop: '80px' }}
             >
-                <div className="max-w-7xl mx-auto mb-12 flex justify-between items-end">
+                <div className="max-w-6xl mx-auto mb-12 flex justify-between items-end">
                     <div>
                         <SectionBadge>Events &amp; Workshops</SectionBadge>
                         <h2 className="text-3xl md:text-4xl font-black text-[var(--text-main)] font-heading">
@@ -379,9 +367,9 @@ const Home = () => {
                     </button>
                 </div>
 
-                <div className="max-w-7xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <div
-                        className="flex overflow-x-auto pb-6 gap-6 snap-x snap-mandatory"
+                        className={`flex pb-6 gap-6 ${events.length > 0 && events.length <= 2 ? 'justify-center flex-wrap' : 'overflow-x-auto snap-x snap-mandatory'}`}
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
                         {events.length > 0 ? events.map((event, idx) => (
@@ -432,7 +420,7 @@ const Home = () => {
                 className="w-full py-24 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
-                <div className="max-w-7xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <SectionBadge>Technologies</SectionBadge>
                         <h2 className="text-3xl md:text-4xl font-black text-[var(--text-main)] mb-5 font-heading">
@@ -501,7 +489,7 @@ const Home = () => {
                 {/* Subtle ambient glow */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full pointer-events-none" style={{ background: 'rgba(59,16,33,0.04)', filter: 'blur(120px)' }} />
 
-                <div className="max-w-7xl mx-auto relative z-10">
+                <div className="max-w-6xl mx-auto relative z-10">
                     <div className="text-center max-w-3xl mx-auto mb-12">
                         <SectionBadge>Our Programs &amp; Pathways</SectionBadge>
                         <h2 className="text-3xl md:text-5xl font-black text-[var(--text-main)] mb-5 font-heading leading-tight">
@@ -510,27 +498,6 @@ const Home = () => {
                         <p className="text-[var(--text-muted)] text-lg leading-relaxed">
                             Whether you're a college student building your first project or a company looking for skilled engineers, we have a pathway for you.
                         </p>
-                    </div>
-
-                    {/* Impact Metrics Banner */}
-                    <div className="bg-[var(--surface-primary)] border border-[#C9B6C0]/50 rounded-2xl p-6 sm:p-8 mb-12 shadow-lg flex flex-wrap justify-between items-center gap-6">
-                        <div className="flex items-center gap-4">
-                            <div className="w-12 h-12 rounded-xl bg-[#3B1021] text-white flex items-center justify-center border border-[#C9B6C0]/40 shadow-[0_0_20px_rgba(59,16,33,0.25)] shrink-0">
-                                <Sparkles size={22} className="text-[#C9B6C0]" />
-                            </div>
-                            <div>
-                                <h3 className="text-lg font-bold text-[var(--text-main)] font-heading">Empowering Practical Tech Talent</h3>
-                                <p className="text-[var(--text-muted)] text-sm">Direct pathways connecting motivated learners with real corporate opportunities.</p>
-                            </div>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-6 sm:gap-10 border-t sm:border-t-0 sm:border-l border-[var(--border)] pt-4 sm:pt-0 sm:pl-10">
-                            {[['10,000+', 'Engineers & Learners'], ['50+', 'Industry Partners'], ['100+', 'Projects Built']].map(([num, label]) => (
-                                <div key={label} className="text-center sm:text-left">
-                                    <div className="text-2xl font-black text-[#3B1021] font-heading">{num}</div>
-                                    <div className="text-xs text-[var(--text-muted)] font-semibold uppercase tracking-wider">{label}</div>
-                                </div>
-                            ))}
-                        </div>
                     </div>
 
                     {/* 4 Pillar Cards with numbered backgrounds */}
@@ -605,7 +572,7 @@ const Home = () => {
                 className="w-full py-20 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
-                <div className="max-w-7xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <SectionBadge>Trusted Collaborations</SectionBadge>
                         <h3 className="text-2xl font-black text-[var(--text-main)] font-heading">

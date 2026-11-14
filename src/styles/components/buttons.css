@@ -42,7 +42,7 @@
 /* Secondary Button: Outlined with Muted Rose Grey Border */
 .btn-secondary {
     background: transparent;
-    color: var(--primary-brand) !important;
+    color: var(--primary-brand);
     border: 1.5px solid var(--accent-rose, #C9B6C0);
 }
 

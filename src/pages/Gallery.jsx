@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { loadGalleryData } from '../utils/dataLoader';
 import '../styles/pages/Gallery.css';
+import { Video, Sparkles } from 'lucide-react';
 
 const videoHighlights = [
     {
@@ -224,13 +225,16 @@ const Gallery = () => {
                 </div>
             )}
 
-            <div className="page-header-banner" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200')`, height: 'auto', minHeight: '380px', padding: '40px 0' }}>
-                <div className="container" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '30px' }}>
-                    <div className="page-header-content" style={{ flex: '1 1 500px', maxWidth: '650px' }}>
+            <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1600')" }}>
+                <div className="container relative z-10" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '30px' }}>
+                    <div className="page-header-content text-left" style={{ flex: '1 1 500px', maxWidth: '650px' }}>
+                        <span className="page-header-badge">
+                            <Sparkles size={14} className="inline mr-1" /> Campus Highlights &amp; Showcases
+                        </span>
                         <h1 className="page-header-title">Ecosystem Gallery</h1>
                         <p className="page-header-desc" style={{ marginBottom: '20px' }}>A visual showcase of live challenges, Hackathon prototypes, workshops, and ecosystem achievements.</p>
-                        <a href="https://youtube.com/@techroxxyt" target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: '8px 20px', fontSize: '0.8rem' }}>
-                            <i className="fab fa-youtube" style={{ marginRight: '8px' }}></i> Subscribe to Channel
+                        <a href="https://youtube.com/@techroxxyt" target="_blank" rel="noreferrer" className="btn btn-primary inline-flex items-center gap-2">
+                            <i className="fab fa-youtube"></i> Subscribe to Channel
                         </a>
                     </div>
                     

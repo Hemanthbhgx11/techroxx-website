@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import '../styles/pages/About.css';
 import { Link } from 'react-router-dom';
 import { loadTeamData } from '../utils/dataLoader';
+import { Boxes, GraduationCap, Laptop, Briefcase, ArrowRight, X, Mail, MapPin, Quote, Cpu, Brain, Zap, Sparkles } from 'lucide-react';
 
 const About = () => {
     const [team, setTeam] = useState([]);
@@ -102,7 +103,7 @@ const About = () => {
                 <div className="modal-backdrop" onClick={() => setSelectedMember(null)}>
                     <div className="modal-content-wrapper glass-panel" onClick={(e) => e.stopPropagation()}>
                         <button className="modal-close-btn" onClick={() => setSelectedMember(null)} aria-label="Close details">
-                            <i className="fas fa-times"></i>
+                            <X size={20} />
                         </button>
                         <div className="modal-body-layout">
                             <div className="modal-image-pane">
@@ -127,11 +128,11 @@ const About = () => {
                                 
                                 <div className="modal-extra-details">
                                     <div className="detail-row">
-                                        <span className="detail-lbl"><i className="fas fa-envelope"></i> Email:</span>
+                                        <span className="detail-lbl"><Mail size={14} className="inline mr-1" /> Email:</span>
                                         <span className="detail-val">{selectedMember.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@techroxx.in</span>
                                     </div>
                                     <div className="detail-row">
-                                        <span className="detail-lbl"><i className="fas fa-map-marker-alt"></i> Location:</span>
+                                        <span className="detail-lbl"><MapPin size={14} className="inline mr-1" /> Location:</span>
                                         <span className="detail-val">TechRoxx HQ, India</span>
                                     </div>
                                 </div>
@@ -151,26 +152,24 @@ const About = () => {
                 </div>
             )}
 
-            {/* STUNNING PARALLAX HERO SECTION */}
-            <div className="about-hero">
-                <div className="about-hero-glow-1"></div>
-                <div className="about-hero-glow-2"></div>
-                <div className="container" style={{ position: 'relative', zIndex: 10 }}>
-                    <div className="about-hero-content">
-                        <span className="hero-badge">Pioneering Next-Gen Learning</span>
-                        <h1 className="about-hero-title">The Tech Roxx Ecosystem</h1>
-                        <p className="about-hero-desc">
+            {/* UNIFIED PAGE HEADER BANNER */}
+            <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600')" }}>
+                <div className="container relative z-10">
+                    <div className="page-header-content">
+                        <span className="page-header-badge">
+                            <Sparkles size={14} className="inline mr-1" /> Pioneering Next-Gen Learning
+                        </span>
+                        <h1 className="page-header-title">The Tech Roxx Ecosystem</h1>
+                        <p className="page-header-desc">
                             We are a premier technical training and career development academy, designed to bridge the gap between academic education and industry performance. Through state-of-the-art labs, real-time industrial projects, and elite mentorship, we prepare students for engineering dominance.
                         </p>
-                        <div className="hero-action-buttons">
+                        <div className="flex items-center gap-3 mt-6 flex-wrap">
                             <a href="#ecosystem-hub" className="btn btn-primary">Explore Our Ecosystem</a>
-                            <Link to="/contact" className="btn btn-secondary" style={{ marginLeft: '15px' }}>Enroll Today</Link>
+                            <Link to="/contact" className="btn btn-secondary" style={{ background: 'rgba(255, 255, 255, 0.12)', color: '#ffffff', borderColor: 'rgba(255, 255, 255, 0.35)', backdropFilter: 'blur(8px)' }}>Enroll Today</Link>
                         </div>
                     </div>
                 </div>
             </div>
-
-
 
             {/* WHO WE ARE - VALUES & MISSION */}
             <section className="about-intro-section" id="who-we-are">
@@ -189,7 +188,7 @@ const About = () => {
                             <div className="visual-box">
                                 <div className="glowing-border-element"></div>
                                 <div className="visual-content">
-                                    <i className="fas fa-cubes visual-icon"></i>
+                                    <Boxes className="visual-icon text-[#3B1021] mx-auto mb-3" size={40} />
                                     <h4>360° Academic &amp; Career Guidance</h4>
                                     <p>From programming foundations to project portfolios and career support, we guide you through every milestone.</p>
                                 </div>
@@ -216,7 +215,7 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar blue-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><i className="fas fa-graduation-cap"></i></div>
+                                <div className="col-icon-box"><GraduationCap size={24} className="text-[#3B1021]" /></div>
                                 <h3>Academic Departments</h3>
                             </div>
                             <p className="col-teaser">Rigorous training curricula mapping core engineering paths directly to corporate engineering tasks.</p>
@@ -225,17 +224,17 @@ const About = () => {
                                 <div className="ecosystem-subcard">
                                     <h5>Computing & Systems (CSE / MCA / BCA)</h5>
                                     <p>Master Python syntax, Data Structures (DSA), AI/ML modeling, Computer Vision, Generative AI (LLMs, RAG, autonomous agents), MERN Full Stack, and AI-assisted programming (Vibe Coding).</p>
-                                    <Link to="/services/computing" className="ecosystem-action-link">Explore Computing Tracks <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/computing" className="ecosystem-action-link">Explore Computing Tracks <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Electra Engineering (ECE / EEE / EIE)</h5>
                                     <p>Connect physical devices to the cloud. Focuses on Internet of Things (IoT) protocols, Embedded Systems (Arduino, ESP32), Microcontrollers & Sensors, and EDA PCB Design.</p>
-                                    <Link to="/services/electra" className="ecosystem-action-link">Explore Electra Tracks <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/electra" className="ecosystem-action-link">Explore Electra Tracks <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Arts, Management & Analytics</h5>
                                     <p>Equip yourself with digital corporate tools. Covers Product Management with AI, HR Management + Data Analytics, Business Analytics, and SAP ERP ecosystems.</p>
-                                    <Link to="/services/arts-management" className="ecosystem-action-link">Explore Management Tracks <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/arts-management" className="ecosystem-action-link">Explore Management Tracks <ArrowRight size={14} /></Link>
                                 </div>
                             </div>
                         </div>
@@ -244,7 +243,7 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar red-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><i className="fas fa-laptop-code"></i></div>
+                                <div className="col-icon-box"><Laptop size={24} className="text-[#3B1021]" /></div>
                                 <h3>Ecosystem Programs</h3>
                             </div>
                             <p className="col-teaser">Ongoing career events, community gatherings, hackathons, and placement pipelines to launch careers.</p>
@@ -253,17 +252,17 @@ const About = () => {
                                 <div className="ecosystem-subcard">
                                     <h5>Placement Assistance Guide</h5>
                                     <p>Unlock structured job listings, resume mapping, and placement preparation for Tier-1 Product giants (Google, Qualcomm, Amazon) and Tier-2 Service firms (TCS, Infosys).</p>
-                                    <Link to="/services/programs/placement" className="ecosystem-action-link">Open Placement Guide <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/programs/placement" className="ecosystem-action-link">Open Placement Guide <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Internship Assistance Program</h5>
                                     <p>Acquire internship credentials by working on real-world projects in collaboration with corporate networks with active WhatsApp group updates.</p>
-                                    <Link to="/services/programs/internships" className="ecosystem-action-link">Open Internship Details <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/programs/internships" className="ecosystem-action-link">Open Internship Details <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Workshops, Hackathons & Webinars</h5>
                                     <p>Learn new skills rapidly through community-wide webinars, hands-on weekend hackathons, and past events showcases (such as our Instagram IoT workshops).</p>
-                                    <Link to="/services" className="ecosystem-action-link">Explore All Events <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services" className="ecosystem-action-link">Explore All Events <ArrowRight size={14} /></Link>
                                 </div>
                             </div>
                         </div>
@@ -272,7 +271,7 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar purple-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><i className="fas fa-handshake"></i></div>
+                                <div className="col-icon-box"><Briefcase size={24} className="text-[#3B1021]" /></div>
                                 <h3>Consultancy Wings</h3>
                             </div>
                             <p className="col-teaser">Specialized professional advisory divisions, visa processing units, and industrial R&D solutions.</p>
@@ -281,17 +280,17 @@ const About = () => {
                                 <div className="ecosystem-subcard">
                                     <h5>Foreign Education Counselling</h5>
                                     <p>Complete advising for school and college admissions abroad, university profile matching, visa processing, and international scholarship applications.</p>
-                                    <Link to="/services/consultancy/foreign-education" className="ecosystem-action-link">Open Study Abroad Advising <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services/consultancy/foreign-education" className="ecosystem-action-link">Open Study Abroad Advising <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Real Estate & Admissions Mapping</h5>
                                     <p>Expert advisory for buying, selling, and investing in high-yield properties, along with college admissions guidance for professional engineering courses.</p>
-                                    <Link to="/services" className="ecosystem-action-link">Explore Domestic Consulting <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services" className="ecosystem-action-link">Explore Domestic Consulting <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>R&D, STEM Initiatives & Product Sales</h5>
                                     <p>Providing innovation labs setups for startups, STEM curriculum programs, and sales channel optimization analysis.</p>
-                                    <Link to="/services" className="ecosystem-action-link">Explore R&D Initiatives <i className="fas fa-arrow-right"></i></Link>
+                                    <Link to="/services" className="ecosystem-action-link">Explore R&D Initiatives <ArrowRight size={14} /></Link>
                                 </div>
                             </div>
                         </div>
@@ -348,7 +347,7 @@ const About = () => {
                                     </div>
                                     <div className="ceo-vision-column animate-enter">
                                         <div className="vision-badge">
-                                            <i className="fas fa-quote-left"></i> Leader's Vision
+                                            <Quote size={14} className="inline mr-1" /> Leader's Vision
                                         </div>
                                         <h3 className="vision-title">Empowering the Next Generation of Hardware & Software Engineers</h3>
                                         <p className="vision-quote">
@@ -356,14 +355,14 @@ const About = () => {
                                         </p>
                                         <div className="vision-details">
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon"><i className="fas fa-microchip"></i></div>
+                                                <div className="detail-icon"><Cpu size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>Advanced Hardware Ecosystems</strong>
                                                     <span>Nurturing talent in high-speed VLSI, PCB routing, advanced microcontrollers, and IoT architectures.</span>
                                                 </div>
                                             </div>
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon"><i className="fas fa-brain"></i></div>
+                                                <div className="detail-icon"><Brain size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>AI & Emerging Technologies</strong>
                                                     <span>Integrating Generative AI and Machine Learning models to solve critical, large-scale telemetry problems.</span>
@@ -404,7 +403,7 @@ const About = () => {
                                     </div>
                                     <div className="ceo-vision-column animate-enter">
                                         <div className="vision-badge" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', border: '1px solid rgba(201, 182, 192, 0.45)' }}>
-                                            <i className="fas fa-quote-left"></i> Operational Vision
+                                            <Quote size={14} className="inline mr-1" /> Operational Vision
                                         </div>
                                         <h3 className="vision-title" style={{ color: 'var(--primary-brand)' }}>Driving Operational &amp; Program Excellence</h3>
                                         <p className="vision-quote">
@@ -412,14 +411,14 @@ const About = () => {
                                         </p>
                                         <div className="vision-details">
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)' }}><i className="fas fa-running"></i></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)' }}><Zap size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>Hands-on Training Sprints</strong>
                                                     <span>Directing practical workshops, active hackathons, and engineering bootcamps.</span>
                                                 </div>
                                             </div>
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(201, 182, 192, 0.2)', color: 'var(--primary-brand)' }}><i className="fas fa-graduation-cap"></i></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(201, 182, 192, 0.2)', color: 'var(--primary-brand)' }}><GraduationCap size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>Career Pathways &amp; Hiring</strong>
                                                     <span>Connecting student project portfolios directly with hiring companies and industry opportunities.</span>
@@ -479,7 +478,7 @@ const About = () => {
                             <p>Interact with our smart NLP Chatbot in the bottom-right corner! Simply type your questions or click our quick replies to get navigated around the campus ecosystem instantly.</p>
                             <div className="tour-btn-row">
                                 <Link to="/services" className="btn btn-primary">Browse All Courses</Link>
-                                <Link to="/contact" className="btn btn-secondary" style={{ marginLeft: '15px' }}>Contact Tech Roxx</Link>
+                                <Link to="/contact" className="btn btn-secondary">Contact Tech Roxx</Link>
                             </div>
                         </div>
                     </div>

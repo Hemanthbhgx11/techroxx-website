@@ -3,10 +3,28 @@ import '../styles/pages/Services.css';
 import { useNavigate } from 'react-router-dom';
 import { consultancyData } from '../data/constants';
 import { loadGlobalData } from '../utils/dataLoader';
+import { 
+    Presentation, Globe, Video, Code, Users, FolderGit2, Briefcase, 
+    Compass, Award, Target, ArrowRight, ChevronRight, Home, 
+    GraduationCap, ShoppingBag, FlaskConical, Atom 
+} from 'lucide-react';
+
 const departmentImages = {
     cse: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?q=80&w=400',
     ece: 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400',
     'arts-management': 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=400'
+};
+
+const renderConsultancyIcon = (key) => {
+    switch (key) {
+        case 'real-estate': return <Home size={28} className="text-[#3B1021]" />;
+        case 'admissions': return <GraduationCap size={28} className="text-[#3B1021]" />;
+        case 'foreign-education': return <Globe size={28} className="text-[#3B1021]" />;
+        case 'product-sales': return <ShoppingBag size={28} className="text-[#3B1021]" />;
+        case 'r-and-d': return <FlaskConical size={28} className="text-[#3B1021]" />;
+        case 'stem': return <Atom size={28} className="text-[#3B1021]" />;
+        default: return <Briefcase size={28} className="text-[#3B1021]" />;
+    }
 };
 
 const Services = () => {
@@ -30,16 +48,16 @@ const Services = () => {
 
     // Training Programs list - Placement Guide has been moved to /guides!
     const trainingPrograms = [
-        { id: 'workshops', icon: 'fa-chalkboard-teacher', text: 'Workshops', desc: 'Participate in hands-on practical masterclasses led by industry mentors.' },
-        { id: 'webservices', icon: 'fa-globe', text: 'Web Services & Portfolio', desc: 'Accelerate your digital footprint with custom portfolio development and hosting services.' },
-        { id: 'webinars', icon: 'fa-video', text: 'Webinars', desc: 'Join online sessions covering trending tech subjects, career roadmaps, and tool integrations.' },
-        { id: 'hackathons', icon: 'fa-code', text: 'Hackathons', desc: 'Collaborate in real-time building coding prototypes solving physical user problems.' },
-        { id: 'meetups', icon: 'fa-users', text: 'Meetups', desc: 'Connect with developers and electronics innovators in local community gatherings.' },
-        { id: 'projects', icon: 'fa-project-diagram', text: 'Real-Time Projects', desc: 'Elevate your portfolio with real production-grade corporate hardware and software solutions.' },
-        { id: 'internships', icon: 'fa-briefcase', text: 'Internship Assist', desc: 'Gain access to premium verified internship openings and application coaching.' },
-        { id: 'roadmaps', icon: 'fa-map-signs', text: 'Industry Roadmaps', desc: 'Follow structured curriculum paths mapped to top technical positions.' },
-        { id: 'certifications', icon: 'fa-certificate', text: 'Certifications', desc: 'Earn verified credentials proving your expertise across emerging sectors.' },
-        { id: 'job-architect', icon: 'fa-user-tie', text: 'Job Architect', desc: 'Get expert guidance to mold your career architecture and land top technical roles.' }
+        { id: 'workshops', icon: <Presentation size={22} className="text-[#3B1021]" />, text: 'Workshops', desc: 'Participate in hands-on practical masterclasses led by industry mentors.' },
+        { id: 'webservices', icon: <Globe size={22} className="text-[#3B1021]" />, text: 'Web Services & Portfolio', desc: 'Accelerate your digital footprint with custom portfolio development and hosting services.' },
+        { id: 'webinars', icon: <Video size={22} className="text-[#3B1021]" />, text: 'Webinars', desc: 'Join online sessions covering trending tech subjects, career roadmaps, and tool integrations.' },
+        { id: 'hackathons', icon: <Code size={22} className="text-[#3B1021]" />, text: 'Hackathons', desc: 'Collaborate in real-time building coding prototypes solving physical user problems.' },
+        { id: 'meetups', icon: <Users size={22} className="text-[#3B1021]" />, text: 'Meetups', desc: 'Connect with developers and electronics innovators in local community gatherings.' },
+        { id: 'projects', icon: <FolderGit2 size={22} className="text-[#3B1021]" />, text: 'Real-Time Projects', desc: 'Elevate your portfolio with real production-grade corporate hardware and software solutions.' },
+        { id: 'internships', icon: <Briefcase size={22} className="text-[#3B1021]" />, text: 'Internship Assist', desc: 'Gain access to premium verified internship openings and application coaching.' },
+        { id: 'roadmaps', icon: <Compass size={22} className="text-[#3B1021]" />, text: 'Industry Roadmaps', desc: 'Follow structured curriculum paths mapped to top technical positions.' },
+        { id: 'certifications', icon: <Award size={22} className="text-[#3B1021]" />, text: 'Certifications', desc: 'Earn verified credentials proving your expertise across emerging sectors.' },
+        { id: 'job-architect', icon: <Target size={22} className="text-[#3B1021]" />, text: 'Job Architect', desc: 'Get expert guidance to mold your career architecture and land top technical roles.' }
     ];
 
     if (error) {
@@ -56,10 +74,13 @@ const Services = () => {
 
     return (
         <>
-            <div className="page-header-banner" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200')` }}>
-                <div className="container" style={{ width: '100%' }}>
+            <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600')" }}>
+                <div className="container relative z-10">
                     <div className="page-header-content">
-                        <h1 className="page-header-title">Our Services</h1>
+                        <span className="page-header-badge">
+                            <Briefcase size={14} className="inline mr-1" /> Enterprise &amp; Training Tracks
+                        </span>
+                        <h1 className="page-header-title">Our Services &amp; Pathways</h1>
                         <p className="page-header-desc">Explore comprehensive career training tracks, specialized learning domains, and corporate technical consultancies.</p>
                     </div>
                 </div>
@@ -160,8 +181,8 @@ const Services = () => {
                                     
                                     {/* Card Footer Link */}
                                     <div style={{ padding: '0 25px 25px' }}>
-                                        <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--secondary-blue)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }} className="explore-domain-link">
-                                            Explore Domain <i className="fas fa-arrow-right" style={{ transition: 'transform 0.3s' }}></i>
+                                        <div style={{ marginTop: '20px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary-brand)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }} className="explore-domain-link">
+                                            Explore Domain <ArrowRight size={14} style={{ transition: 'transform 0.3s' }} />
                                         </div>
                                     </div>
                                 </div>
@@ -171,21 +192,23 @@ const Services = () => {
                 </div>
 
                 {/* 2. TRAINING PROGRAMS SECTION */}
-                <h2 style={{ textAlign: 'center', margin: '40px 0 25px', fontSize: '1.5rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, borderTop: '1px solid rgba(0, 0, 0, 0.05)', paddingTop: '40px' }}>Training Programs</h2>
+                <h2 style={{ textAlign: 'center', margin: '40px 0 25px', fontSize: '1.5rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, borderTop: '1px solid rgba(200, 184, 173, 0.3)', paddingTop: '40px' }}>Training Programs</h2>
                 <div className="program-grid staggered-fade-in">
                     {trainingPrograms.map(item => (
                         <div key={item.id} className="neon-card" onClick={() => item.id === 'job-architect' ? navigate('/services/job-architect') : navigate(`/services/programs/${item.id}`)} style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '210px', height: '100%' }}>
                             <div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px', minHeight: '50px', marginBottom: '10px' }}>
-                                    <i className={`fas ${item.icon} neon-icon`} style={{ fontSize: '1.4rem', color: 'var(--secondary-blue)', margin: 0 }}></i>
+                                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59, 16, 33, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        {item.icon}
+                                    </div>
                                     <div className="neon-text" style={{ fontSize: '1rem', fontWeight: 700 }}>{item.text}</div>
                                 </div>
-                                <hr style={{ border: 0, height: '1.5px', background: 'linear-gradient(90deg, var(--primary-brand), var(--secondary-blue), var(--primary-brand))', margin: '12px 0' }} />
+                                <hr style={{ border: 0, height: '1px', background: 'rgba(200, 184, 173, 0.45)', margin: '12px 0' }} />
                                 <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5, marginTop: '5px' }}>{item.desc}</p>
                             </div>
                             
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--secondary-blue)', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '15px' }} className="explore-details-link">
-                                Explore Details <i className="fas fa-chevron-right" style={{ fontSize: '0.75rem', transition: 'transform 0.3s' }}></i>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--primary-brand)', fontWeight: 700, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '15px' }} className="explore-details-link">
+                                Explore Details <ChevronRight size={14} style={{ transition: 'transform 0.3s' }} />
                             </div>
                             
                             {/* Added Ribbon For Popular Items */}
@@ -204,7 +227,7 @@ const Services = () => {
                 </div>
 
                 {/* 3. CONSULTANCY SERVICES SECTION */}
-                <h2 style={{ textAlign: 'center', margin: '60px 0 25px', fontSize: '1.5rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, borderTop: '1px solid rgba(0, 0, 0, 0.05)', paddingTop: '40px' }}>Consultancy Services</h2>
+                <h2 style={{ textAlign: 'center', margin: '60px 0 25px', fontSize: '1.5rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, borderTop: '1px solid rgba(200, 184, 173, 0.3)', paddingTop: '40px' }}>Consultancy Services</h2>
                 <div className="consultancy-grid staggered-fade-in">
                     {Object.entries(consultancyData).map(([key, data]) => (
                         <div 
@@ -224,21 +247,40 @@ const Services = () => {
                             }}
                         >
                             <div>
-                                <i className={`fas ${data.icon} consultancy-icon`} style={{ color: 'var(--primary-brand)', fontSize: '2rem', marginBottom: '15px', display: 'block' }}></i>
+                                <div style={{ marginBottom: '15px' }}>
+                                    {renderConsultancyIcon(key)}
+                                </div>
                                 <h3 className="consultancy-title" style={{ fontFamily: 'var(--font-head)', fontWeight: 700, fontSize: '1.2rem', minHeight: '55px', marginBottom: '10px' }}>{data.title}</h3>
-                                <hr style={{ border: 0, height: '1.5px', background: 'linear-gradient(90deg, var(--primary-brand), var(--secondary-blue), var(--primary-brand))', margin: '15px 0' }} />
+                                <hr style={{ border: 0, height: '1px', background: 'rgba(200, 184, 173, 0.45)', margin: '15px 0' }} />
                                 <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{data.content}</p>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--primary-brand)', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px', marginTop: '20px' }} className="consult-expert-link">
-                                Contact Expert <i className="fas fa-arrow-right" style={{ transition: 'transform 0.3s' }}></i>
+                                Contact Expert <ArrowRight size={14} style={{ transition: 'transform 0.3s' }} />
                             </div>
                         </div>
                     ))}
                 </div>
                 
-                <div style={{ textAlign: 'center', marginTop: '50px' }}>
-                    <button className="btn btn-primary" onClick={() => navigate('/services/programs/projects')}>
-                        <i className="fas fa-project-diagram" style={{ marginRight: '10px' }}></i> View Projects
+                <div className="glass-panel" style={{
+                    marginTop: '60px',
+                    padding: '40px 30px',
+                    borderRadius: '24px',
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(200, 184, 173, 0.45)',
+                    boxShadow: '0 4px 20px rgba(59, 16, 33, 0.04)',
+                    textAlign: 'center',
+                    maxWidth: '820px',
+                    marginLeft: 'auto',
+                    marginRight: 'auto'
+                }}>
+                    <h3 style={{ fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: '1.4rem', color: '#1A0E14', marginBottom: '8px' }}>
+                        Ready to Explore Production-Grade Engineering Projects?
+                    </h3>
+                    <p style={{ color: '#6B5B53', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+                        Discover live software, hardware, and embedded solutions built by Techroxx engineering cohorts and research fellows.
+                    </p>
+                    <button className="btn btn-primary inline-flex items-center gap-2" onClick={() => navigate('/services/programs/projects')}>
+                        <FolderGit2 size={16} /> View Featured Projects <ArrowRight size={14} />
                     </button>
                 </div>
             </div>

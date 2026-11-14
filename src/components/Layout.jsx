@@ -3,9 +3,11 @@ import { Outlet, useLocation, Link } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ChatWidget from './ChatWidget';
+import { useAuth } from '../context/AuthContext';
 
 const Layout = () => {
     const location = useLocation();
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         // 1. Synchronous Title & Description defaults

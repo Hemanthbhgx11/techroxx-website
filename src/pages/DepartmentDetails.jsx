@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import '../styles/pages/DepartmentDetails.css';
 import { useParams, useNavigate } from 'react-router-dom';
 import { loadGlobalData } from '../utils/dataLoader';
+import { GraduationCap, ArrowLeft, Calendar, Info, Briefcase } from 'lucide-react';
 
 // Swiper React components and modules
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -118,23 +119,17 @@ const DepartmentDetails = () => {
 
     return (
         <>
-            {/* Parallax style top banner */}
-            <div className="page-header-banner" style={{ 
-                backgroundImage: `url('${departmentImages[slug] || 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200'}')`,
-                height: 'auto',
-                minHeight: '340px',
-                padding: '65px 0',
-                marginTop: '70px'
-            }}>
-                <div className="container" style={{ width: '100%' }}>
-                    <div className="page-header-content" style={{ maxWidth: '800px' }}>
-                        <span className="learning-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(59, 16, 33, 0.12)', border: '1px solid #C9B6C0', color: 'var(--primary-brand)', padding: '6px 14px', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '20px' }}>
-                            <i className="fas fa-graduation-cap"></i> Specialized Track
+            {/* Unified Page Header Banner */}
+            <div className="page-header-banner" style={{ '--header-bg-img': `url('${departmentImages[slug] || 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600'}')` }}>
+                <div className="container relative z-10">
+                    <div className="page-header-content">
+                        <span className="page-header-badge">
+                            <GraduationCap size={14} className="inline mr-1" /> Specialized Track
                         </span>
-                        <h1 className="page-header-title" style={{ fontSize: '2.0rem', fontWeight: 900, marginBottom: '15px', color: '#ffffff' }}>
+                        <h1 className="page-header-title">
                             {department.name}
                         </h1>
-                        <p className="page-header-desc" style={{ fontSize: '1.02rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.6 }}>
+                        <p className="page-header-desc">
                             {department.tagline}
                         </p>
                     </div>
@@ -146,8 +141,11 @@ const DepartmentDetails = () => {
                     
                     {/* BACK BUTTON */}
                     <div style={{ marginBottom: '30px' }}>
-                        <button className="back-btn" onClick={() => navigate('/services')} style={{ border: '1px solid rgba(59, 16, 33, 0.1)', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer', background: 'var(--bg-panel)', transition: '0.3s' }}>
-                            <i className="fas fa-arrow-left" style={{ marginRight: '8px' }}></i> Back to Services
+                        <button 
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-primary)] text-[var(--text-main)] hover:border-[#3B1021] hover:text-[#3B1021] text-sm font-semibold transition-all shadow-sm"
+                            onClick={() => navigate('/services')}
+                        >
+                            <ArrowLeft size={16} /> Back to Services
                         </button>
                     </div>
 
@@ -196,7 +194,7 @@ const DepartmentDetails = () => {
                                             <span style={{ width: '8px', height: '8px', background: 'var(--primary-brand)', borderRadius: '50%', flexShrink: 0 }}></span>
                                             {dom.domain}
                                         </h3>
-                                        <hr style={{ border: 0, height: '1.5px', background: 'linear-gradient(90deg, var(--primary-brand), var(--secondary-blue), var(--primary-brand))', margin: '12px 0' }} />
+                                        <hr style={{ border: 0, height: '1px', background: 'rgba(200, 184, 173, 0.45)', margin: '12px 0' }} />
                                         <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6, margin: 0 }}>{dom.description}</p>
                                     </div>
                                 </div>
@@ -228,11 +226,11 @@ const DepartmentDetails = () => {
                                             fontWeight: 600, 
                                             cursor: 'pointer',
                                             transition: '0.3s',
-                                            background: selectedCategory === cat ? 'linear-gradient(135deg, var(--primary-brand), var(--secondary-blue))' : 'transparent',
+                                            background: selectedCategory === cat ? '#3B1021' : 'transparent',
                                             color: selectedCategory === cat ? 'white' : 'var(--text-muted)'
                                         }}
                                     >
-                                        {cat}s
+                                        {cat === 'All' ? 'All' : `${cat}s`}
                                     </button>
                                 ))}
                             </div>
@@ -241,7 +239,7 @@ const DepartmentDetails = () => {
 
                     {filteredEvents.length === 0 ? (
                         <div className="glass-panel" style={{ padding: '40px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(59, 16, 33, 0.1)' }}>
-                            <i className="fas fa-calendar-times" style={{ fontSize: '2rem', color: 'var(--text-muted)', marginBottom: '10px' }}></i>
+                            <Calendar size={32} className="text-[#3B1021] mx-auto mb-2 opacity-50" />
                             <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 600 }}>No active programs available</p>
                         </div>
                     ) : (
@@ -296,15 +294,15 @@ const DepartmentDetails = () => {
                                                     }}
                                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                 />
-                                                <div style={{ position: 'absolute', top: '15px', right: '15px', background: 'linear-gradient(135deg, var(--primary-brand), var(--secondary-blue))', color: 'white', fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                                <div style={{ position: 'absolute', top: '15px', right: '15px', background: '#3B1021', color: 'white', fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                     {event.category}
                                                 </div>
                                             </div>
 
                                             {/* Card Details */}
                                             <div style={{ padding: '25px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                                                <div style={{ fontSize: '0.8rem', color: 'var(--primary-brand)', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                                                    <i className="fas fa-calendar-alt" style={{ marginRight: '6px' }}></i>
+                                                <div style={{ fontSize: '0.8rem', color: 'var(--primary-brand)', fontWeight: 700, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                                    <Calendar size={13} />
                                                     {new Date(event.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                                 </div>
                                                 <h3 style={{ fontSize: '1.15rem', color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 700, minHeight: '52px', marginBottom: '10px', lineHeight: 1.4 }}>{event.title}</h3>
@@ -332,9 +330,9 @@ const DepartmentDetails = () => {
                     {/* Tab Navigation */}
                     <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', borderBottom: 'var(--glass-border)', pb: '10px', flexWrap: 'wrap' }}>
                         {[
-                            { id: 'about', label: 'About Department', icon: 'fa-info-circle' },
-                            { id: 'learn', label: 'What You Will Learn', icon: 'fa-graduation-cap' },
-                            { id: 'careers', label: 'Career Opportunities', icon: 'fa-briefcase' }
+                            { id: 'about', label: 'About Department', icon: <Info size={16} /> },
+                            { id: 'learn', label: 'What You Will Learn', icon: <GraduationCap size={16} /> },
+                            { id: 'careers', label: 'Career Opportunities', icon: <Briefcase size={16} /> }
                         ].map(tab => (
                             <button
                                 key={tab.id}
@@ -355,7 +353,7 @@ const DepartmentDetails = () => {
                                     gap: '8px'
                                 }}
                             >
-                                <i className={`fas ${tab.icon}`}></i>
+                                {tab.icon}
                                 {tab.label}
                             </button>
                         ))}

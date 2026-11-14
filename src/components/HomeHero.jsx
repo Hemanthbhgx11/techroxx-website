@@ -97,8 +97,8 @@ export const HomeHero = () => {
                 }}
             />
 
-            {/* Main Content Container - Perfect alignment with max-w-7xl site grid */}
-            <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 relative z-10">
+            {/* Main Content Container - Perfect alignment with unified max-w-6xl site grid */}
+            <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-8 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 relative z-10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                     
                     {/* LEFT COLUMN: Clear Typography & Action Callouts */}

@@ -1,8 +1,8 @@
 /* --- GLOBAL DESIGN TOKENS --- */
 :root {
-    /* Typography */
-    --font-head: 'Montserrat', sans-serif;
-    --font-body: 'Montserrat', sans-serif;
+    /* Typography - Apple HIG System Hierarchy */
+    --font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Montserrat", sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Montserrat", sans-serif;
 
     /* Primary Palette (Burgundy & Muted Rose Grey) */
     --burgundy-primary: #3B1021;
@@ -37,12 +37,12 @@
     --warning: #F59E0B;
     --error: #EF4444;
 
-    /* Base Aliases (Almond / Desert Sand Theme) */
-    --bg-primary: #E3D5CA;
-    --bg-secondary: #EDE0D8;
-    --surface-primary: #F5EDE7;
-    --surface-secondary: #DFD0C4;
-    --border: #C8B8AD;
+    /* Base Aliases (Clean Apple Light Theme) */
+    --bg-primary: #FBFBFD;
+    --bg-secondary: #FFFFFF;
+    --surface-primary: #FFFFFF;
+    --surface-secondary: #F8F8FA;
+    --border: rgba(200, 184, 173, 0.45);
     
     --text-main: #1A0E14;
     --text-muted: #6B5B53;
@@ -57,9 +57,9 @@
     --accent-rose-rgb: 201, 182, 192;
     --accent-rose-border: rgba(201, 182, 192, 0.45);
     
-    --secondary-blue: #7C3AED;
-    --secondary-blue-hover: #8B5CF6;
-    --secondary-blue-rgb: 124, 58, 237;
+    --secondary-blue: #3B1021;
+    --secondary-blue-hover: #521830;
+    --secondary-blue-rgb: 59, 16, 33;
 
     /* Layout Tokens */
     --radius-card: 16px;

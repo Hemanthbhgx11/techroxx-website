@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import '../styles/pages/Events.css';
 import { useNavigate } from 'react-router-dom';
 import { loadGlobalData } from '../utils/dataLoader';
+import { Calendar } from 'lucide-react';
 
 const Events = () => {
     const navigate = useNavigate();
@@ -62,14 +63,13 @@ const Events = () => {
             <div className="events-glow-orb glow-orb-slate"></div>
 
             {/* PAGE HEADER BANNER */}
-            <div className="page-header-banner" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1200')` }}>
-                <div className="container" style={{ width: '100%' }}>
+            <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=1600')" }}>
+                <div className="container relative z-10">
                     <div className="page-header-content">
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(59, 16, 33, 0.08)', border: '1px solid #C9B6C0', color: '#3B1021', padding: '6px 14px', borderRadius: '30px', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', marginBottom: '20px' }}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                            Workshops &amp; Events
+                        <span className="page-header-badge">
+                            <Calendar size={14} className="inline mr-1" /> Community Events &amp; Hackathons
                         </span>
-                        <h1 className="page-header-title">Workshops, Bootcamps &amp; Hackathons</h1>
+                        <h1 className="page-header-title">Events, Meetups &amp; Hackathons</h1>
                         <p className="page-header-desc">Hands-on learning sprints, student competitions, and industry masterclasses in Hyderabad.</p>
                     </div>
                 </div>
@@ -79,13 +79,13 @@ const Events = () => {
             <section style={{ position: 'relative', paddingTop: '40px', paddingBottom: '10px' }}>
                 <div className="container">
                     <div style={{
-                        padding: '30px 35px',
-                        borderRadius: '24px',
+                        padding: '24px 20px',
+                        borderRadius: '20px',
                         marginBottom: '40px',
                         position: 'relative',
                         overflow: 'hidden',
-                        border: '1px solid var(--glass-border)',
-                        background: 'var(--bg-panel)',
+                        border: '1px solid var(--border)',
+                        background: 'var(--surface-primary)',
                         boxShadow: 'var(--card-shadow)',
                         display: 'flex',
                         justifyContent: 'space-between',
@@ -93,31 +93,34 @@ const Events = () => {
                         gap: '20px',
                         flexWrap: 'wrap'
                     }}>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '1rem', lineHeight: 1.6, margin: 0, maxWidth: '600px' }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', lineHeight: 1.6, margin: 0, maxWidth: '600px' }}>
                             Explore our comprehensive list of active workshops, hackathons, and certified bootcamps. Select any concluded event to view its Hall of Excellence, transformation stories, and participant certificates.
                         </p>
 
                         {/* Filter pills */}
                         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                            {['All', 'Bootcamp', 'Workshop', 'Hackathon', 'Webinar', 'Masterclass'].map(filter => (
-                                <button
-                                    key={filter}
-                                    onClick={() => setActiveFilter(filter)}
-                                    style={{
-                                        background: activeFilter === filter ? 'var(--primary-brand)' : 'transparent',
-                                        border: `1px solid ${activeFilter === filter ? 'var(--primary-brand)' : 'rgba(255,255,255,0.08)'}`,
-                                        color: activeFilter === filter ? 'white' : 'var(--text-muted)',
-                                        padding: '8px 16px',
-                                        borderRadius: '20px',
-                                        fontSize: '0.85rem',
-                                        fontWeight: 700,
-                                        cursor: 'pointer',
-                                        transition: 'all 0.3s'
-                                    }}
-                                >
-                                    {filter}s
-                                </button>
-                            ))}
+                            {['All', 'Bootcamp', 'Workshop', 'Hackathon', 'Webinar', 'Masterclass'].map(filter => {
+                                const label = filter === 'All' ? 'All' : filter === 'Masterclass' ? 'Masterclasses' : `${filter}s`;
+                                return (
+                                    <button
+                                        key={filter}
+                                        onClick={() => setActiveFilter(filter)}
+                                        style={{
+                                            background: activeFilter === filter ? '#3B1021' : 'transparent',
+                                            border: `1px solid ${activeFilter === filter ? '#3B1021' : 'var(--border)'}`,
+                                            color: activeFilter === filter ? 'white' : 'var(--text-muted)',
+                                            padding: '8px 16px',
+                                            borderRadius: '20px',
+                                            fontSize: '0.85rem',
+                                            fontWeight: 700,
+                                            cursor: 'pointer',
+                                            transition: 'all 0.2s'
+                                        }}
+                                    >
+                                        {label}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
@@ -132,7 +135,13 @@ const Events = () => {
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>Register and secure your slots for upcoming technical sprints.</p>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '30px' }}>
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: upcomingEvents.length === 2 ? 'repeat(auto-fit, minmax(320px, 1fr))' : 'repeat(auto-fill, minmax(280px, 1fr))',
+                            gap: '30px',
+                            maxWidth: upcomingEvents.length === 2 ? '860px' : '100%',
+                            margin: upcomingEvents.length === 2 ? '0 auto' : '0'
+                        }}>
                             {upcomingEvents.map(evt => (
                                 <article
                                     key={evt.id}
@@ -174,7 +183,7 @@ const Events = () => {
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>Review outcomes, student scorecards, and certificates for completed sessions.</p>
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '30px' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '30px' }}>
                             {completedEvents.map(evt => (
                                 <article
                                     key={evt.id}

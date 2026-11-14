@@ -2,6 +2,10 @@ import { useState, useEffect } from 'react';
 import '../styles/pages/Careers.css';
 import { useParams, useNavigate } from 'react-router-dom';
 import { loadJobsData } from '../utils/dataLoader';
+import { 
+    Search, MapPin, Clock, Wallet, GraduationCap, Laptop, 
+    ExternalLink, ArrowLeft, X, Sparkles, CheckCircle2, ChevronRight, ArrowRight 
+} from 'lucide-react';
 
 // Helper to map Google Sheet JSON columns case-insensitively with no substring collision bugs
 const mapJSONHeaders = (cols) => {
@@ -1050,7 +1054,7 @@ const Careers = () => {
                                 </h3>
                             </div>
                             <button className="modal-close-btn" onClick={() => setSelectedJob(null)} aria-label="Close modal">
-                                <i className="fas fa-times"></i>
+                                <X size={20} />
                             </button>
                         </div>
                         
@@ -1063,20 +1067,20 @@ const Careers = () => {
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '15px', background: 'var(--surface-secondary)', padding: '20px', borderRadius: '16px', border: '1px solid var(--border)' }}>
                                         <div>
                                             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Location</div>
-                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px' }}><i className="fas fa-map-marker-alt" style={{ marginRight: '6px', color: 'var(--primary-brand)' }}></i>{selectedJob.location}</div>
+                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}><MapPin size={14} className="text-[#3B1021]" />{selectedJob.location}</div>
                                         </div>
                                         <div>
                                             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Duration</div>
-                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px' }}><i className="fas fa-clock" style={{ marginRight: '6px', color: 'var(--secondary-blue)' }}></i>{selectedJob.duration}</div>
+                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}><Clock size={14} className="text-[#3B1021]" />{selectedJob.duration}</div>
                                         </div>
                                         <div>
                                             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Stipend</div>
-                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px' }}><i className="fas fa-wallet" style={{ marginRight: '6px', color: '#10b981' }}></i>{selectedJob.stipend}</div>
+                                            <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}><Wallet size={14} className="text-[#10b981]" />{selectedJob.stipend}</div>
                                         </div>
                                         {selectedJob.eligibility && (
                                             <div>
                                                 <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Eligibility</div>
-                                                <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px' }}><i className="fas fa-user-graduate" style={{ marginRight: '6px', color: '#f59e0b' }}></i>{selectedJob.eligibility}</div>
+                                                <div style={{ fontSize: '0.9rem', color: 'var(--text-main)', fontWeight: 600, marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}><GraduationCap size={14} className="text-[#3B1021]" />{selectedJob.eligibility}</div>
                                             </div>
                                         )}
                                     </div>
@@ -1222,7 +1226,7 @@ const Careers = () => {
                                         className="btn btn-primary"
                                         style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 25px', fontSize: '0.9rem', fontWeight: 700, width: '100%', justifyContent: 'center', textDecoration: 'none' }}
                                     >
-                                        Apply For This Internship <i className="fas fa-external-link-alt" style={{ fontSize: '0.85rem' }}></i>
+                                        Apply For This Internship <ExternalLink size={15} />
                                     </a>
                                 </div>
                             ) : (
@@ -1260,48 +1264,58 @@ const Careers = () => {
             )}
 
             {/* Page Header Banner */}
-            <div className="page-header-banner" style={{ backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200')`, height: 'auto', minHeight: '380px', padding: '40px 0' }}>
-                <div className="container" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '30px' }}>
-                    <div className="page-header-content" style={{ flex: '1 1 500px', maxWidth: '650px' }}>
-                        <h1 className="page-header-title">Careers & Internships</h1>
-                        <p className="page-header-desc" style={{ marginBottom: '20px' }}>Join a premier technology learning ecosystem. We are bridging academics and industry by empowering young minds in advanced hardware design, VLSI layouts, embedded networks, and real-world intelligence tracks.</p>
-                        <a href="#jobs-list" className="btn btn-primary" style={{ padding: '8px 20px', fontSize: '0.85rem' }}>
-                            <i className="fas fa-search" style={{ marginRight: '8px' }}></i> Search Opportunities
+            <div className="page-header-banner" style={{ '--header-bg-img': "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1600')" }}>
+                <div className="container relative z-10" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '30px' }}>
+                    <div className="page-header-content text-left" style={{ flex: '1 1 500px', maxWidth: '650px' }}>
+                        <span className="page-header-badge">
+                            <GraduationCap size={14} className="inline mr-1" /> Talent Ecosystem
+                        </span>
+                        <h1 className="page-header-title">Careers &amp; Internships</h1>
+                        <p className="page-header-desc" style={{ margin: '0 0 24px 0', maxWidth: '100%' }}>Join a premier technology learning ecosystem. We bridge academics and industry by empowering young minds in advanced hardware design, VLSI layouts, embedded networks, and real-world intelligence tracks.</p>
+                        <a href="#jobs-list" className="btn btn-primary inline-flex items-center gap-2">
+                            <Search size={15} /> Search Opportunities
                         </a>
                     </div>
                     
-                    {/* Visual dashboard element on the right */}
-                    <div className="glass-panel" style={{
-                        flex: '1 1 400px',
-                        maxWidth: '500px',
+                    {/* Visual Apple Light Card element on the right */}
+                    <div style={{
+                        flex: '1 1 380px',
+                        maxWidth: '460px',
                         width: '100%',
-                        borderRadius: '16px',
+                        borderRadius: '20px',
                         overflow: 'hidden',
                         position: 'relative',
                         zIndex: 1,
-                        padding: '25px',
-                        background: 'var(--glass-bg)',
-                        backdropFilter: 'blur(16px)',
-                        border: '2px solid rgba(239, 68, 68, 0.35)',
-                        boxShadow: 'var(--card-shadow)'
+                        padding: '24px 28px',
+                        background: '#FFFFFF',
+                        border: '1px solid rgba(200, 184, 173, 0.45)',
+                        boxShadow: '0 12px 36px rgba(59, 16, 33, 0.12)',
+                        textAlign: 'left'
                     }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(239, 68, 68, 0.15)', paddingBottom: '10px' }}>
-                                <span style={{ fontFamily: 'monospace', fontSize: '0.75rem', color: 'var(--primary-brand)', fontWeight: 700, letterSpacing: '1px' }}>SYS.PORTAL: RECRUITING</span>
-                                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--primary-brand)', boxShadow: '0 0 10px var(--primary-brand)' }}></span>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(200, 184, 173, 0.35)', paddingBottom: '12px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <Sparkles size={16} className="text-[#3B1021]" />
+                                    <span style={{ fontSize: '0.8rem', color: '#3B1021', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase' }}>Recruitment Portal</span>
+                                </div>
+                                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10B981', boxShadow: '0 0 8px rgba(16, 185, 129, 0.6)' }}></span>
                             </div>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                                <div style={{ fontSize: '0.88rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <i className="fas fa-laptop-code" style={{ color: 'var(--primary-brand)', width: '16px' }}></i>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                                <div style={{ fontSize: '0.9rem', color: '#14040C', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59, 16, 33, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <Laptop size={16} className="text-[#3B1021]" />
+                                    </div>
                                     <span><strong>Active Internships:</strong> 11 Specialized Tracks</span>
                                 </div>
-                                <div style={{ fontSize: '0.88rem', color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                    <i className="fas fa-graduation-cap" style={{ color: 'var(--primary-brand)', width: '16px' }}></i>
+                                <div style={{ fontSize: '0.9rem', color: '#14040C', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(59, 16, 33, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                                        <GraduationCap size={16} className="text-[#3B1021]" />
+                                    </div>
                                     <span><strong>Cohort Setup:</strong> Experience-Based Program</span>
                                 </div>
                             </div>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontFamily: 'monospace', lineHeight: 1.6, borderTop: '1px solid rgba(239, 68, 68, 0.12)', paddingTop: '10px', marginTop: '5px' }}>
-                                // Direct industry partnerships pipeline. Empowering engineering students through structured prototypes milestones.
+                            <div style={{ fontSize: '0.8rem', color: '#66535D', lineHeight: 1.55, borderTop: '1px solid rgba(200, 184, 173, 0.35)', paddingTop: '12px' }}>
+                                Direct industry partnerships pipeline empowering engineering students through structured milestone prototypes.
                             </div>
                         </div>
                     </div>
@@ -1314,13 +1328,13 @@ const Careers = () => {
                     <h2 className="section-title">Active Opportunities</h2>
                     <p className="section-subtitle">Select a Track to Accelerate Your Technical Career</p>
                     
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px', marginTop: '40px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px', marginTop: '40px' }}>
                         {jobs.map(job => (
                             <div key={job.id} className="glass-panel job-card" style={{
                                 padding: '30px',
                                 borderRadius: '20px',
-                                border: '1px solid rgba(239, 68, 68, 0.1)',
-                                background: 'var(--bg-panel)',
+                                border: '1px solid rgba(200, 184, 173, 0.45)',
+                                background: 'var(--surface-primary)',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 justifyContent: 'space-between',
@@ -1328,12 +1342,14 @@ const Careers = () => {
                                 overflow: 'hidden',
                                 transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)'
                             }}>
-                                <div className="job-card-glow" style={{ position: 'absolute', top: '-50%', left: '-50%', width: '200%', height: '200%', background: 'radial-gradient(circle, rgba(239, 68, 68, 0.02) 0%, transparent 60%)', opacity: 0, transition: 'opacity 0.4s ease', pointerEvents: 'none' }}></div>
+                                <div className="job-card-glow" style={{ position: 'absolute', top: '-50%', left: '-50%', width: '200%', height: '200%', background: 'radial-gradient(circle, rgba(59, 16, 33, 0.03) 0%, transparent 60%)', opacity: 0, transition: 'opacity 0.4s ease', pointerEvents: 'none' }}></div>
                                 
                                 <div style={{ position: 'relative', zIndex: 1 }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '15px' }}>
-                                        <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '4px 10px', borderRadius: '15px', background: 'rgba(100, 116, 139, 0.1)', color: 'var(--secondary-blue)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{job.dept}</span>
-                                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-brand)' }}><i className="fas fa-map-marker-alt" style={{ marginRight: '5px' }}></i> {job.location}</span>
+                                        <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '4px 10px', borderRadius: '15px', background: 'rgba(59, 16, 33, 0.08)', color: '#3B1021', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{job.dept}</span>
+                                        <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--primary-brand)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                            <MapPin size={13} /> {job.location}
+                                        </span>
                                     </div>
                                     
                                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', fontFamily: 'var(--font-head)', margin: '0 0 10px 0', lineHeight: 1.3 }}>{job.title}</h3>
@@ -1357,7 +1373,7 @@ const Careers = () => {
                                         gap: '8px'
                                     }}
                                 >
-                                    View Full JD & Apply <i className="fas fa-arrow-right" style={{ fontSize: '0.75rem' }}></i>
+                                    View Full JD & Apply <ArrowRight size={14} />
                                 </button>
                             </div>
                         ))}
