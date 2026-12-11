@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { loadGalleryData } from '../utils/dataLoader';
 import '../styles/pages/Gallery.css';
+import { Reveal } from '../motion/Reveal';
 import { Video, Sparkles } from 'lucide-react';
 
 const videoHighlights = [
@@ -256,6 +257,7 @@ const Gallery = () => {
             </div>
             {/* 1. ECOSYSTEM GALLERY SECTION */}
             <section className="section-padding gallery-page animate-enter" style={{ background: 'var(--bg-dark)', paddingTop: '60px' }}>
+                <Reveal>
                 <div className="container">
                     
                     
@@ -352,6 +354,7 @@ const Gallery = () => {
                         </div>
                     )}
                 </div>
+                </Reveal>
             </section>
 
             {/* 3. YOUTUBE VIDEO SHOWCASE SECTION */}

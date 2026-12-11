@@ -15,7 +15,6 @@ interface PlateConfig {
   sepDist: number;
   targetSpin: [number, number, number];
   driftPhase: number;
-  hasWordmark?: boolean;
 }
 
 // 6 solid plates — one per face, no subdivisions
@@ -29,7 +28,6 @@ const PLATES: PlateConfig[] = [
     sepDist: 2.6,
     targetSpin: [0.35, 0.85, 0.25],
     driftPhase: 0.0,
-    hasWordmark: true,
   },
   {
     id: 'left-front',
@@ -78,26 +76,6 @@ const PLATES: PlateConfig[] = [
   },
 ];
 
-function createWordmarkTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    ctx.clearRect(0, 0, 1024, 1024);
-    ctx.fillStyle = '#F4EFF2';
-    ctx.font = '700 184px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Tech', 512, 415);
-    ctx.fillText('Roxx', 512, 615);
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.anisotropy = 4;
-  tex.needsUpdate = true;
-  return tex;
-}
-
 const LocalEnvironment: React.FC<{ enabled: boolean }> = ({ enabled }) => {
   const { gl, scene } = useThree();
 
@@ -140,7 +118,6 @@ const CubeScene: React.FC<CubeSceneProps> = ({
 
   const plateGeom = useMemo(() => new RoundedBoxGeometry(2, 2, 0.08, 2, 0.12), []);
   const edgeGeom = useMemo(() => new THREE.EdgesGeometry(plateGeom, 18), [plateGeom]);
-  const wordmarkTex = useMemo(() => createWordmarkTexture(), []);
 
   const accentColor = useMemo(() => new THREE.Color('#C9B6C0'), []);
   const brightColor = useMemo(() => new THREE.Color('#F4EFF2'), []);
@@ -151,9 +128,8 @@ const CubeScene: React.FC<CubeSceneProps> = ({
     return () => {
       plateGeom.dispose();
       edgeGeom.dispose();
-      wordmarkTex.dispose();
     };
-  }, [plateGeom, edgeGeom, wordmarkTex]);
+  }, [plateGeom, edgeGeom]);
 
   useFrame((state, delta) => {
     const s = animRef.current;
@@ -259,13 +235,6 @@ const CubeScene: React.FC<CubeSceneProps> = ({
                 opacity={0.6}
               />
             </lineSegments>
-
-            {cfg.hasWordmark && (
-              <mesh position={[0, 0, 0.044]}>
-                <planeGeometry args={[1.55, 1.55]} />
-                <meshBasicMaterial map={wordmarkTex} transparent />
-              </mesh>
-            )}
           </group>
         ))}
       </group>

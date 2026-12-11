@@ -15,21 +15,46 @@ const Navbar = () => {
         try { localStorage.setItem('theme', 'light'); } catch (e) {}
     }, []);
 
+    const isHomePage = location.pathname === '/';
+
     useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 40);
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 40);
+        };
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    const isHomePage = location.pathname === '/';
+    const isEnlargedBrand = isHomePage && !isScrolled;
 
     return (
-        <nav className={`site-navbar ${!isHomePage ? 'nav-light' : ''} ${isScrolled ? 'scrolled' : ''}`}>
+        <nav
+            className={`site-navbar nav-light ${isScrolled ? 'scrolled' : ''} ${isHomePage && !isScrolled ? 'home-transparent' : ''}`}
+        >
             <div className="nav-container">
-                <Link to="/" className="logo" onClick={() => setIsMenuOpen(false)}>
-                    <img src={logo} alt="TechRoxx logo" className="h-10 w-10 object-contain" style={{borderRadius:'50%'}} fetchPriority="high" />
-                    <span className="logo-text">TECH ROXX</span>
+                <Link
+                    to="/"
+                    className="logo"
+                    onClick={() => setIsMenuOpen(false)}
+                    style={{
+                        transform: isEnlargedBrand
+                            ? 'scale(1.65) translateY(6px)'
+                            : 'scale(1) translateY(0px)',
+                        transformOrigin: 'top left',
+                        transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+                    }}
+                >
+                    <img
+                        src={logo}
+                        alt="Tech Roxx logo"
+                        className="h-10 w-10 object-contain"
+                        style={{ borderRadius: '50%' }}
+                        fetchPriority="high"
+                    />
+                    <span className="logo-text" style={{ textTransform: 'none', color: '#3B1021' }}>
+                        Tech Roxx
+                    </span>
                 </Link>
                 <div className="mobile-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                     <i className={isMenuOpen ? "fas fa-times" : "fas fa-bars"}></i>
@@ -101,6 +126,42 @@ const Navbar = () => {
             </div>
 
             <style>{`
+                nav.site-navbar.home-transparent {
+                    background: transparent !important;
+                    backdrop-filter: none !important;
+                    -webkit-backdrop-filter: none !important;
+                    border-bottom-color: transparent !important;
+                    box-shadow: none !important;
+                }
+
+                nav.site-navbar.home-transparent .nav-links > li:not(.apple-nav-auth-group):not(.apple-nav-auth-logged) {
+                    color: #1A0E14 !important;
+                }
+
+                nav.site-navbar.home-transparent .nav-links > li:not(.apple-nav-auth-group):not(.apple-nav-auth-logged):hover,
+                nav.site-navbar.home-transparent .nav-links > li.active:not(.apple-nav-auth-group):not(.apple-nav-auth-logged),
+                nav.site-navbar.home-transparent .nav-links > li.active:not(.apple-nav-auth-group):not(.apple-nav-auth-logged) a {
+                    color: #3B1021 !important;
+                    text-shadow: none !important;
+                }
+
+                nav.site-navbar.home-transparent .mobile-toggle {
+                    color: #1A0E14 !important;
+                }
+
+                @media (max-width: 1024px) {
+                    nav.site-navbar.home-transparent .nav-links {
+                        background: rgba(255, 255, 255, 0.98) !important;
+                        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+                    }
+                }
+
+                nav.site-navbar.home-transparent .apple-nav-login {
+                    color: #1A0E14 !important;
+                    border: 1px solid rgba(59, 16, 33, 0.22);
+                    background: rgba(255, 255, 255, 0.65);
+                }
+
                 .apple-nav-auth-group {
                     display: flex;
                     align-items: center;

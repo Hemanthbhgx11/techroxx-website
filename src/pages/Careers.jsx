@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import '../styles/pages/Careers.css';
 import { useParams, useNavigate } from 'react-router-dom';
 import { loadJobsData } from '../utils/dataLoader';
+import { Reveal } from '../motion/Reveal';
 import { 
     Search, MapPin, Clock, Wallet, GraduationCap, Laptop, 
     ExternalLink, ArrowLeft, X, Sparkles, CheckCircle2, ChevronRight, ArrowRight 
@@ -1324,6 +1325,7 @@ const Careers = () => {
 
             {/* Opportunities Section */}
             <section id="jobs-list" className="section-padding gallery-page animate-enter" style={{ background: 'var(--bg-dark)', paddingTop: '60px' }}>
+                <Reveal>
                 <div className="container">
                     <h2 className="section-title">Active Opportunities</h2>
                     <p className="section-subtitle">Select a Track to Accelerate Your Technical Career</p>
@@ -1379,6 +1381,7 @@ const Careers = () => {
                         ))}
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* Intern Spotlight Section */}

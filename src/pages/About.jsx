@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import '../styles/pages/About.css';
 import { Link } from 'react-router-dom';
 import { loadTeamData } from '../utils/dataLoader';
+import { Reveal } from '../motion/Reveal';
 import { Boxes, GraduationCap, Laptop, Briefcase, ArrowRight, X, Mail, MapPin, Quote, Cpu, Brain, Zap, Sparkles } from 'lucide-react';
 
 const About = () => {
@@ -173,6 +174,7 @@ const About = () => {
 
             {/* WHO WE ARE - VALUES & MISSION */}
             <section className="about-intro-section" id="who-we-are">
+                <Reveal>
                 <div className="container">
                     <div className="about-intro-wrapper">
                         <div className="about-intro-text">
@@ -196,10 +198,12 @@ const About = () => {
                         </div>
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* THE COMPLETE TECH ROXX ECOSYSTEM HUB */}
             <section className="ecosystem-hub-section" id="ecosystem-hub">
+                <Reveal>
                 <div className="container">
                     <div style={{ textAlign: 'center', marginBottom: '50px' }}>
                         <span className="section-pretitle">Interactive Services Directory</span>
@@ -297,6 +301,7 @@ const About = () => {
 
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* MEET OUR TEAM SECTION */}

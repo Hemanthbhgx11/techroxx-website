@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Reveal } from '../motion/Reveal';
 import { Phone, Mail, MapPin, MessageSquare, Send, CheckCircle2, Sparkles, ArrowRight } from 'lucide-react';
 
 const Contact = () => {
@@ -47,6 +48,7 @@ const Contact = () => {
             </div>
 
             <section className="py-16 px-6" style={{ background: 'var(--bg-primary)' }}>
+                <Reveal>
                 <div className="container">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                         
@@ -255,6 +257,7 @@ const Contact = () => {
 
                     </div>
                 </div>
+                </Reveal>
             </section>
         </div>
     );

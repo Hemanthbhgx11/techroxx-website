@@ -15,7 +15,6 @@ export const CssLogoCube: React.FC<CssLogoCubeProps> = ({ separated = false }) =
       bg: '#270915',
       base: 'translateZ(64px)',
       out: 'translateZ(260px) rotateY(15deg)',
-      text: true,
     },
     {
       bg: '#3B1021',
@@ -69,15 +68,7 @@ export const CssLogoCube: React.FC<CssLogoCubeProps> = ({ separated = false }) =
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             style={{ backgroundColor: f.bg, backfaceVisibility: 'visible' }}
             className="absolute inset-0 flex items-center justify-center rounded-xl border border-[#C9B6C0]/60"
-          >
-            {f.text && (
-              <span className="text-center font-sans text-sm font-bold leading-tight text-[#F4EFF2]">
-                Tech
-                <br />
-                Roxx
-              </span>
-            )}
-          </motion.div>
+          />
         ))}
       </div>
     </div>

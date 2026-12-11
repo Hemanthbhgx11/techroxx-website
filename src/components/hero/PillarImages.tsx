@@ -107,8 +107,8 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
       lastTime = now;
 
       const isTablet = window.innerWidth < 1024;
-      const rx = isTablet ? 280 : Math.min(520, window.innerWidth * 0.37);
-      const ry = isTablet ? 235 : 245;
+      const rx = isTablet ? 290 : Math.min(540, window.innerWidth * 0.39);
+      const ry = isTablet ? 260 : 275;
       const tiltRad = -0.11; // subtle ~6.3deg orbital plane tilt
       const cosTilt = Math.cos(tiltRad);
       const sinTilt = Math.sin(tiltRad);
@@ -144,7 +144,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
           (0.35 + 0.65 * easedEmerge) *
           (isHovered ? 1.1 : 1);
         const opacity = (0.38 + ((depth + 1) / 2) * 0.62) * easedEmerge;
-        const zIndex = isHovered ? 35 : depth > 0 ? 25 : 5;
+        const zIndex = isHovered ? 35 : depth > 0 ? 22 : 5;
 
         const px = enableParallax && !reducedMotion ? mouseParallax.x * 8 * (depth * 0.5 + 0.5) : 0;
         const py = enableParallax && !reducedMotion ? mouseParallax.y * 8 * (depth * 0.5 + 0.5) : 0;
@@ -177,10 +177,10 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
           <ellipse
             cx="550"
             cy="270"
-            rx="520"
-            ry="245"
+            rx="540"
+            ry="275"
             fill="none"
-            stroke="rgba(201, 182, 192, 0.16)"
+            stroke="rgba(59, 16, 33, 0.14)"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
@@ -227,8 +227,8 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
                   <span
                     className={`mt-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-200 ${
                       isHovered
-                        ? 'bg-[#3B1021]/90 text-[#F4EFF2] border border-[#C9B6C0]/40'
-                        : 'text-[#C9B6C0]'
+                        ? 'bg-[#3B1021] text-white shadow-sm'
+                        : 'text-[#3B1021]/85'
                     }`}
                   >
                     {item.label}
@@ -268,7 +268,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
                 alt={item.alt}
                 className="h-24 w-24 object-contain"
               />
-              <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#C9B6C0] group-hover:text-[#F4EFF2]">
+              <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#3B1021]/85 group-hover:text-[#3B1021]">
                 {item.label}
               </span>
             </Link>

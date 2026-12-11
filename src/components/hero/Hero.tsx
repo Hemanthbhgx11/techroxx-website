@@ -139,13 +139,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
       {/* Subtle lab grid */}
       <div className="pointer-events-none absolute inset-0 rx-lab-grid" aria-hidden="true" />
 
-      {/* Soft single #C9B6C0 glow pulse behind cube at 1.6s */}
+      {/* Soft single #3B1021 / #C9B6C0 glow pulse behind cube at 1.6s */}
       <div
         ref={pulseElRef}
         aria-hidden="true"
         style={{
           background:
-            'radial-gradient(circle, rgba(201,182,192,0.55) 0%, rgba(201,182,192,0) 68%)',
+            'radial-gradient(circle, rgba(59,16,33,0.22) 0%, rgba(201,182,192,0) 68%)',
         }}
         className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
       />
@@ -181,7 +181,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
       {/* Centered Headline & CTAs */}
       <div
         ref={headlineRef}
-        className="relative z-20 mx-auto flex w-full max-w-xl flex-col items-center text-center"
+        className="relative z-30 mx-auto flex w-full max-w-xl flex-col items-center text-center"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -192,7 +192,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
           HYDERABAD · TECHNOLOGY ECOSYSTEM
         </motion.div>
 
-        <h1 className="font-display text-3xl font-semibold leading-[1.05] tracking-tight text-[#F4EFF2] sm:text-5xl lg:text-7xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.05] tracking-tight text-[#1A0E14] sm:text-5xl lg:text-7xl">
           {['Bridging Industry, Innovation,', 'Talent & Technology.'].map(
             (line, idx) => (
               <span key={idx} className="block overflow-hidden">
@@ -214,7 +214,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
                 >
                   {line.includes('Technology') ? (
                     <>
-                      Talent &amp; <span className="text-[#C9B6C0]">Technology</span>.
+                      Talent &amp; <span className="text-[#3B1021]">Technology</span>.
                     </>
                   ) : (
                     line
@@ -233,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
             delay: reduced ? 0 : 0.25,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-5 max-w-md text-sm leading-relaxed text-[#C9B6C0] md:text-base"
+          className="mt-5 max-w-md text-sm leading-relaxed text-[#6B5B53] md:text-base"
         >
           An R&amp;D and consultancy hub where students, engineers and companies
           build real products together — from PCB to cloud.
@@ -251,14 +251,14 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
         >
           <Link
             to="/departments"
-            className="group inline-flex items-center gap-2 rounded-lg bg-[#3B1021] px-6 py-3 text-sm font-medium text-[#F4EFF2] transition-colors duration-200 hover:bg-[#521830] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0]"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[#3B1021] px-6 py-3 text-sm font-medium !text-white no-underline shadow-md transition-colors duration-200 hover:bg-[#521830] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
           >
             <span>Explore Programs</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
           <Link
             to="/events"
-            className="inline-flex items-center rounded-lg border border-[rgba(201,182,192,0.25)] px-6 py-3 text-sm font-medium text-[#F4EFF2] transition-colors duration-200 hover:border-[#C9B6C0] hover:bg-white/5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0]"
+            className="inline-flex items-center rounded-lg border border-[#C9B6C0] bg-white/80 px-6 py-3 text-sm font-medium !text-[#1A0E14] no-underline transition-colors duration-200 hover:border-[#3B1021] hover:text-[#3B1021] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
           >
             Upcoming Hackathons
           </Link>
@@ -278,7 +278,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
         <button
           type="button"
           onClick={handleReplay}
-          className="absolute bottom-6 left-6 z-20 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C9B6C0]/70 transition-colors hover:text-[#F4EFF2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] sm:left-10 md:left-14"
+          className="absolute bottom-6 left-6 z-20 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#6B5B53] transition-colors hover:text-[#3B1021] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021] sm:left-10 md:left-14"
         >
           <RotateCcw className="h-3 w-3" />
           <span>Replay</span>

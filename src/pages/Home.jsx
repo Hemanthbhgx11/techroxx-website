@@ -243,6 +243,7 @@ const Home = () => {
                 className="w-full py-24 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
+                <Reveal>
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <SectionBadge>What We Do</SectionBadge>
@@ -304,6 +305,7 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* ── 4. UPCOMING EVENTS ── */}
@@ -311,6 +313,7 @@ const Home = () => {
                 className="w-full py-24 px-6 overflow-hidden"
                 style={{ background: 'var(--bg-primary)', scrollMarginTop: '80px' }}
             >
+                <Reveal>
                 <div className="max-w-6xl mx-auto mb-12 flex justify-between items-end">
                     <div>
                         <SectionBadge>Events &amp; Workshops</SectionBadge>
@@ -375,6 +378,7 @@ const Home = () => {
                         )}
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* ── 5. TECHNOLOGY EXPERTISE ── */}
@@ -382,6 +386,7 @@ const Home = () => {
                 className="w-full py-24 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
+                <Reveal>
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center max-w-3xl mx-auto mb-16">
                         <SectionBadge>Technologies</SectionBadge>
@@ -438,6 +443,7 @@ const Home = () => {
                         ))}
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* ── 6. TESTIMONIALS ── */}
@@ -452,6 +458,7 @@ const Home = () => {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full pointer-events-none" style={{ background: 'rgba(59,16,33,0.04)', filter: 'blur(120px)' }} />
 
                 <div className="max-w-6xl mx-auto relative z-10">
+                    <Reveal>
                     <div className="text-center max-w-3xl mx-auto mb-12">
                         <SectionBadge>Our Programs &amp; Pathways</SectionBadge>
                         <h2 className="text-3xl md:text-5xl font-black text-[var(--text-main)] mb-5 font-heading leading-tight">
@@ -526,6 +533,7 @@ const Home = () => {
                             </div>
                         ))}
                     </div>
+                    </Reveal>
                 </div>
             </section>
 
@@ -534,6 +542,7 @@ const Home = () => {
                 className="w-full py-20 px-6"
                 style={{ background: 'var(--bg-secondary)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', scrollMarginTop: '80px' }}
             >
+                <Reveal>
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-12">
                         <SectionBadge>Trusted Collaborations</SectionBadge>
@@ -561,6 +570,8 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
+                </Reveal>
+                <PlateDivider className="mt-8" />
             </section>
 
             {/* ── 9. FINAL CTA — burgundy with diagonal stripe texture ── */}

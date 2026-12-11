@@ -8,13 +8,19 @@
 }
 
 .rx-hero-bg {
-  background: radial-gradient(ellipse at 50% 45%, #3B1021 0%, #270915 48%, #1A0E14 100%);
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 42%,
+    #FFFFFF 0%,
+    #FBFBFD 48%,
+    #F4EFF2 76%,
+    rgba(59, 16, 33, 0.14) 100%
+  );
 }
 
 .rx-lab-grid {
   background-image:
-    linear-gradient(to right, rgba(201, 182, 192, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(201, 182, 192, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(59, 16, 33, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 16, 33, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%);
@@ -25,7 +31,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: #C9B6C0;
+  color: #6B5B53;
 }
 
 .font-heading {

@@ -3,6 +3,7 @@ import '../styles/pages/Services.css';
 import { useNavigate } from 'react-router-dom';
 import { consultancyData } from '../data/constants';
 import { loadGlobalData } from '../utils/dataLoader';
+import { Reveal } from '../motion/Reveal';
 import { 
     Presentation, Globe, Video, Code, Users, FolderGit2, Briefcase, 
     Compass, Award, Target, ArrowRight, ChevronRight, Home, 
@@ -86,6 +87,7 @@ const Services = () => {
                 </div>
             </div>
             <section className="section-padding programs animate-enter" style={{ paddingTop: '60px' }}>
+                <Reveal>
                 <div className="container">
                     {/* 1. SERVICES BY DOMAIN / DEPARTMENTS SECTION (TOP) */}
                 <div style={{ marginBottom: '60px' }}>
@@ -284,6 +286,7 @@ const Services = () => {
                     </button>
                 </div>
             </div>
+            </Reveal>
 
             {/* Custom Styles and Micro-Animations */}
             

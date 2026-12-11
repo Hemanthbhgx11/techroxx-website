@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import '../styles/pages/Events.css';
 import { useNavigate } from 'react-router-dom';
 import { loadGlobalData } from '../utils/dataLoader';
+import { Reveal } from '../motion/Reveal';
 import { Calendar } from 'lucide-react';
 
 const Events = () => {
@@ -77,6 +78,7 @@ const Events = () => {
 
             {/* INTRO DETAILS AND PORTFOLIO FILTER */}
             <section style={{ position: 'relative', paddingTop: '40px', paddingBottom: '10px' }}>
+                <Reveal>
                 <div className="container">
                     <div style={{
                         padding: '24px 20px',
@@ -124,11 +126,13 @@ const Events = () => {
                         </div>
                     </div>
                 </div>
+                </Reveal>
             </section>
 
             {/* UPCOMING EVENTS */}
             {upcomingEvents.length > 0 && (
                 <section style={{ position: 'relative', paddingBottom: '60px' }}>
+                    <Reveal>
                     <div className="container">
                         <div style={{ marginBottom: '30px' }}>
                             <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 5px' }}>Upcoming Sessions</h2>
@@ -171,12 +175,14 @@ const Events = () => {
                             ))}
                         </div>
                     </div>
+                    </Reveal>
                 </section>
             )}
 
             {/* COMPLETED PROGRAMS */}
             {completedEvents.length > 0 && (
                 <section style={{ position: 'relative', paddingBottom: '80px', borderTop: '1px solid var(--glass-border)', paddingTop: '60px' }}>
+                    <Reveal>
                     <div className="container">
                         <div style={{ marginBottom: '30px' }}>
                             <h2 style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 5px' }}>Concluded Ecosystem Programs</h2>
@@ -213,6 +219,7 @@ const Events = () => {
                             ))}
                         </div>
                     </div>
+                    </Reveal>
                 </section>
             )}
 
