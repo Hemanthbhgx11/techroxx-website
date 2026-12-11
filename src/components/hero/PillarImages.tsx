@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -9,12 +9,7 @@ export interface HeroPillarImageSpec {
   src: string;
   src320: string;
   alt: string;
-  // Desktop loose arc slot (3 left, 3 right)
-  desktopClass: string;
   widthPx: number;
-  startX: number;
-  startY: number;
-  floatDur: number;
 }
 
 export const HERO_PILLARS: HeroPillarImageSpec[] = [
@@ -25,11 +20,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/tech.webp',
     src320: '/hero/tech-320.webp',
     alt: 'Developer laptop representing Technology',
-    desktopClass: 'lg:left-[5%] lg:top-[16%]',
-    widthPx: 175,
-    startX: 380,
-    startY: 160,
-    floatDur: 5.4,
+    widthPx: 165,
   },
   {
     id: 'industry',
@@ -38,11 +29,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/industry.webp',
     src320: '/hero/industry-320.webp',
     alt: 'Industrial robotic arm representing Industry',
-    desktopClass: 'lg:left-[3%] lg:top-[44%]',
-    widthPx: 160,
-    startX: 420,
-    startY: 10,
-    floatDur: 6.2,
+    widthPx: 155,
   },
   {
     id: 'innovation',
@@ -51,11 +38,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/innovation.webp',
     src320: '/hero/innovation-320.webp',
     alt: 'Engineering quadcopter drone representing Innovation',
-    desktopClass: 'lg:left-[7%] lg:bottom-[10%]',
-    widthPx: 185,
-    startX: 360,
-    startY: -150,
-    floatDur: 5.8,
+    widthPx: 175,
   },
   {
     id: 'growth',
@@ -64,11 +47,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/growth.webp',
     src320: '/hero/growth-320.webp',
     alt: 'Ascending 3D bar graph representing Growth and Development',
-    desktopClass: 'lg:right-[6%] lg:top-[15%]',
-    widthPx: 155,
-    startX: -370,
-    startY: 160,
-    floatDur: 6.6,
+    widthPx: 150,
   },
   {
     id: 'career',
@@ -77,11 +56,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/career.webp',
     src320: '/hero/career-320.webp',
     alt: 'Leather executive briefcase representing Career',
-    desktopClass: 'lg:right-[3%] lg:top-[43%]',
-    widthPx: 170,
-    startX: -410,
-    startY: 10,
-    floatDur: 5.2,
+    widthPx: 160,
   },
   {
     id: 'talent',
@@ -90,11 +65,7 @@ export const HERO_PILLARS: HeroPillarImageSpec[] = [
     src: '/hero/talent.webp',
     src320: '/hero/talent-320.webp',
     alt: 'Graduation cap and medal representing Talent',
-    desktopClass: 'lg:right-[6%] lg:bottom-[10%]',
-    widthPx: 175,
-    startX: -360,
-    startY: -150,
-    floatDur: 6.9,
+    widthPx: 165,
   },
 ];
 
@@ -105,43 +76,11 @@ interface PillarImagesProps {
   enableParallax: boolean;
 }
 
+// Keep unused export name as a no-op if referenced, or Hero.tsx can stop importing it
 export const PillarImagesTabletTop: React.FC<{
   emerged: boolean;
   reducedMotion: boolean;
-}> = ({ emerged, reducedMotion }) => (
-  <div className="relative z-10 mb-8 hidden w-full max-w-2xl grid-cols-3 gap-6 md:grid lg:hidden">
-    {HERO_PILLARS.slice(0, 3).map((item, idx) => (
-      <motion.div
-        key={item.id}
-        initial={reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.3, y: 24 }}
-        animate={emerged ? { opacity: 1, scale: 1, y: 0 } : undefined}
-        transition={{
-          duration: reducedMotion ? 0.15 : 0.75,
-          delay: reducedMotion ? 0 : idx * 0.07,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-      >
-        <Link
-          to={item.to}
-          className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-lg p-1"
-        >
-          <img
-            src={item.src320}
-            srcSet={`${item.src320} 320w, ${item.src} 640w`}
-            sizes="120px"
-            width={640}
-            height={640}
-            alt={item.alt}
-            className="h-[120px] w-[120px] object-contain"
-          />
-          <span className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C9B6C0] group-hover:text-[#F4EFF2]">
-            {item.label}
-          </span>
-        </Link>
-      </motion.div>
-    ))}
-  </div>
-);
+}> = () => null;
 
 export const PillarImages: React.FC<PillarImagesProps> = ({
   emerged,
@@ -149,54 +88,132 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
   mouseParallax,
   enableParallax,
 }) => {
+  const orbitRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const hoveredIdxRef = useRef<number | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  // Smooth 3D elliptical orbit on md+ screens (>= 768px) using direct DOM transforms (0 React re-renders/frame)
+  useEffect(() => {
+    if (!emerged) return;
+
+    let angleOffset = 0;
+    let currentSpeed = reducedMotion ? 0 : 0.22; // rad/s
+    let emergeBlend = reducedMotion ? 1 : 0;
+    let lastTime = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const isTablet = window.innerWidth < 1024;
+      const rx = isTablet ? 280 : Math.min(520, window.innerWidth * 0.37);
+      const ry = isTablet ? 235 : 245;
+      const tiltRad = -0.11; // subtle ~6.3deg orbital plane tilt
+      const cosTilt = Math.cos(tiltRad);
+      const sinTilt = Math.sin(tiltRad);
+
+      const targetSpeed =
+        reducedMotion || hoveredIdxRef.current !== null ? 0 : 0.22;
+      currentSpeed += (targetSpeed - currentSpeed) * 0.08;
+      angleOffset += currentSpeed * dt;
+
+      if (emergeBlend < 1) {
+        emergeBlend = Math.min(1, emergeBlend + dt * 1.15);
+      }
+      // Cubic ease-out for emerge from center
+      const easedEmerge = 1 - Math.pow(1 - emergeBlend, 3);
+
+      for (let i = 0; i < HERO_PILLARS.length; i++) {
+        const el = orbitRefs.current[i];
+        if (!el) continue;
+
+        const theta = angleOffset + (i / HERO_PILLARS.length) * Math.PI * 2;
+        const rawX = Math.cos(theta) * rx * easedEmerge;
+        const rawY = Math.sin(theta) * ry * easedEmerge;
+
+        // Rotate orbital plane slightly for dynamic diagonal depth
+        const x = rawX * cosTilt - rawY * sinTilt;
+        const y = rawX * sinTilt + rawY * cosTilt;
+
+        // Depth factor: +1 in front (bottom arc), -1 in back (top arc)
+        const depth = Math.sin(theta);
+        const isHovered = hoveredIdxRef.current === i;
+        const scale =
+          (0.68 + ((depth + 1) / 2) * 0.44) *
+          (0.35 + 0.65 * easedEmerge) *
+          (isHovered ? 1.1 : 1);
+        const opacity = (0.38 + ((depth + 1) / 2) * 0.62) * easedEmerge;
+        const zIndex = isHovered ? 35 : depth > 0 ? 25 : 5;
+
+        const px = enableParallax && !reducedMotion ? mouseParallax.x * 8 * (depth * 0.5 + 0.5) : 0;
+        const py = enableParallax && !reducedMotion ? mouseParallax.y * 8 * (depth * 0.5 + 0.5) : 0;
+
+        el.style.transform = `translate3d(${x + px}px, ${y + py}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        el.style.opacity = isHovered ? '1' : opacity.toFixed(3);
+        el.style.zIndex = String(zIndex);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [emerged, reducedMotion, enableParallax, mouseParallax.x, mouseParallax.y]);
+
   return (
     <>
-      {/* Desktop (>=1024px): 3 left + 3 right in loose arc around centered headline */}
-      <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
-        {HERO_PILLARS.map((item, idx) => (
-          <div
-            key={item.id}
-            style={{
-              width: item.widthPx,
-              transform:
-                enableParallax && !reducedMotion
-                  ? `translate3d(${mouseParallax.x * 10}px, ${mouseParallax.y * 10}px, 0)`
-                  : undefined,
-              transition: 'transform 160ms ease-out',
-            }}
-            className={`pointer-events-auto absolute ${item.desktopClass}`}
-          >
-            <motion.div
-              initial={
-                reducedMotion
-                  ? { opacity: 1 }
-                  : { opacity: 0, scale: 0.3, x: item.startX, y: item.startY }
-              }
-              animate={
-                emerged
-                  ? { opacity: 1, scale: 1, x: 0, y: 0 }
-                  : undefined
-              }
-              transition={{
-                duration: reducedMotion ? 0.15 : 0.9,
-                delay: reducedMotion ? 0 : idx * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
-              <motion.div
-                animate={
-                  emerged && !reducedMotion ? { y: [-6, 6, -6] } : undefined
-                }
-                transition={{
-                  duration: item.floatDur,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: idx * 0.4,
+      {/* Desktop & Tablet (>= 768px): 3D Tilted Elliptical Orbital Ring */}
+      <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex">
+        {/* Subtle orbital ring hairline */}
+        <motion.svg
+          aria-hidden="true"
+          viewBox="0 0 1100 540"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={emerged ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none h-auto w-[92vw] max-w-[1100px] -rotate-[6.3deg]"
+        >
+          <ellipse
+            cx="550"
+            cy="270"
+            rx="520"
+            ry="245"
+            fill="none"
+            stroke="rgba(201, 182, 192, 0.16)"
+            strokeWidth="1"
+            strokeDasharray="4 8"
+          />
+        </motion.svg>
+
+        {/* Orbiting Pillar Objects */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0">
+          {HERO_PILLARS.map((item, idx) => {
+            const isHovered = hoveredId === item.id;
+            return (
+              <div
+                key={item.id}
+                ref={(el) => {
+                  orbitRefs.current[idx] = el;
+                }}
+                style={{
+                  width: item.widthPx,
+                  opacity: 0,
+                  willChange: 'transform, opacity',
+                }}
+                className="pointer-events-auto absolute left-0 top-0"
+                onMouseEnter={() => {
+                  hoveredIdxRef.current = idx;
+                  setHoveredId(item.id);
+                }}
+                onMouseLeave={() => {
+                  hoveredIdxRef.current = null;
+                  setHoveredId(null);
                 }}
               >
                 <Link
                   to={item.to}
-                  className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-lg p-1"
+                  className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-xl p-1"
                 >
                   <img
                     src={item.src}
@@ -205,55 +222,25 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
                     width={640}
                     height={640}
                     alt={item.alt}
-                    className="h-auto w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                    className="h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
                   />
-                  <span className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C9B6C0] transition-colors duration-200 group-hover:text-[#F4EFF2]">
+                  <span
+                    className={`mt-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-200 ${
+                      isHovered
+                        ? 'bg-[#3B1021]/90 text-[#F4EFF2] border border-[#C9B6C0]/40'
+                        : 'text-[#C9B6C0]'
+                    }`}
+                  >
                     {item.label}
                   </span>
                 </Link>
-              </motion.div>
-            </motion.div>
-          </div>
-        ))}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Tablet (768-1023px): 3 below headline (120px) */}
-      <div className="relative z-10 mt-8 hidden w-full max-w-2xl grid-cols-3 gap-6 md:grid lg:hidden">
-        {HERO_PILLARS.slice(3, 6).map((item, idx) => (
-          <motion.div
-            key={item.id}
-            initial={
-              reducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.3, y: -24 }
-            }
-            animate={emerged ? { opacity: 1, scale: 1, y: 0 } : undefined}
-            transition={{
-              duration: reducedMotion ? 0.15 : 0.75,
-              delay: reducedMotion ? 0 : (idx + 3) * 0.07,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-          >
-            <Link
-              to={item.to}
-              className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-lg p-1"
-            >
-              <img
-                src={item.src320}
-                srcSet={`${item.src320} 320w, ${item.src} 640w`}
-                sizes="120px"
-                width={640}
-                height={640}
-                alt={item.alt}
-                className="h-[120px] w-[120px] object-contain"
-              />
-              <span className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#C9B6C0] group-hover:text-[#F4EFF2]">
-                {item.label}
-              </span>
-            </Link>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Mobile (<768px): 3x2 grid (96px) below headline */}
+      {/* Mobile (<768px): clean 3x2 grid below headline */}
       <div className="relative z-10 mt-8 grid w-full max-w-md grid-cols-3 gap-3 md:hidden">
         {HERO_PILLARS.map((item, idx) => (
           <motion.div
