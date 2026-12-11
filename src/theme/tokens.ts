@@ -1,12 +1,15 @@
 export const RX_COLORS = {
-  wine: '#3B1021',
-  wineDeep: '#1E0710',
-  ink: '#0E0A0C',
-  ember: '#FF4D6D',
-  gold: '#F5B971',
-  cream: '#F6EFEA',
-  steel: '#2B2B31',
-  line: 'rgba(246, 239, 234, 0.10)',
+  bg: '#1A0E14',
+  bg2: '#270915',
+  surface: '#FFFFFF',
+  bgLight: '#FBFBFD',
+  primary: '#3B1021',
+  primaryHover: '#521830',
+  accent: '#C9B6C0',
+  accentLight: '#F4EFF2',
+  text: '#1A0E14',
+  textMuted: '#6B5B53',
+  line: 'rgba(201, 182, 192, 0.25)',
 } as const;
 
 export const RX_EASINGS = {

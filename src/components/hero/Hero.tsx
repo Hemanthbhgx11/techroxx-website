@@ -1,30 +1,18 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { RotateCcw } from 'lucide-react';
-import { useExplosionTimeline } from './useExplosionTimeline';
-import { CssCubeFallback } from './CssCubeFallback';
-import { PillarCardsDesktop, PillarCardsMobileTablet } from './PillarCards';
-import { MagneticButton } from '@/motion/MagneticButton';
-import { ease } from '@/motion/tokens';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import { useDeviceTier } from './useDeviceTier';
+import { useBurstTimeline } from './useBurstTimeline';
+import { HERO_PILLARS, PillarImages } from './PillarImages';
+import { CssLogoCube } from './CssLogoCube';
 import { useReducedMotionSafe } from '@/motion/useReducedMotionSafe';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const HeroCanvas = React.lazy(() => import('./HeroCanvas'));
-
-function detectWebGL(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
-  } catch {
-    return false;
-  }
-}
+const LogoCubeCanvas = React.lazy(() => import('./LogoCubeCanvas'));
 
 interface HeroProps {
   onNavbarReveal: () => void;
@@ -36,36 +24,58 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   const headlineRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
 
+  const { tier, ready: tierReady } = useDeviceTier(reduced);
+  const [imagesDecoded, setImagesDecoded] = useState(false);
   const [emerged, setEmerged] = useState(reduced);
   const [headlineVisible, setHeadlineVisible] = useState(reduced);
   const [inView, setInView] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
-  const [hasWebGL, setHasWebGL] = useState(true);
+  const [dprCapped, setDprCapped] = useState(false);
+  const [forceCssFallback, setForceCssFallback] = useState(false);
+  const [mouseParallax, setMouseParallax] = useState({ x: 0, y: 0 });
 
+  // Preload all 6 pillar images before burst starts (2.5s timeout fallback)
   useEffect(() => {
-    setHasWebGL(detectWebGL());
-    const checkMobile = () => {
-      const mobile =
-        window.innerWidth < 768 ||
-        (typeof navigator !== 'undefined' && navigator.hardwareConcurrency <= 4);
-      setIsMobile(mobile);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    let settled = false;
+    const timer = window.setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        setImagesDecoded(true);
+      }
+    }, 2500);
+
+    Promise.all(
+      HERO_PILLARS.map((p) => {
+        const img = new Image();
+        img.src = p.src;
+        return typeof img.decode === 'function'
+          ? img.decode().catch(() => undefined)
+          : Promise.resolve();
+      })
+    ).then(() => {
+      if (!settled) {
+        settled = true;
+        window.clearTimeout(timer);
+        setImagesDecoded(true);
+      }
+    });
+
+    return () => window.clearTimeout(timer);
   }, []);
 
-  const handlePillarsEmerge = useCallback(() => setEmerged(true), []);
+  const handleImagesEmerge = useCallback(() => setEmerged(true), []);
   const handleHeadlineReveal = useCallback(() => setHeadlineVisible(true), []);
 
-  const { animRef, flashElRef, replay } = useExplosionTimeline({
+  const readyToStart = tierReady && imagesDecoded;
+
+  const { animRef, pulseElRef, replay } = useBurstTimeline({
+    ready: readyToStart,
     reducedMotion: reduced,
-    onPillarsEmerge: handlePillarsEmerge,
+    onImagesEmerge: handleImagesEmerge,
     onHeadlineReveal: handleHeadlineReveal,
     onNavbarReveal,
   });
 
-  // Pause R3F frameloop when hero is off-screen
+  // Pause frameloop when scrolled out of view
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -77,44 +87,33 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
     return () => obs.disconnect();
   }, []);
 
-  // Mouse parallax tracking
+  const enableParallax = tier === 3 && !dprCapped && !reduced && !forceCssFallback;
+
+  // Light desktop mouse parallax
   useEffect(() => {
-    if (reduced) return;
+    if (!enableParallax) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+
+    let raf = 0;
     const onMove = (e: MouseEvent) => {
-      mouseRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseRef.current.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+      mouseRef.current.x = nx;
+      mouseRef.current.y = ny;
+
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        setMouseParallax({ x: -nx, y: ny });
+      });
     };
     window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [reduced]);
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [enableParallax]);
 
-  // Scroll-scrubbed hero exit (desktop)
-  useEffect(() => {
-    if (reduced || !sectionRef.current || isMobile) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=80%',
-          pin: true,
-          scrub: 1,
-        },
-      });
-
-      tl.to(animRef.current, { scrollPushZ: 6, scrollCoreScale: 0, ease: 'none' }, 0);
-      if (headlineRef.current) {
-        tl.to(
-          headlineRef.current,
-          { scale: 0.92, opacity: 0, ease: 'none' },
-          0
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [reduced, isMobile, animRef]);
+  const useWebGL = tier >= 2 && !forceCssFallback && !reduced;
 
   const handleReplay = () => {
     setEmerged(false);
@@ -125,159 +124,153 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden rx-hero-bg px-6 pt-24 pb-16 sm:px-10 md:px-14"
+      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden rx-hero-bg px-6 pt-24 pb-16 sm:px-10 md:px-14"
     >
-      {/* Engineering lab floor grid */}
+      {/* Subtle lab grid */}
       <div className="pointer-events-none absolute inset-0 rx-lab-grid" aria-hidden="true" />
 
-      {/* z-0: WebGL Canvas or CSS Fallback */}
+      {/* Soft single #C9B6C0 glow pulse behind cube at 1.6s */}
+      <div
+        ref={pulseElRef}
+        aria-hidden="true"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(201,182,192,0.55) 0%, rgba(201,182,192,0) 68%)',
+        }}
+        className="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
+      />
+
+      {/* 3D Logo Cube or CSS Fallback */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-        {hasWebGL && !reduced ? (
-          <Suspense fallback={<CssCubeFallback />}>
-            <HeroCanvas
+        {useWebGL ? (
+          <Suspense fallback={<CssLogoCube />}>
+            <LogoCubeCanvas
               animRef={animRef}
-              isMobile={isMobile}
-              inView={inView}
               mouseRef={mouseRef}
+              tier={tier}
+              inView={inView}
+              dprCapped={dprCapped}
+              enableParallax={enableParallax}
+              onDecline={() => setDprCapped(true)}
+              onFallback={() => {
+                setForceCssFallback(true);
+                setEmerged(true);
+                setHeadlineVisible(true);
+                onNavbarReveal();
+              }}
             />
           </Suspense>
         ) : (
-          <CssCubeFallback exploded={emerged} />
+          <CssLogoCube separated={emerged} />
         )}
       </div>
 
-      {/* z-10: DOM layer (Pillar cards + Headline + CTAs) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-8 lg:flex-row">
-        {/* Left/Right orbit cards on desktop + SVG traces */}
-        <PillarCardsDesktop emerged={emerged} />
-
-        {/* Center Headline & CTAs */}
-        <div
-          ref={headlineRef}
-          className="order-1 mx-auto flex max-w-2xl flex-col items-center text-center lg:order-2"
+      {/* Centered Headline & CTAs */}
+      <div
+        ref={headlineRef}
+        className="relative z-20 mx-auto flex max-w-xl flex-col items-center text-center"
+      >
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: headlineVisible ? 1 : 0 }}
+          transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="rx-micro-label mb-4"
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: headlineVisible ? 1 : 0 }}
-            transition={{ duration: reduced ? 0.15 : 0.5, ease: ease.out }}
-            className="rx-micro-label mb-5 flex items-center gap-2"
+          HYDERABAD · TECHNOLOGY ECOSYSTEM
+        </motion.div>
+
+        <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[#F4EFF2] sm:text-5xl lg:text-7xl">
+          {['Bridging Industry, Innovation,', 'Talent & Technology.'].map(
+            (line, idx) => (
+              <span key={idx} className="block overflow-hidden">
+                <motion.span
+                  className="block"
+                  initial={reduced ? { opacity: 0 } : { y: '105%', opacity: 0 }}
+                  animate={
+                    headlineVisible
+                      ? reduced
+                        ? { opacity: 1 }
+                        : { y: '0%', opacity: 1 }
+                      : undefined
+                  }
+                  transition={{
+                    duration: reduced ? 0.15 : 0.65,
+                    delay: reduced ? 0 : idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                >
+                  {line.includes('Technology') ? (
+                    <>
+                      Talent &amp; <span className="text-[#C9B6C0]">Technology</span>.
+                    </>
+                  ) : (
+                    line
+                  )}
+                </motion.span>
+              </span>
+            )
+          )}
+        </h1>
+
+        <motion.p
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          animate={headlineVisible ? { opacity: 1, y: 0 } : undefined}
+          transition={{
+            duration: reduced ? 0.15 : 0.55,
+            delay: reduced ? 0 : 0.25,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="mt-5 max-w-md text-sm leading-relaxed text-[#C9B6C0] md:text-base"
+        >
+          An R&amp;D and consultancy hub where students, engineers and companies
+          build real products together — from PCB to cloud.
+        </motion.p>
+
+        <motion.div
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          animate={headlineVisible ? { opacity: 1, y: 0 } : undefined}
+          transition={{
+            duration: reduced ? 0.15 : 0.55,
+            delay: reduced ? 0 : 0.35,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="mt-8 flex flex-wrap justify-center gap-3"
+        >
+          <Link
+            to="/departments"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[#3B1021] px-6 py-3 text-sm font-medium text-[#F4EFF2] transition-colors duration-200 hover:bg-[#521830] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0]"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-rx-ember animate-pulse" />
-            <span>HYDERABAD · EST. ECOSYSTEM</span>
-          </motion.div>
-
-          <h1 className="font-display text-4xl font-semibold leading-[1.02] tracking-tight text-rx-cream sm:text-5xl md:text-6xl lg:text-7xl">
-            {['Bridging Industry,', 'Innovation, Talent', '& Technology.'].map(
-              (line, idx) => (
-                <span key={idx} className="block overflow-hidden">
-                  <motion.span
-                    className="block"
-                    initial={reduced ? { opacity: 0 } : { y: '110%', opacity: 0 }}
-                    animate={
-                      headlineVisible
-                        ? reduced
-                          ? { opacity: 1 }
-                          : { y: '0%', opacity: 1 }
-                        : undefined
-                    }
-                    transition={{
-                      duration: reduced ? 0.15 : 0.8,
-                      delay: reduced ? 0 : idx * 0.1,
-                      ease: ease.out,
-                    }}
-                  >
-                    {line.includes('Technology') ? (
-                      <>
-                        &amp;{' '}
-                        <span className="rx-gradient-text">Technology</span>.
-                      </>
-                    ) : (
-                      line
-                    )}
-                  </motion.span>
-                </span>
-              )
-            )}
-          </h1>
-
-          <motion.p
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            animate={
-              headlineVisible
-                ? { opacity: 1, y: 0 }
-                : undefined
-            }
-            transition={{
-              duration: reduced ? 0.15 : 0.7,
-              delay: reduced ? 0 : 0.35,
-              ease: ease.out,
-            }}
-            className="mx-auto mt-6 max-w-md text-center text-sm leading-relaxed text-rx-cream/70 md:text-base"
+            <span>Explore Programs</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+          <Link
+            to="/events"
+            className="inline-flex items-center rounded-lg border border-[rgba(201,182,192,0.25)] px-6 py-3 text-sm font-medium text-[#F4EFF2] transition-colors duration-200 hover:border-[#C9B6C0] hover:bg-white/5 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0]"
           >
-            An R&amp;D and consultancy hub where students, engineers and companies
-            build real products together — from PCB to cloud.
-          </motion.p>
-
-          <motion.div
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
-            animate={headlineVisible ? { opacity: 1, y: 0 } : undefined}
-            transition={{
-              duration: reduced ? 0.15 : 0.6,
-              delay: reduced ? 0 : 0.45,
-              ease: ease.out,
-            }}
-            className="mt-8 flex flex-wrap justify-center gap-3"
-          >
-            <MagneticButton to="/departments" variant="primary">
-              Explore Programs
-            </MagneticButton>
-            <MagneticButton to="/events" variant="secondary" showArrow={false}>
-              Upcoming Hackathons
-            </MagneticButton>
-          </motion.div>
-
-          {/* Mobile & Tablet Pillar Cards */}
-          <PillarCardsMobileTablet emerged={emerged} />
-        </div>
+            Upcoming Hackathons
+          </Link>
+        </motion.div>
       </div>
 
-      {/* Bottom-left Replay button (hidden in reduced motion) */}
+      {/* 6 Transparent Pillar Images (DOM <img>) — after headline on mobile/tablet, absolute arc on desktop */}
+      <PillarImages
+        emerged={emerged}
+        reducedMotion={reduced}
+        mouseParallax={mouseParallax}
+        enableParallax={enableParallax}
+      />
+
+      {/* Bottom-left Replay button */}
       {!reduced && (
         <button
           type="button"
           onClick={handleReplay}
-          className="absolute bottom-6 left-6 z-10 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-rx-cream/40 transition-colors hover:text-rx-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rx-ember rounded-sm sm:left-10 md:left-14"
+          className="absolute bottom-6 left-6 z-20 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C9B6C0]/70 transition-colors hover:text-[#F4EFF2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] sm:left-10 md:left-14"
         >
           <RotateCcw className="h-3 w-3" />
           <span>Replay</span>
         </button>
       )}
-
-      {/* Bottom-center Scroll cue */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex"
-      >
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-rx-cream/45">
-          SCROLL
-        </span>
-        <div className="relative h-8 w-px overflow-hidden bg-rx-line">
-          {!reduced && (
-            <motion.span
-              animate={{ y: [0, 28, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-rx-ember"
-            />
-          )}
-        </div>
-      </div>
-
-      {/* z-20: Detonation flash overlay (max opacity 0.35) */}
-      <div
-        ref={flashElRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 bg-[#FFD6DE] opacity-0"
-      />
     </section>
   );
 };

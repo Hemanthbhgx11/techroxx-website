@@ -1,61 +1,84 @@
 @import "tailwindcss";
 
 :root {
+  --rx-bg: #1A0E14;
+  --rx-bg-2: #270915;
+  --rx-surface: #FFFFFF;
+  --rx-bg-light: #FBFBFD;
+  --rx-primary: #3B1021;
+  --rx-primary-hover: #521830;
+  --rx-accent: #C9B6C0;
+  --rx-accent-light: #F4EFF2;
+  --rx-text: #1A0E14;
+  --rx-text-muted: #6B5B53;
+  --rx-line: rgba(201, 182, 192, 0.25);
+
+  /* Compatibility aliases for existing tokens */
   --rx-wine: #3B1021;
-  --rx-wine-deep: #1E0710;
-  --rx-ink: #0E0A0C;
-  --rx-ember: #FF4D6D;
-  --rx-gold: #F5B971;
-  --rx-cream: #F6EFEA;
-  --rx-steel: #2B2B31;
-  --rx-line: rgba(246, 239, 234, 0.10);
+  --rx-wine-deep: #270915;
+  --rx-ink: #1A0E14;
+  --rx-ember: #C9B6C0;
+  --rx-gold: #C9B6C0;
+  --rx-cream: #F4EFF2;
+  --rx-steel: #3B1021;
 }
 
 @theme {
-  --color-rx-wine: #3B1021;
-  --color-rx-wine-deep: #1E0710;
-  --color-rx-ink: #0E0A0C;
-  --color-rx-ember: #FF4D6D;
-  --color-rx-gold: #F5B971;
-  --color-rx-cream: #F6EFEA;
-  --color-rx-steel: #2B2B31;
-  --color-rx-line: rgba(246, 239, 234, 0.10);
+  --color-rx-bg: #1A0E14;
+  --color-rx-bg-2: #270915;
+  --color-rx-surface: #FFFFFF;
+  --color-rx-primary: #3B1021;
+  --color-rx-primary-hover: #521830;
+  --color-rx-accent: #C9B6C0;
+  --color-rx-accent-light: #F4EFF2;
+  --color-rx-text: #1A0E14;
+  --color-rx-text-muted: #6B5B53;
+  --color-rx-line: rgba(201, 182, 192, 0.25);
 
-  --font-display: "Clash Display", "Inter", sans-serif;
-  --font-sans: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Compatibility theme keys */
+  --color-rx-wine: #3B1021;
+  --color-rx-wine-deep: #270915;
+  --color-rx-ink: #1A0E14;
+  --color-rx-ember: #C9B6C0;
+  --color-rx-gold: #C9B6C0;
+  --color-rx-cream: #F4EFF2;
+  --color-rx-steel: #3B1021;
+
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--rx-ink);
-    color: var(--rx-cream);
+    background-color: var(--rx-bg);
+    color: var(--rx-accent-light);
     font-family: var(--font-sans);
     scroll-behavior: auto;
   }
 
   body {
-    background-color: var(--rx-ink);
-    color: var(--rx-cream);
+    background-color: var(--rx-bg);
+    color: var(--rx-accent-light);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(255, 77, 109, 0.3);
-    color: #F6EFEA;
+    background-color: rgba(201, 182, 192, 0.28);
+    color: #F4EFF2;
   }
 }
 
 .rx-hero-bg {
-  background: radial-gradient(ellipse at 50% 45%, #3B1021 0%, #1E0710 45%, #0E0A0C 100%);
+  background: radial-gradient(ellipse at 50% 45%, #3B1021 0%, #270915 48%, #1A0E14 100%);
 }
 
 .rx-lab-grid {
   background-image:
-    linear-gradient(to right, rgba(246, 239, 234, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(246, 239, 234, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(201, 182, 192, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 182, 192, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%);
@@ -65,16 +88,8 @@
   font-family: var(--font-mono);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: rgba(246, 239, 234, 0.5);
-}
-
-.rx-gradient-text {
-  background: linear-gradient(90deg, #FF4D6D, #F5B971);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: 0.2em;
+  color: var(--rx-accent);
 }
 
 /* Marquee keyframes */
@@ -108,15 +123,14 @@
 .rx-skeleton {
   background: linear-gradient(
     110deg,
-    #2B2B31 25%,
-    rgba(59, 16, 33, 0.45) 50%,
-    #2B2B31 75%
+    #270915 25%,
+    rgba(82, 24, 48, 0.55) 50%,
+    #270915 75%
   );
   background-size: 200% 100%;
   animation: rx-shimmer 1.4s ease-in-out infinite;
 }
 
-/* Hide custom cursor on touch or when input focused */
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
   .rx-custom-cursor {
     display: none !important;
