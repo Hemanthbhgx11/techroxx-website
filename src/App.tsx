@@ -45,7 +45,7 @@ const AppShell: React.FC = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-rx-ink text-rx-cream">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-rx-ink text-rx-cream">
       {initialNonHome && <FourPlateLoader />}
       <ScrollProgress />
       <Cursor />

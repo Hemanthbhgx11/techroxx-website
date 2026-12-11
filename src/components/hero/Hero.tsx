@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import { useDeviceTier } from './useDeviceTier';
 import { useBurstTimeline } from './useBurstTimeline';
-import { HERO_PILLARS, PillarImages } from './PillarImages';
+import { HERO_PILLARS, PillarImages, PillarImagesTabletTop } from './PillarImages';
 import { CssLogoCube } from './CssLogoCube';
 import { useReducedMotionSafe } from '@/motion/useReducedMotionSafe';
 
@@ -67,6 +67,16 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
 
   const readyToStart = tierReady && imagesDecoded;
 
+  // Safety fallback: guarantee headline & pillars never stay hidden on slow software WebGL
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setEmerged(true);
+      setHeadlineVisible(true);
+      onNavbarReveal();
+    }, 3400);
+    return () => window.clearTimeout(t);
+  }, [onNavbarReveal]);
+
   const { animRef, pulseElRef, replay } = useBurstTimeline({
     ready: readyToStart,
     reducedMotion: reduced,
@@ -124,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden rx-hero-bg px-6 pt-24 pb-16 sm:px-10 md:px-14"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden rx-hero-bg px-5 pt-24 pb-16 sm:px-10 md:px-14"
     >
       {/* Subtle lab grid */}
       <div className="pointer-events-none absolute inset-0 rx-lab-grid" aria-hidden="true" />
@@ -165,10 +175,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
         )}
       </div>
 
+      {/* Tablet top 3 pillar images */}
+      <PillarImagesTabletTop emerged={emerged} reducedMotion={reduced} />
+
       {/* Centered Headline & CTAs */}
       <div
         ref={headlineRef}
-        className="relative z-20 mx-auto flex max-w-xl flex-col items-center text-center"
+        className="relative z-20 mx-auto flex w-full max-w-xl flex-col items-center text-center"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -179,7 +192,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
           HYDERABAD · TECHNOLOGY ECOSYSTEM
         </motion.div>
 
-        <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-[#F4EFF2] sm:text-5xl lg:text-7xl">
+        <h1 className="font-display text-3xl font-semibold leading-[1.05] tracking-tight text-[#F4EFF2] sm:text-5xl lg:text-7xl">
           {['Bridging Industry, Innovation,', 'Talent & Technology.'].map(
             (line, idx) => (
               <span key={idx} className="block overflow-hidden">

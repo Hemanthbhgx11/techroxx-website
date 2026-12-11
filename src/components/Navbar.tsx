@@ -88,9 +88,9 @@ export const Navbar: React.FC<NavbarProps> = ({ visible = true }) => {
             className="flex items-center gap-2.5 text-rx-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rx-ember focus-visible:ring-offset-2 focus-visible:ring-offset-rx-ink rounded-md"
           >
             <img
-              src="/techroxx-logo.svg"
+              src="/logo_techroxx.webp"
               alt="Techroxx logo"
-              className="h-7 w-auto text-rx-cream"
+              className="h-8 w-8 rounded-full object-contain"
             />
             <span className="font-display text-lg font-semibold tracking-tight">
               Techroxx

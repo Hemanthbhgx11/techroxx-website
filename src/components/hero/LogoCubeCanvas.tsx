@@ -219,7 +219,7 @@ const CubeScene: React.FC<CubeSceneProps> = ({
 
   return (
     <>
-      <group ref={groupRef} rotation={[0.46, 0.65, 0]}>
+      <group ref={groupRef} rotation={[0.46, -0.65, 0]}>
         {/* Core sphere inside the cube (#C9B6C0) */}
         <mesh ref={coreRef} visible={false}>
           <sphereGeometry args={[0.42, 24, 24]} />
