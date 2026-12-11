@@ -1,11 +1,16 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation, Link } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import ChatWidget from './ChatWidget';
+import { ScrollProgress } from '../motion/ScrollProgress';
+import { PageTransition } from '../motion/PageTransition';
+import { useAuth } from '../context/AuthContext';
 
 const Layout = () => {
     const location = useLocation();
+    const { isAuthenticated } = useAuth();
 
     useEffect(() => {
         // 1. Synchronous Title & Description defaults
@@ -350,12 +355,21 @@ const Layout = () => {
         fetchAndGenerateSchema();
     }, [location.pathname]);
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
+
     return (
         <>
+            <ScrollProgress />
             <div className="backdrop-waves"></div>
             <Navbar />
             <main className="relative">
-                <Outlet />
+                <AnimatePresence mode="wait">
+                    <PageTransition key={location.pathname}>
+                        <Outlet />
+                    </PageTransition>
+                </AnimatePresence>
             </main>
             <ChatWidget />
             <Footer />

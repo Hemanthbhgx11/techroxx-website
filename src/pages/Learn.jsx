@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { X, ArrowRight, BookOpen, CheckCircle2, Search, ArrowLeft, FolderOpen } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { Lock, X, ArrowRight, UserPlus, ShieldCheck, BookOpen, CheckCircle2, Search, ArrowLeft, FolderOpen } from 'lucide-react';
 import { placementCompanies } from '../data/constants';
 import { COURSES } from '../data/coursesIndex';
 import { marked } from 'marked';
@@ -34,6 +35,11 @@ const getCourseImage = (id) => {
 const Learn = () => {
     const { courseId, chapterSlug } = useParams();
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
+
+    // Authentication Guard & Prompt Modal State
+    const [showAuthModal, setShowAuthModal] = useState(false);
+    const [pendingItem, setPendingItem] = useState(null);
 
     // Catalog filtering
     const [catalogSearch, setCatalogSearch] = useState('');
@@ -77,21 +83,33 @@ const Learn = () => {
         };
     }, [isSidebarOpen, courseId]);
 
-    // Direct access handler for guides and courses
+    // Access handler with authentication verification
     const handleOpenGuide = (item) => {
+        if (!isAuthenticated) {
+            setPendingItem(item);
+            setShowAuthModal(true);
+            return;
+        }
         navigate(item.type === 'guide' ? '/learn/placement-guide' : `/learn/${item.id}`);
     };
 
+    // Prompt auth if user directly navigates to a tutorial or placement guide without active session
+    useEffect(() => {
+        if (courseId && !isAuthenticated) {
+            setShowAuthModal(true);
+        }
+    }, [courseId, isAuthenticated]);
+
     // Handle course/lesson routing defaults
     useEffect(() => {
-        if (courseId && courseId !== 'placement-guide') {
+        if (courseId && courseId !== 'placement-guide' && isAuthenticated) {
             const course = COURSES[courseId];
             if (course && !chapterSlug) {
                 // If course specified but no chapter slug, redirect to first chapter
                 navigate(`/learn/${courseId}/${course.chapters[0].slug}`, { replace: true });
             }
         }
-    }, [courseId, chapterSlug, navigate]);
+    }, [courseId, chapterSlug, navigate, isAuthenticated]);
 
     // Helper for icons and colors
     const getCourseIcon = (id, slug) => {
@@ -929,6 +947,210 @@ const Learn = () => {
                         </div>
                     </div>
                 </>
+            )}
+
+            {/* APPLE UI LIGHT THEME AUTHENTICATION MODAL */}
+            {showAuthModal && (
+                <div
+                    className="apple-auth-modal-overlay"
+                    onClick={(e) => {
+                        if (e.target === e.currentTarget) {
+                            setShowAuthModal(false);
+                            if (courseId) navigate('/learn');
+                        }
+                    }}
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        zIndex: 99999,
+                        backgroundColor: 'rgba(26, 14, 20, 0.55)',
+                        backdropFilter: 'blur(12px)',
+                        WebkitBackdropFilter: 'blur(12px)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '20px',
+                    }}
+                >
+                    <div
+                        className="apple-auth-modal-card"
+                        style={{
+                            background: '#FFFFFF',
+                            borderRadius: '24px',
+                            padding: '36px 32px',
+                            maxWidth: '460px',
+                            width: '100%',
+                            boxShadow: '0 24px 60px rgba(59, 16, 33, 0.22)',
+                            border: '1px solid rgba(200, 184, 173, 0.55)',
+                            textAlign: 'center',
+                            position: 'relative',
+                            fontFamily: "'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif",
+                        }}
+                    >
+                        {/* Close Button */}
+                        <button
+                            onClick={() => {
+                                setShowAuthModal(false);
+                                if (courseId) navigate('/learn');
+                            }}
+                            style={{
+                                position: 'absolute',
+                                top: '20px',
+                                right: '20px',
+                                background: '#F5EDE7',
+                                border: 'none',
+                                borderRadius: '50%',
+                                width: '32px',
+                                height: '32px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                color: '#6B5B53',
+                                transition: 'all 0.2s ease',
+                            }}
+                            title="Close"
+                        >
+                            <X size={16} />
+                        </button>
+
+                        {/* Lock Icon Badge */}
+                        <div
+                            style={{
+                                width: '56px',
+                                height: '56px',
+                                borderRadius: '50%',
+                                background: '#F4EFF2',
+                                border: '1px solid rgba(59, 16, 33, 0.15)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                margin: '0 auto 16px',
+                                color: '#3B1021',
+                            }}
+                        >
+                            <Lock size={26} />
+                        </div>
+
+                        <span
+                            style={{
+                                display: 'inline-block',
+                                fontSize: '10px',
+                                fontWeight: 800,
+                                letterSpacing: '1.2px',
+                                textTransform: 'uppercase',
+                                color: '#3B1021',
+                                background: '#F4EFF2',
+                                padding: '4px 10px',
+                                borderRadius: '20px',
+                                marginBottom: '12px',
+                            }}
+                        >
+                            Authentication Required
+                        </span>
+
+                        <h3
+                            style={{
+                                fontSize: '22px',
+                                fontWeight: 800,
+                                color: '#1A0E14',
+                                margin: '0 0 10px',
+                                letterSpacing: '-0.3px',
+                            }}
+                        >
+                            Sign In to Access Guide
+                        </h3>
+
+                        <p
+                            style={{
+                                fontSize: '13.5px',
+                                color: '#6B5B53',
+                                lineHeight: 1.55,
+                                margin: '0 0 24px',
+                            }}
+                        >
+                            {pendingItem?.title ? (
+                                <>
+                                    Access to <strong style={{ color: '#1A0E14' }}>{pendingItem.title}</strong> and its interactive syllabus, live code compiler, and career placement resources requires an active Techroxx account.
+                                </>
+                            ) : (
+                                <>
+                                    Techroxx curriculum guides, interactive code sandboxes, and career tracks require an active account to track your progress and protect proprietary content.
+                                </>
+                            )}
+                        </p>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                            <button
+                                onClick={() => {
+                                    const targetPath = pendingItem
+                                        ? (pendingItem.type === 'guide' ? '/learn/placement-guide' : `/learn/${pendingItem.id}`)
+                                        : (courseId ? `/learn/${courseId}` : '/learn');
+                                    navigate('/login', { state: { from: targetPath } });
+                                }}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '8px',
+                                    background: '#3B1021',
+                                    color: '#FFFFFF',
+                                    border: 'none',
+                                    padding: '12px 20px',
+                                    borderRadius: '12px',
+                                    fontSize: '13.5px',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                    boxShadow: '0 4px 14px rgba(59, 16, 33, 0.25)',
+                                    transition: 'all 0.2s ease',
+                                }}
+                            >
+                                <span>Sign In to Access</span>
+                                <ArrowRight size={15} />
+                            </button>
+
+                            <button
+                                onClick={() => navigate('/signup')}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    gap: '8px',
+                                    background: '#F5EDE7',
+                                    color: '#1A0E14',
+                                    border: '1px solid rgba(200, 184, 173, 0.6)',
+                                    padding: '12px 20px',
+                                    borderRadius: '12px',
+                                    fontSize: '13.5px',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease',
+                                }}
+                            >
+                                <UserPlus size={15} />
+                                <span>Create New Account</span>
+                            </button>
+
+                            <button
+                                onClick={() => {
+                                    setShowAuthModal(false);
+                                    if (courseId) navigate('/learn');
+                                }}
+                                style={{
+                                    background: 'transparent',
+                                    border: 'none',
+                                    color: '#6B5B53',
+                                    fontSize: '12.5px',
+                                    fontWeight: 600,
+                                    cursor: 'pointer',
+                                    padding: '8px 0 0',
+                                }}
+                            >
+                                Cancel and return to catalog
+                            </button>
+                        </div>
+                    </div>
+                </div>
             )}
         </>
     );

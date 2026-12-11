@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { dur, ease, stagger, distance, viewportOnce } from './tokens';
+import { dur, ease, rise, stagger, viewportOnce } from './tokens';
 import { useReducedMotionSafe } from './useReducedMotionSafe';
 
 interface RevealProps {
@@ -8,15 +8,13 @@ interface RevealProps {
   className?: string;
   delay?: number;
   y?: number;
-  once?: boolean;
 }
 
 export const Reveal: React.FC<RevealProps> = ({
   children,
   className = '',
   delay = 0,
-  y = distance.revealY,
-  once = true,
+  y = rise,
 }) => {
   const reduced = useReducedMotionSafe();
 
@@ -24,7 +22,7 @@ export const Reveal: React.FC<RevealProps> = ({
     <motion.div
       initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      viewport={once ? viewportOnce : { once: false, amount: 0.2 }}
+      viewport={viewportOnce}
       transition={{
         duration: reduced ? 0.15 : dur.reveal,
         delay: reduced ? 0 : delay,
@@ -37,17 +35,11 @@ export const Reveal: React.FC<RevealProps> = ({
   );
 };
 
-interface RevealListProps {
+export const RevealList: React.FC<{
   children: React.ReactNode;
   className?: string;
   delay?: number;
-}
-
-export const RevealList: React.FC<RevealListProps> = ({
-  children,
-  className = '',
-  delay = 0,
-}) => {
+}> = ({ children, className = '', delay = 0 }) => {
   const reduced = useReducedMotionSafe();
 
   return (
@@ -59,7 +51,7 @@ export const RevealList: React.FC<RevealListProps> = ({
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: reduced ? 0 : stagger.list,
+            staggerChildren: reduced ? 0 : stagger.cards,
             delayChildren: reduced ? 0 : delay,
           },
         },
@@ -80,7 +72,7 @@ export const RevealItem: React.FC<{ children: React.ReactNode; className?: strin
   return (
     <motion.div
       variants={{
-        hidden: reduced ? { opacity: 0 } : { opacity: 0, y: distance.revealY },
+        hidden: reduced ? { opacity: 0 } : { opacity: 0, y: rise },
         visible: {
           opacity: 1,
           y: 0,
@@ -91,42 +83,5 @@ export const RevealItem: React.FC<{ children: React.ReactNode; className?: strin
     >
       {children}
     </motion.div>
-  );
-};
-
-export const RevealBulletItem: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-  bulletClassName?: string;
-}> = ({ children, className = '', bulletClassName = 'bg-rx-ember' }) => {
-  const reduced = useReducedMotionSafe();
-
-  return (
-    <motion.li
-      variants={{
-        hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 16 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: reduced ? 0.15 : dur.slow, ease: ease.out },
-        },
-      }}
-      className={`flex items-start gap-3 ${className}`}
-    >
-      <motion.span
-        variants={{
-          hidden: reduced ? { opacity: 0 } : { opacity: 0, rotate: 45, scale: 0.6 },
-          visible: {
-            opacity: 1,
-            rotate: 0,
-            scale: 1,
-            transition: { duration: reduced ? 0.15 : dur.base, ease: ease.out },
-          },
-        }}
-        className={`mt-2 h-1.5 w-1.5 shrink-0 ${bulletClassName}`}
-        aria-hidden="true"
-      />
-      <span>{children}</span>
-    </motion.li>
   );
 };

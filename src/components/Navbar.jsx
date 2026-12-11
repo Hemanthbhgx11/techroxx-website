@@ -1,11 +1,14 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { LayoutDashboard, LogOut } from 'lucide-react';
 import logo from '../img/logo_techroxx.webp';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
     const location = useLocation();
+    const { user, isAuthenticated, logout } = useAuth();
 
     useEffect(() => {
         document.documentElement.setAttribute('data-theme', 'light');
@@ -25,7 +28,7 @@ const Navbar = () => {
         <nav className={`site-navbar ${!isHomePage ? 'nav-light' : ''} ${isScrolled ? 'scrolled' : ''}`}>
             <div className="nav-container">
                 <Link to="/" className="logo" onClick={() => setIsMenuOpen(false)}>
-                    <img src={logo} alt="TechRoxx logo" className="h-10 w-10 object-contain" style={{ borderRadius: '50%' }} fetchPriority="high" />
+                    <img src={logo} alt="TechRoxx logo" className="h-10 w-10 object-contain" style={{borderRadius:'50%'}} fetchPriority="high" />
                     <span className="logo-text">TECH ROXX</span>
                 </Link>
                 <div className="mobile-toggle" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -50,16 +53,177 @@ const Navbar = () => {
                     <li className={location.pathname === '/careers' ? 'active' : ''}>
                         <Link to="/careers" onClick={() => setIsMenuOpen(false)}>Careers</Link>
                     </li>
-                    <li className={location.pathname === '/gallery' ? 'active' : ''}>
-                        <Link to="/gallery" onClick={() => setIsMenuOpen(false)}>Gallery</Link>
+                    <li className={location.pathname === '/contact' ? 'active' : ''}>
+                        <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link>
                     </li>
-                    <li>
-                        <Link to="/contact" onClick={() => setIsMenuOpen(false)} className="nav-contact-btn">
-                            CONTACT US
-                        </Link>
-                    </li>
+
+                    {/* Apple UI Light Auth Actions */}
+                    {isAuthenticated ? (
+                        <li className="apple-nav-auth-logged">
+                            <Link
+                                to="/dashboard"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="apple-nav-dash-btn"
+                            >
+                                <LayoutDashboard size={14} />
+                                <span>{user?.firstName ? user.firstName : 'Dashboard'}</span>
+                            </Link>
+                            <button
+                                onClick={() => {
+                                    logout();
+                                    setIsMenuOpen(false);
+                                }}
+                                className="apple-nav-logout-btn"
+                                title="Sign Out"
+                            >
+                                <LogOut size={15} />
+                            </button>
+                        </li>
+                    ) : (
+                        <li className="apple-nav-auth-group">
+                            <Link
+                                to="/login"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="apple-nav-login"
+                            >
+                                Sign In
+                            </Link>
+                            <Link
+                                to="/signup"
+                                onClick={() => setIsMenuOpen(false)}
+                                className="apple-nav-signup"
+                            >
+                                Sign Up
+                            </Link>
+                        </li>
+                    )}
                 </ul>
             </div>
+
+            <style>{`
+                .apple-nav-auth-group {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-left: 12px;
+                }
+
+                .apple-nav-login {
+                    color: rgba(255, 255, 255, 0.9) !important;
+                    font-weight: 700;
+                    font-size: 13px;
+                    letter-spacing: 0.2px;
+                    text-decoration: none;
+                    padding: 8px 14px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(201, 182, 192, 0.3);
+                    background: rgba(255, 255, 255, 0.05);
+                    transition: all 0.2s ease;
+                }
+
+                .apple-nav-login:hover {
+                    color: #FFFFFF !important;
+                    background: rgba(255, 255, 255, 0.15);
+                    border-color: rgba(201, 182, 192, 0.6);
+                }
+
+                nav.site-navbar.scrolled .apple-nav-login {
+                    color: #1A0E14 !important;
+                    border: 1px solid rgba(0, 0, 0, 0.12);
+                    background: transparent;
+                }
+
+                nav.site-navbar.scrolled .apple-nav-login:hover {
+                    color: #3B1021 !important;
+                    background: rgba(59, 16, 33, 0.06);
+                    border-color: #3B1021;
+                }
+
+                .apple-nav-signup {
+                    background: #3B1021;
+                    border: 1px solid rgba(201, 182, 192, 0.45);
+                    color: #ffffff !important;
+                    font-weight: 700;
+                    font-size: 12px;
+                    letter-spacing: 0.6px;
+                    text-transform: uppercase;
+                    padding: 8px 18px;
+                    border-radius: 10px;
+                    text-decoration: none;
+                    box-shadow: 0 2px 8px rgba(59, 16, 33, 0.2);
+                    transition: all 0.2s ease;
+                }
+
+                .apple-nav-signup:hover {
+                    background: #521830;
+                    transform: translateY(-1px);
+                    box-shadow: 0 4px 14px rgba(59, 16, 33, 0.35);
+                    border-color: #C9B6C0;
+                }
+
+                .apple-nav-auth-logged {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-left: 12px;
+                }
+
+                .apple-nav-dash-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    background: #3B1021;
+                    color: #ffffff !important;
+                    padding: 7px 16px;
+                    border-radius: 10px;
+                    font-size: 12px;
+                    font-weight: 700;
+                    letter-spacing: 0.3px;
+                    text-decoration: none;
+                    box-shadow: 0 2px 8px rgba(59, 16, 33, 0.2);
+                    transition: all 0.2s ease;
+                }
+
+                .apple-nav-dash-btn:hover {
+                    background: #521830;
+                    transform: translateY(-1px);
+                }
+
+                .apple-nav-logout-btn {
+                    background: #FEE2E2;
+                    border: 1px solid #FCA5A5;
+                    color: #B91C1C;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    transition: all 0.2s ease;
+                }
+
+                .apple-nav-logout-btn:hover {
+                    background: #FCA5A5;
+                }
+
+                @media (max-width: 1024px) {
+                    .apple-nav-auth-group,
+                    .apple-nav-auth-logged {
+                        margin-left: 0;
+                        margin-top: 14px;
+                        flex-direction: column;
+                        width: 100%;
+                    }
+                    .apple-nav-signup,
+                    .apple-nav-dash-btn,
+                    .apple-nav-login {
+                        width: 100%;
+                        text-align: center;
+                        justify-content: center;
+                    }
+                }
+            `}</style>
         </nav>
     );
 };

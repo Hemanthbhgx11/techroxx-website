@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate, useSearchParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { Sparkles, Target, UserPlus, Briefcase, ArrowRight, Settings, CheckCircle2, Calendar, Cpu, Rocket } from 'lucide-react';
 import { loadGlobalData } from '../utils/dataLoader';
 import { ParticipantExperiences, parsePerformersJSON } from '../components/AchievementPortal';
-import {
-    HeroArcEcosystem,
-    CosmicSmokeCanvas,
-    EcosystemDetailModal,
-    EcosystemOverviewDrawer
-} from '../components/HeroArcEcosystem';
-import { HomeHero } from '../components/HomeHero';
+import { Hero } from '../components/hero/Hero';
+import { Reveal } from '../motion/Reveal';
+import { PlateDivider } from '../motion/PlateDivider';
 import '../styles/pages/EventDetails.css';
 
 const whatWeDoData = [
@@ -50,7 +47,14 @@ const SectionBadge = ({ children }) => (
 );
 
 const Home = () => {
+    const { isAuthenticated } = useAuth();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const allowPublic = searchParams.get('public') === 'true';
+
+    if (isAuthenticated && !allowPublic) {
+        return <Navigate to="/dashboard" replace />;
+    }
     const [events, setEvents] = useState([]);
     const [eventMetrics, setEventMetrics] = useState({ eventsOrganized: 0, participantsReached: 0 });
     const [gallery, setGallery] = useState([]);
@@ -172,48 +176,12 @@ const Home = () => {
 
     return (
         <div style={{ backgroundColor: 'var(--bg-dark)', overflow: 'hidden', position: 'relative' }}>
-            {showIntro && (
-                <div className={`cinematic-splash-screen stage-${introStage}`}>
-                    <div className="splash-cosmic-bg">
-                        <div className="splash-aurora aurora-red"></div>
-                        <div className="splash-aurora aurora-blue"></div>
-                        {stars.map((star) => {
-                            const starStyle = {
-                                position: 'absolute', left: '50%', top: '50%',
-                                width: star.size, height: star.size,
-                                background: '#ffffff', borderRadius: '50%',
-                                boxShadow: '0 0 10px #ffffff, 0 0 4px #ffffff',
-                                opacity: 0, zIndex: 2,
-                                '--tx': star.tx, '--ty': star.ty,
-                                animation: `warpStar ${star.duration} linear infinite`,
-                                animationDelay: star.delay,
-                            };
-                            return <div key={star.id} style={starStyle} />;
-                        })}
-                    </div>
-                    <div className="splash-content-container">
-                        <div className="splash-holo-rings">
-                            <div className="holo-ring hr-1"></div>
-                            <div className="holo-ring hr-2"></div>
-                            <div className="holo-ring hr-3"></div>
-                        </div>
-                        <h1 className="splash-title">
-                            <span className="splash-word-tech">Tech</span>
-                            <span className="splash-word-roxx">Roxx</span>
-                        </h1>
-                        <div className="splash-sub-bar">
-                            <span className="splash-pill">ECOSYSTEM</span>
-                            <div className="splash-loading-laser"></div>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            {/* ── 1. HERO ── */}
-            <HomeHero />
+            {/* ── 1. HERO (v2 Logo Cube Burst + 3D Orbital Pillars) ── */}
+            <Hero onNavbarReveal={() => {}} />
 
             {/* ── 2. ABOUT — with accent bar cards + stat strip ── */}
             <section className="w-full py-20 md:py-28 px-6" style={{ background: 'var(--bg-primary)', scrollMarginTop: '80px' }}>
+                <Reveal>
                 <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
                     {/* Left copy */}
                     <div>
@@ -266,6 +234,8 @@ const Home = () => {
                         ))}
                     </div>
                 </div>
+                </Reveal>
+                <PlateDivider className="mt-10" />
             </section>
 
             {/* ── 3. WHAT WE DO — tab system with left-border highlight ── */}
