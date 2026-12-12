@@ -52,7 +52,13 @@ const Navbar = () => {
                         style={{ borderRadius: '50%' }}
                         fetchPriority="high"
                     />
-                    <span className="logo-text" style={{ textTransform: 'none', color: '#3B1021' }}>
+                    <span
+                        className="logo-text"
+                        style={{
+                            textTransform: 'none',
+                            color: isHomePage || isScrolled ? '#3B1021' : '#FFFFFF',
+                        }}
+                    >
                         Tech Roxx
                     </span>
                 </Link>
