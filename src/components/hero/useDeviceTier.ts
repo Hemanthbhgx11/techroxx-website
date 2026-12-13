@@ -56,11 +56,10 @@ export function useDeviceTier(reducedMotion: boolean): DeviceCapability {
 
       if (cancelled) return;
 
-      // Combine GPU tier with hardwareConcurrency & deviceMemory so "desktop site" on a phone still tiers accurately
+      // Use the same 3D 6-plate WebGL cube on all WebGL-capable devices (mobile & desktop)
+      // Tier 3 allows up to 1.5 DPR + mouse parallax; Tier 2 caps DPR at 1 for smooth 60fps on lighter GPUs.
       let finalTier: DeviceTier = 2;
-      if (gpuTier <= 1 || cores <= 2 || mem <= 2) {
-        finalTier = 1;
-      } else if (gpuTier >= 3 && cores >= 6 && mem >= 4) {
+      if (gpuTier >= 3 && cores >= 6 && mem >= 4) {
         finalTier = 3;
       } else {
         finalTier = 2;

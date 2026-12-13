@@ -24,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   const headlineRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
 
-  const { tier, ready: tierReady } = useDeviceTier(reduced);
+  const { tier, hasWebGL, ready: tierReady } = useDeviceTier(reduced);
   const [imagesDecoded, setImagesDecoded] = useState(false);
   const [emerged, setEmerged] = useState(reduced);
   const [headlineVisible, setHeadlineVisible] = useState(reduced);
@@ -123,7 +123,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
     };
   }, [enableParallax]);
 
-  const useWebGL = tier >= 2 && !forceCssFallback && !reduced;
+  const useWebGL = hasWebGL && !reduced;
 
   const handleReplay = () => {
     setEmerged(false);
@@ -162,12 +162,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
               dprCapped={dprCapped}
               enableParallax={enableParallax}
               onDecline={() => setDprCapped(true)}
-              onFallback={() => {
-                setForceCssFallback(true);
-                setEmerged(true);
-                setHeadlineVisible(true);
-                onNavbarReveal();
-              }}
+              onFallback={() => {}}
             />
           </Suspense>
         ) : (

@@ -283,7 +283,7 @@ const LogoCubeCanvas: React.FC<LogoCubeCanvasProps> = ({
       <directionalLight position={[-4, 5, 4]} intensity={1.4} color="#F4EFF2" />
       <pointLight position={[0, 0, -2.5]} intensity={1.2} color="#C9B6C0" />
 
-      <LocalEnvironment enabled={tier === 3 && !dprCapped} />
+      <LocalEnvironment enabled={!dprCapped} />
 
       <CubeScene
         animRef={animRef}
