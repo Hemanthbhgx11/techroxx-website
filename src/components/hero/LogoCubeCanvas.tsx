@@ -113,6 +113,7 @@ const CubeScene: React.FC<CubeSceneProps> = ({
 }) => {
   const groupRef = useRef<THREE.Group>(null);
   const plateRefs = useRef<(THREE.Group | null)[]>([]);
+  const plateMatRefs = useRef<(THREE.MeshStandardMaterial | null)[]>([]);
   const edgeMatRefs = useRef<(THREE.LineBasicMaterial | null)[]>([]);
   const coreRef = useRef<THREE.Mesh>(null);
 
@@ -156,14 +157,20 @@ const CubeScene: React.FC<CubeSceneProps> = ({
     for (let i = 0; i < PLATES.length; i++) {
       const cfg = PLATES[i];
       const plateGroup = plateRefs.current[i];
+      const plateMat = plateMatRefs.current[i];
       const edgeMat = edgeMatRefs.current[i];
+
+      if (plateMat) {
+        plateMat.opacity = s.plateOpacity * s.cubeOpacity;
+      }
 
       if (edgeMat) {
         edgeMat.color.copy(tempColor);
-        edgeMat.opacity = s.edgeOpacity;
+        edgeMat.opacity = s.edgeOpacity * s.plateOpacity * s.cubeOpacity;
       }
 
       if (plateGroup) {
+        plateGroup.visible = s.plateOpacity > 0.01;
         const dist =
           1 +
           s.chargeOffset +
@@ -219,9 +226,14 @@ const CubeScene: React.FC<CubeSceneProps> = ({
           >
             <mesh geometry={plateGeom}>
               <meshStandardMaterial
+                ref={(el) => {
+                  plateMatRefs.current[idx] = el;
+                }}
                 color={cfg.color}
                 metalness={0.8}
                 roughness={0.4}
+                transparent
+                opacity={1}
               />
             </mesh>
 

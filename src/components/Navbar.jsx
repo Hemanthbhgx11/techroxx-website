@@ -7,6 +7,7 @@ import logo from '../img/logo_techroxx.webp';
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileWidth, setIsMobileWidth] = useState(false);
     const location = useLocation();
     const { user, isAuthenticated, logout } = useAuth();
 
@@ -21,12 +22,21 @@ const Navbar = () => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 40);
         };
+        const handleResize = () => {
+            setIsMobileWidth(window.innerWidth < 640);
+        };
         window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleResize, { passive: true });
         handleScroll();
-        return () => window.removeEventListener('scroll', handleScroll);
+        handleResize();
+        return () => {
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleResize);
+        };
     }, []);
 
     const isEnlargedBrand = isHomePage && !isScrolled;
+    const brandScale = isEnlargedBrand ? (isMobileWidth ? 1.25 : 1.65) : 1;
 
     return (
         <nav
@@ -39,7 +49,7 @@ const Navbar = () => {
                     onClick={() => setIsMenuOpen(false)}
                     style={{
                         transform: isEnlargedBrand
-                            ? 'scale(1.65) translateY(6px)'
+                            ? `scale(${brandScale}) translateY(6px)`
                             : 'scale(1) translateY(0px)',
                         transformOrigin: 'top left',
                         transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',

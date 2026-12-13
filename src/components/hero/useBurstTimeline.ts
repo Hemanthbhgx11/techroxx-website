@@ -11,6 +11,7 @@ export interface BurstAnimState {
   coreScale: number;
   coreIntensity: number;
   separateProgress: number; // 0 = assembled, 1 = separated to fixed positions
+  plateOpacity: number; // 1 -> 0 as plates burst outward so white hero text stays crisp
   ambientActive: boolean;
   scrollPushZ: number;
   scrollCoreScale: number;
@@ -27,6 +28,7 @@ export function createInitialBurstState(): BurstAnimState {
     coreScale: 0,
     coreIntensity: 0.4,
     separateProgress: 0,
+    plateOpacity: 1,
     ambientActive: false,
     scrollPushZ: 0,
     scrollCoreScale: 1,
@@ -63,6 +65,8 @@ export function useBurstTimeline({
     s.coreScale = 0.28;
     s.coreIntensity = 0.35;
     s.separateProgress = 1;
+    s.plateOpacity = 0;
+    s.coreScale = 0;
     s.ambientActive = true;
   }, []);
 
@@ -122,10 +126,11 @@ export function useBurstTimeline({
         1.6
       );
 
-      // 1.6 - 2.8s: Plates separate (expo.out, 1.2s)
+      // 1.6 - 2.8s: Plates separate & fade out cleanly (expo.out, 1.2s)
       tl.to(s, { separateProgress: 1, duration: 1.2, ease: 'expo.out' }, 1.6);
+      tl.to(s, { plateOpacity: 0, duration: 1.0, ease: 'power2.out' }, 1.75);
       tl.to(s, { edgeBright: 0, edgeOpacity: 0.55, duration: 0.8, ease: 'power2.out' }, 1.6);
-      tl.to(s, { coreScale: 0.28, coreIntensity: 0.35, duration: 1.0, ease: 'power2.out' }, 1.8);
+      tl.to(s, { coreScale: 0, coreIntensity: 0, duration: 0.8, ease: 'power2.out' }, 1.9);
 
       // 1.8 - 3.0s: Images emerge
       tl.call(onImagesEmerge, undefined, 1.8);
