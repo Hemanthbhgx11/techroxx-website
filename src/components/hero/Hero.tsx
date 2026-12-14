@@ -24,7 +24,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   const headlineRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
 
-  const { tier, hasWebGL, ready: tierReady } = useDeviceTier(reduced);
+  const { tier, ready: tierReady } = useDeviceTier(reduced);
   const [imagesDecoded, setImagesDecoded] = useState(false);
   const [emerged, setEmerged] = useState(reduced);
   const [headlineVisible, setHeadlineVisible] = useState(reduced);
@@ -123,7 +123,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
     };
   }, [enableParallax]);
 
-  const useWebGL = hasWebGL && !reduced;
+  const useWebGL = tier >= 1 && !forceCssFallback && !reduced;
 
   const handleReplay = () => {
     setEmerged(false);
@@ -134,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden rx-hero-bg px-5 pt-24 pb-16 sm:px-10 md:px-14"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden rx-hero-bg px-5 pt-20 pb-10 sm:px-10 sm:pt-24 sm:pb-12 md:px-14"
     >
       {/* Subtle lab grid */}
       <div className="pointer-events-none absolute inset-0 rx-lab-grid" aria-hidden="true" />
@@ -162,7 +162,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
               dprCapped={dprCapped}
               enableParallax={enableParallax}
               onDecline={() => setDprCapped(true)}
-              onFallback={() => {}}
+              onFallback={() => {
+                setForceCssFallback(true);
+                setEmerged(true);
+                setHeadlineVisible(true);
+                onNavbarReveal();
+              }}
             />
           </Suspense>
         ) : (
@@ -176,18 +181,18 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
       {/* Centered Headline & CTAs */}
       <div
         ref={headlineRef}
-        className="relative z-30 mx-auto flex w-full max-w-xl flex-col items-center text-center"
+        className="relative z-30 mx-auto flex w-full max-w-3xl flex-col items-center text-center"
       >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: headlineVisible ? 1 : 0 }}
           transition={{ duration: reduced ? 0.15 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="rx-micro-label mb-4"
+          className="rx-micro-label mb-3"
         >
           HYDERABAD · TECHNOLOGY ECOSYSTEM
         </motion.div>
 
-        <h1 className="font-display text-3xl font-bold leading-[1.05] tracking-tight text-[#1A0E14] sm:text-5xl lg:text-7xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#1A0E14] sm:text-4xl lg:text-5xl xl:text-6xl">
           {['Bridging Industry, Innovation,', 'Talent & Technology.'].map(
             (line, idx) => (
               <span key={idx} className="block overflow-hidden">
@@ -228,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
             delay: reduced ? 0 : 0.25,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-5 max-w-md text-sm leading-relaxed text-[#6B5B53] md:text-base"
+          className="mt-4 max-w-md text-sm leading-relaxed text-[#6B5B53] md:text-base"
         >
           An R&amp;D and consultancy hub where students, engineers and companies
           build real products together — from PCB to cloud.
@@ -242,7 +247,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
             delay: reduced ? 0 : 0.35,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-8 flex flex-wrap justify-center gap-3"
+          className="mt-6 flex flex-wrap justify-center gap-3"
         >
           <Link
             to="/departments"

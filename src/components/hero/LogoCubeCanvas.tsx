@@ -25,8 +25,8 @@ const PLATES: PlateConfig[] = [
     normal: [0, 0, 1],
     baseRot: [0, 0, 0],
     color: '#270915',
-    sepDist: 2.6,
-    targetSpin: [0.35, 0.85, 0.25],
+    sepDist: 2.9,
+    targetSpin: [0.3, 0.75, 0.2],
     driftPhase: 0.0,
   },
   {
@@ -34,8 +34,8 @@ const PLATES: PlateConfig[] = [
     normal: [-1, 0, 0],
     baseRot: [0, -Math.PI / 2, 0],
     color: '#3B1021',
-    sepDist: 2.8,
-    targetSpin: [-0.45, 0.6, -0.35],
+    sepDist: 3.1,
+    targetSpin: [-0.4, 0.55, -0.3],
     driftPhase: 1.1,
   },
   {
@@ -43,8 +43,8 @@ const PLATES: PlateConfig[] = [
     normal: [0, 1, 0],
     baseRot: [-Math.PI / 2, 0, 0],
     color: '#521830',
-    sepDist: 2.4,
-    targetSpin: [0.55, -0.4, 0.45],
+    sepDist: 2.7,
+    targetSpin: [0.45, -0.35, 0.35],
     driftPhase: 2.2,
   },
   {
@@ -52,8 +52,8 @@ const PLATES: PlateConfig[] = [
     normal: [0, 0, -1],
     baseRot: [0, Math.PI, 0],
     color: '#3B1021',
-    sepDist: 3.0,
-    targetSpin: [-0.5, -0.7, 0.3],
+    sepDist: 3.2,
+    targetSpin: [-0.45, -0.6, 0.25],
     driftPhase: 3.3,
   },
   {
@@ -61,8 +61,8 @@ const PLATES: PlateConfig[] = [
     normal: [1, 0, 0],
     baseRot: [0, Math.PI / 2, 0],
     color: '#270915',
-    sepDist: 2.9,
-    targetSpin: [0.4, -0.8, -0.4],
+    sepDist: 3.1,
+    targetSpin: [0.35, -0.7, -0.35],
     driftPhase: 4.4,
   },
   {
@@ -70,8 +70,8 @@ const PLATES: PlateConfig[] = [
     normal: [0, -1, 0],
     baseRot: [Math.PI / 2, 0, 0],
     color: '#270915',
-    sepDist: 2.5,
-    targetSpin: [-0.6, 0.45, -0.3],
+    sepDist: 2.8,
+    targetSpin: [-0.5, 0.4, -0.25],
     driftPhase: 5.5,
   },
 ];
@@ -117,7 +117,7 @@ const CubeScene: React.FC<CubeSceneProps> = ({
   const edgeMatRefs = useRef<(THREE.LineBasicMaterial | null)[]>([]);
   const coreRef = useRef<THREE.Mesh>(null);
 
-  const plateGeom = useMemo(() => new RoundedBoxGeometry(2, 2, 0.08, 2, 0.12), []);
+  const plateGeom = useMemo(() => new RoundedBoxGeometry(1.75, 1.75, 0.06, 3, 0.14), []);
   const edgeGeom = useMemo(() => new THREE.EdgesGeometry(plateGeom, 18), [plateGeom]);
 
   const accentColor = useMemo(() => new THREE.Color('#C9B6C0'), []);
@@ -161,18 +161,18 @@ const CubeScene: React.FC<CubeSceneProps> = ({
       const edgeMat = edgeMatRefs.current[i];
 
       if (plateMat) {
-        plateMat.opacity = s.plateOpacity * s.cubeOpacity;
+        // Fade separated plates to 0.16 so dark #1A0E14 headline text stays razor-sharp
+        plateMat.opacity = 1 - s.separateProgress * 0.84;
       }
 
       if (edgeMat) {
         edgeMat.color.copy(tempColor);
-        edgeMat.opacity = s.edgeOpacity * s.plateOpacity * s.cubeOpacity;
+        edgeMat.opacity = s.edgeOpacity * (1 - s.separateProgress * 0.55);
       }
 
       if (plateGroup) {
-        plateGroup.visible = s.plateOpacity > 0.01;
         const dist =
-          1 +
+          0.875 +
           s.chargeOffset +
           cfg.sepDist * s.separateProgress +
           (s.ambientActive ? Math.sin(t * 0.65 + cfg.driftPhase) * 0.08 : 0);
@@ -230,8 +230,10 @@ const CubeScene: React.FC<CubeSceneProps> = ({
                   plateMatRefs.current[idx] = el;
                 }}
                 color={cfg.color}
-                metalness={0.8}
-                roughness={0.4}
+                emissive={cfg.color}
+                emissiveIntensity={0.38}
+                metalness={0.18}
+                roughness={0.55}
                 transparent
                 opacity={1}
               />
@@ -280,7 +282,7 @@ const LogoCubeCanvas: React.FC<LogoCubeCanvasProps> = ({
   return (
     <Canvas
       dpr={[1, maxDpr]}
-      camera={{ position: [0, 0, 7.2], fov: 35 }}
+      camera={{ position: [0, 0, 8.0], fov: 35 }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
       frameloop={inView ? 'always' : 'never'}
       className="h-full w-full"
@@ -291,11 +293,11 @@ const LogoCubeCanvas: React.FC<LogoCubeCanvasProps> = ({
         onFallback={onFallback}
       />
 
-      <ambientLight intensity={0.4} />
-      <directionalLight position={[-4, 5, 4]} intensity={1.4} color="#F4EFF2" />
-      <pointLight position={[0, 0, -2.5]} intensity={1.2} color="#C9B6C0" />
+      <ambientLight intensity={0.75} />
+      <directionalLight position={[-4, 5, 4]} intensity={1.1} color="#F4EFF2" />
+      <pointLight position={[0, 0, -2.5]} intensity={0.9} color="#C9B6C0" />
 
-      <LocalEnvironment enabled={!dprCapped} />
+      <LocalEnvironment enabled={false} />
 
       <CubeScene
         animRef={animRef}

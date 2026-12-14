@@ -107,8 +107,14 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
       lastTime = now;
 
       const isTablet = window.innerWidth < 1024;
-      const rx = isTablet ? 290 : Math.min(540, window.innerWidth * 0.39);
-      const ry = isTablet ? 260 : 275;
+      const availH = Math.max(460, window.innerHeight - 110);
+      const rx = isTablet
+        ? Math.min(300, window.innerWidth * 0.36)
+        : Math.min(520, window.innerWidth * 0.37);
+      const ry = isTablet
+        ? Math.min(195, availH * 0.33)
+        : Math.min(225, availH * 0.33);
+      const imgScaleFactor = Math.min(1, availH / 720);
       const tiltRad = -0.11; // subtle ~6.3deg orbital plane tilt
       const cosTilt = Math.cos(tiltRad);
       const sinTilt = Math.sin(tiltRad);
@@ -140,7 +146,8 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
         const depth = Math.sin(theta);
         const isHovered = hoveredIdxRef.current === i;
         const scale =
-          (0.68 + ((depth + 1) / 2) * 0.44) *
+          (0.66 + ((depth + 1) / 2) * 0.38) *
+          imgScaleFactor *
           (0.35 + 0.65 * easedEmerge) *
           (isHovered ? 1.1 : 1);
         const opacity = (0.38 + ((depth + 1) / 2) * 0.62) * easedEmerge;
@@ -187,7 +194,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
         </motion.svg>
 
         {/* Orbiting Pillar Objects */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0">
+        <div className="pointer-events-none absolute left-1/2 top-[53%] h-0 w-0">
           {HERO_PILLARS.map((item, idx) => {
             const isHovered = hoveredId === item.id;
             return (
