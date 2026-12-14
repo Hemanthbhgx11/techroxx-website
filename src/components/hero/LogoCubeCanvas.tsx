@@ -136,8 +136,11 @@ const CubeScene: React.FC<CubeSceneProps> = ({
     const s = animRef.current;
     const t = state.clock.elapsedTime;
 
+    const isMobile = state.size.width < 768;
+
     if (groupRef.current) {
-      groupRef.current.scale.setScalar(s.cubeScale);
+      const mobileScale = isMobile ? 0.78 : 1;
+      groupRef.current.scale.setScalar(s.cubeScale * mobileScale);
 
       if (s.separateProgress < 0.02) {
         groupRef.current.rotation.y += s.rotSpeed * delta;
@@ -161,13 +164,17 @@ const CubeScene: React.FC<CubeSceneProps> = ({
       const edgeMat = edgeMatRefs.current[i];
 
       if (plateMat) {
-        // Fade separated plates to 0.16 so dark #1A0E14 headline text stays razor-sharp
-        plateMat.opacity = 1 - s.separateProgress * 0.84;
+        // On mobile, fade separated plates completely so headline & 3x2 grid stay 100% clean
+        plateMat.opacity = isMobile
+          ? Math.max(0, 1 - s.separateProgress * 1.15)
+          : 1 - s.separateProgress * 0.84;
       }
 
       if (edgeMat) {
         edgeMat.color.copy(tempColor);
-        edgeMat.opacity = s.edgeOpacity * (1 - s.separateProgress * 0.55);
+        edgeMat.opacity = isMobile
+          ? s.edgeOpacity * Math.max(0, 1 - s.separateProgress * 1.15)
+          : s.edgeOpacity * (1 - s.separateProgress * 0.55);
       }
 
       if (plateGroup) {

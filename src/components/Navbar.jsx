@@ -7,7 +7,6 @@ import logo from '../img/logo_techroxx.webp';
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileWidth, setIsMobileWidth] = useState(false);
     const location = useLocation();
     const { user, isAuthenticated, logout } = useAuth();
 
@@ -18,17 +17,20 @@ const Navbar = () => {
 
     const isHomePage = location.pathname === '/';
 
+    const [isDesktop, setIsDesktop] = useState(
+        typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+    );
+
     useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 40);
         };
         const handleResize = () => {
-            setIsMobileWidth(window.innerWidth < 640);
+            setIsDesktop(window.innerWidth >= 768);
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
         window.addEventListener('resize', handleResize, { passive: true });
         handleScroll();
-        handleResize();
         return () => {
             window.removeEventListener('scroll', handleScroll);
             window.removeEventListener('resize', handleResize);
@@ -36,7 +38,11 @@ const Navbar = () => {
     }, []);
 
     const isEnlargedBrand = isHomePage && !isScrolled;
-    const brandScale = isEnlargedBrand ? (isMobileWidth ? 1.25 : 1.65) : 1;
+    const brandTransform = isEnlargedBrand
+        ? isDesktop
+            ? 'scale(1.65) translateY(6px)'
+            : 'scale(1.16) translateY(2px)'
+        : 'scale(1) translateY(0px)';
 
     return (
         <nav
@@ -48,9 +54,7 @@ const Navbar = () => {
                     className="logo"
                     onClick={() => setIsMenuOpen(false)}
                     style={{
-                        transform: isEnlargedBrand
-                            ? `scale(${brandScale}) translateY(6px)`
-                            : 'scale(1) translateY(0px)',
+                        transform: brandTransform,
                         transformOrigin: 'top left',
                         transition: 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
                     }}

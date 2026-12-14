@@ -247,8 +247,8 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
         </div>
       </div>
 
-      {/* Mobile (<768px): clean 3x2 grid below headline */}
-      <div className="relative z-10 mt-8 grid w-full max-w-md grid-cols-3 gap-3 md:hidden">
+      {/* Mobile (<768px): clean 3x2 cards below headline */}
+      <div className="relative z-10 mt-6 grid w-full max-w-sm grid-cols-3 gap-2.5 md:hidden">
         {HERO_PILLARS.map((item, idx) => (
           <motion.div
             key={item.id}
@@ -264,19 +264,19 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
           >
             <Link
               to={item.to}
-              className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-lg p-1"
+              className="group flex h-full flex-col items-center justify-between rounded-2xl border border-[#3B1021]/10 bg-white/80 p-2.5 text-center shadow-[0_6px_18px_-8px_rgba(59,16,33,0.14)] backdrop-blur-sm transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
             >
               <img
                 src={item.src320}
                 srcSet={`${item.src320} 320w, ${item.src} 640w`}
-                sizes="96px"
+                sizes="64px"
                 width={640}
                 height={640}
                 alt={item.alt}
-                className="h-24 w-24 object-contain"
+                className="h-16 w-16 object-contain"
               />
-              <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#3B1021]/85 group-hover:text-[#3B1021]">
-                {item.label}
+              <span className="mt-1.5 font-mono text-[9px] font-medium uppercase leading-tight tracking-[0.12em] text-[#3B1021]">
+                {item.id === 'growth' ? 'GROWTH' : item.label}
               </span>
             </Link>
           </motion.div>

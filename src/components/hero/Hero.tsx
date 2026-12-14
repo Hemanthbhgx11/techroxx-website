@@ -134,7 +134,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden rx-hero-bg px-5 pt-20 pb-10 sm:px-10 sm:pt-24 sm:pb-12 md:px-14"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden rx-hero-bg px-4 pt-20 pb-20 sm:px-10 sm:pt-24 sm:pb-12 md:px-14"
     >
       {/* Subtle lab grid */}
       <div className="pointer-events-none absolute inset-0 rx-lab-grid" aria-hidden="true" />
@@ -247,18 +247,18 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
             delay: reduced ? 0 : 0.35,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="mt-6 flex flex-wrap justify-center gap-3"
+          className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3"
         >
           <Link
             to="/departments"
-            className="group inline-flex items-center gap-2 rounded-lg bg-[#3B1021] px-6 py-3 text-sm font-medium !text-white no-underline shadow-md transition-colors duration-200 hover:bg-[#521830] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
+            className="group inline-flex items-center gap-2 rounded-lg bg-[#3B1021] px-5 py-2.5 text-xs font-medium !text-white no-underline shadow-md transition-colors duration-200 hover:bg-[#521830] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021] sm:px-6 sm:py-3 sm:text-sm"
           >
             <span>Explore Programs</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
           <Link
             to="/events"
-            className="inline-flex items-center rounded-lg border border-[#C9B6C0] bg-white/80 px-6 py-3 text-sm font-medium !text-[#1A0E14] no-underline transition-colors duration-200 hover:border-[#3B1021] hover:text-[#3B1021] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
+            className="inline-flex items-center rounded-lg border border-[#C9B6C0] bg-white/80 px-5 py-2.5 text-xs font-medium !text-[#1A0E14] no-underline transition-colors duration-200 hover:border-[#3B1021] hover:text-[#3B1021] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021] sm:px-6 sm:py-3 sm:text-sm"
           >
             Upcoming Hackathons
           </Link>
