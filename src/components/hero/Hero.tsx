@@ -192,10 +192,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavbarReveal }) => {
           HYDERABAD · TECHNOLOGY ECOSYSTEM
         </motion.div>
 
-        <h1 className="font-display text-3xl font-bold leading-[1.08] tracking-tight text-[#1A0E14] sm:text-4xl lg:text-5xl xl:text-6xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.14] tracking-tight text-[#1A0E14] sm:text-4xl lg:text-5xl xl:text-6xl">
           {['Bridging Industry, Innovation,', 'Talent & Technology.'].map(
             (line, idx) => (
-              <span key={idx} className="block overflow-hidden">
+              <span key={idx} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
                 <motion.span
                   className="block"
                   initial={reduced ? { opacity: 0 } : { y: '105%', opacity: 0 }}

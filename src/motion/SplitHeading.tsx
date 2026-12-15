@@ -33,7 +33,7 @@ export const SplitHeading: React.FC<SplitHeadingProps> = ({
       )}
       <Tag className={className}>
         {lines.map((line, i) => (
-          <span key={i} className="block overflow-hidden">
+          <span key={i} className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
             <motion.span
               className="block"
               initial={reduced ? { opacity: 0 } : { y: '105%', opacity: 0 }}
