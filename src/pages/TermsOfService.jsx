@@ -86,7 +86,7 @@ const TermsOfService = () => {
             <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4 text-slate-800 dark:text-white">9. Contact Us</h2>
                 <p className="mb-4">
-                    If you have any questions about these Terms of Service, please contact us at <strong>ceo@techroxx.in</strong>.
+                    If you have any questions about these Terms of Service, please contact us at <strong>outreach@techroxx.in</strong>.
                 </p>
             </section>
         </div>

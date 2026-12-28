@@ -50,11 +50,11 @@ const Footer = () => {
                             </li>
                             <li className="flex items-center gap-4">
                                 <div className="text-[#171715]"><Phone size={16} /></div>
-                                <a href="tel:+917659906008" className="text-[var(--text-muted)] hover:text-[#171715] transition-colors">+91 7659906008</a>
+                                <a href="tel:+919550251208" className="text-[var(--text-muted)] hover:text-[#171715] transition-colors">+91 9550251208</a>
                             </li>
                             <li className="flex items-center gap-4">
                                 <div className="text-[#171715]"><Mail size={16} /></div>
-                                <a href="mailto:ceo@techroxx.in" className="text-[var(--text-muted)] hover:text-[#171715] transition-colors">ceo@techroxx.in</a>
+                                <a href="mailto:outreach@techroxx.in" className="text-[var(--text-muted)] hover:text-[#171715] transition-colors">outreach@techroxx.in</a>
                             </li>
                         </ul>
                     </div>
