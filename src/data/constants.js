@@ -23,12 +23,9 @@ export const programData = {
 };
 
 export const consultancyData = {
-    'real-estate': { title: 'Real Estate Consultancy', icon: 'fa-home', content: 'We provide expert advice on buying, selling, and investing in property. Our team helps you navigate the complex real estate market with confidence.' },
-    'admissions': { title: 'Admissions Guidance', icon: 'fa-university', content: 'Get comprehensive guidance for school and college admission processes. We help students select the right institutions.' },
-    'foreign-education': { title: 'Foreign Education', icon: 'fa-globe-americas', content: 'Dreaming of studying abroad? We offer end-to-end services including university selection, visa processing, scholarship assistance.' },
-    'product-sales': { title: 'Product Sale Assistance', icon: 'fa-shopping-cart', content: 'Boost your product sales with our strategic assistance. We analyze market trends and optimize your sales channels.' },
-    'r-and-d': { title: 'R&D Support', icon: 'fa-flask', content: 'Innovation is key to growth. We provide Research and Development support for startups and established companies.' },
-    'stem': { title: 'STEM Initiatives', icon: 'fa-atom', content: 'We offer specialized consultancy for Science, Technology, Engineering, and Mathematics initiatives.' }
+    'corporate-consultancy': { title: 'Corporate Consultancy', icon: 'fa-briefcase', content: 'Tech Roxx provides custom software solutions, business automation, and system integration services for organizations.' },
+    'r-and-d': { title: 'R&D and Hardware Prototyping', icon: 'fa-flask', content: 'Tech Roxx supports electronic prototyping, PCB routing, sensor telemetry, and hardware-software integration.' },
+    'internship-portfolios': { title: 'Internship Portfolios', icon: 'fa-folder-open', content: 'Students can build real-world project portfolios with industry mentorship and career credentials.' }
 };
 
 export const departmentData = {

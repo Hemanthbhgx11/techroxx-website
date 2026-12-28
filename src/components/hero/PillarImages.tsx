@@ -187,7 +187,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
             rx="540"
             ry="275"
             fill="none"
-            stroke="rgba(59, 16, 33, 0.14)"
+            stroke="rgba(23, 23, 21, 0.14)"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
@@ -220,7 +220,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
               >
                 <Link
                   to={item.to}
-                  className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9B6C0] rounded-xl p-1"
+                  className="group flex flex-col items-center text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8f266] rounded-xl p-1"
                 >
                   <img
                     src={item.src}
@@ -234,8 +234,8 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
                   <span
                     className={`mt-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-200 ${
                       isHovered
-                        ? 'bg-[#3B1021] text-white shadow-sm'
-                        : 'text-[#3B1021]/85'
+                        ? 'bg-[#171715] text-white shadow-sm'
+                        : 'text-[#171715]/85'
                     }`}
                   >
                     {item.label}
@@ -264,7 +264,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
           >
             <Link
               to={item.to}
-              className="group flex h-full flex-col items-center justify-between rounded-2xl border border-[#3B1021]/10 bg-white/80 p-2.5 text-center shadow-[0_6px_18px_-8px_rgba(59,16,33,0.14)] backdrop-blur-sm transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B1021]"
+              className="group flex h-full flex-col items-center justify-between rounded-2xl border border-[#171715]/10 bg-white/80 p-2.5 text-center shadow-[0_6px_18px_-8px_rgba(23,23,21,0.14)] backdrop-blur-sm transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171715]"
             >
               <img
                 src={item.src320}
@@ -275,7 +275,7 @@ export const PillarImages: React.FC<PillarImagesProps> = ({
                 alt={item.alt}
                 className="h-16 w-16 object-contain"
               />
-              <span className="mt-1.5 font-mono text-[9px] font-medium uppercase leading-tight tracking-[0.12em] text-[#3B1021]">
+              <span className="mt-1.5 font-mono text-[9px] font-medium uppercase leading-tight tracking-[0.12em] text-[#171715]">
                 {item.id === 'growth' ? 'GROWTH' : item.label}
               </span>
             </Link>

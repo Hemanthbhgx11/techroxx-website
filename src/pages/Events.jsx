@@ -108,8 +108,8 @@ const Events = () => {
                                         key={filter}
                                         onClick={() => setActiveFilter(filter)}
                                         style={{
-                                            background: activeFilter === filter ? '#3B1021' : 'transparent',
-                                            border: `1px solid ${activeFilter === filter ? '#3B1021' : 'var(--border)'}`,
+                                            background: activeFilter === filter ? '#171715' : 'transparent',
+                                            border: `1px solid ${activeFilter === filter ? '#171715' : 'var(--border)'}`,
                                             color: activeFilter === filter ? 'white' : 'var(--text-muted)',
                                             padding: '8px 16px',
                                             borderRadius: '20px',
@@ -246,17 +246,17 @@ const Events = () => {
                                 Corporate Collaboration
                             </span>
                             <h2 style={{ fontSize: '2.2rem', fontWeight: 900, color: 'var(--text-main)', marginBottom: '15px', marginTop: 0 }}>
-                                Organize Your Next Event With Techroxx
+                                Organize Your Next Event With Tech Roxx
                             </h2>
                             <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '35px' }}>
-                                Whether you are a startup, company, educational institution, brand, community, or NGO, Techroxx can help you plan, host, promote, and execute professional technical events that engage the right audience and drive meaningful connections.
+                                Whether you are a startup, company, educational institution, brand, community, or NGO, Tech Roxx can help you plan, host, promote, and execute professional technical events that engage the right audience and drive meaningful connections.
                             </p>
                             <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', flexWrap: 'wrap' }}>
                                 <button onClick={() => navigate('/contact')} className="btn btn-primary" style={{ padding: '12px 28px', fontSize: '0.95rem' }}>
                                     Schedule a Discussion
                                 </button>
                                 <button onClick={() => navigate('/contact')} className="btn" style={{ border: '1px solid var(--text-main)', color: 'var(--text-main)', padding: '12px 28px', fontSize: '0.95rem', background: 'transparent' }}>
-                                    Partner With Techroxx
+                                    Partner With Tech Roxx
                                 </button>
                             </div>
                         </div>

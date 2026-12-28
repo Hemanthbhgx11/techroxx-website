@@ -106,7 +106,7 @@ export const AuthProvider = ({ children }) => {
         const fallbackUser = {
           id: 'dev-user-' + Date.now(),
           email,
-          firstName: isSuperAdmin ? 'Super' : 'Techroxx',
+          firstName: isSuperAdmin ? 'Super' : 'Tech Roxx',
           lastName: isSuperAdmin ? 'Admin' : 'Explorer',
           role: isSuperAdmin ? 'SUPER_ADMIN' : 'USER',
           createdAt: new Date().toISOString(),
@@ -151,7 +151,7 @@ export const AuthProvider = ({ children }) => {
         const fallbackUser = {
           id: 'dev-user-' + Date.now(),
           email: formData.email,
-          firstName: formData.firstName || 'Techroxx',
+          firstName: formData.firstName || 'Tech Roxx',
           lastName: formData.lastName || 'User',
           role: formData.role || 'USER',
           createdAt: new Date().toISOString(),

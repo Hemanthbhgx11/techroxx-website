@@ -9,7 +9,7 @@ const ChatWidget = () => {
     // Initial welcome message with premium clickable quick-replies
     const initialMessage = {
         text: "Hello! Welcome to <strong>Tech Roxx</strong> I am your professional NLP assistant.<br/>" +
-              "Tech Roxx integrates three major pillars: Academic Training in Computing, Electra, and Business disciplines; Career Programs (Placement & Internships); and Consultancy Wings (Foreign Education & Real Estate).<br/><br/>" +
+              "Tech Roxx connects software and computing, electronics and IoT, and business learning with projects, events, mentorship, corporate consultancy, and hardware prototyping.<br/><br/>" +
               "How can I assist you today?<br/>" +
               "<div class='chat-quick-replies'>" +
               "<button class='chat-quick-reply-btn' data-query='Explore Courses'>Explore Tracks</button>" +
@@ -48,7 +48,7 @@ const ChatWidget = () => {
             contact: ["contact", "phone", "number", "email", "address", "call", "reach", "support", "location", "map", "office", "mobile", "helpdesk", "cell"],
             whatsapp: ["whatsapp", "group", "join", "community", "wa", "link", "chat"],
             courses: ["course", "courses", "classes", "train", "training", "trainings", "study", "learning", "learn", "curriculum", "syllabus", "topic", "topics", "subject", "subjects", "education", "fees", "fee", "price", "pricing", "cost"],
-            consultancy: ["consult", "consultancy", "consulting", "advise", "guidance", "real estate", "admissions", "admission", "college", "university", "foreign", "study abroad", "stem", "research", "r&d", "sales", "selling"],
+            consultancy: ["consult", "consultancy", "consulting", "corporate", "business automation", "system integration", "hardware prototype", "pcb routing", "sensor telemetry", "research", "r&d"],
             internship: ["internship", "internships", "intern", "interns", "work"],
             placement: ["placement", "placements", "job", "jobs", "hire", "recruit", "recruiter", "recruiters", "career", "careers", "resume", "cv", "placement guide", "placement help"],
             events: ["workshop", "workshops", "hackathon", "hackathons", "meetup", "meetups", "webinar", "webinars", "event", "events", "past", "upcoming"],
@@ -114,12 +114,9 @@ const ChatWidget = () => {
         }
 
         const consultancies = {
-            "real-estate": ["real estate", "property", "buying selling", "investing in property"],
-            "admissions": ["admissions", "admission guidance", "college admission", "school admission"],
-            "foreign-education": ["foreign education", "study abroad", "abroad", "visa processing", "university selection", "scholarship assistance"],
-            "product-sales": ["product sales", "sales assistance", "product sale", "market trends"],
-            "r-and-d": ["r&d", "research and development", "innovation"],
-            "stem": ["stem", "stem initiatives", "science technology engineering math"]
+            "corporate-consultancy": ["corporate consultancy", "custom software", "business automation", "system integration"],
+            "r-and-d": ["r&d", "research and development", "hardware prototype", "pcb routing", "sensor telemetry"],
+            "internship-portfolios": ["project portfolio", "career credentials", "industry mentorship"]
         };
 
         for (let cKey in consultancies) {
@@ -207,12 +204,15 @@ const ChatWidget = () => {
                 let title = cKey.replace("-", " ").toUpperCase();
                 let desc = "Expert consultancy services and solutions.";
                 
-                if (cKey === "foreign-education") {
-                    title = "Foreign Education Services";
-                    desc = "Complete university selection, visa processing, and scholarship assistance.";
-                } else if (cKey === "real-estate") {
-                    title = "Real Estate Consulting";
-                    desc = "Professional buying, selling, and property investment guidance.";
+                if (cKey === "corporate-consultancy") {
+                    title = "Corporate Consultancy";
+                    desc = "Custom software solutions, business automation, and system integration services.";
+                } else if (cKey === "r-and-d") {
+                    title = "R&D and Hardware Prototyping";
+                    desc = "Electronic prototyping, PCB routing, sensor telemetry, and hardware-software integration.";
+                } else if (cKey === "internship-portfolios") {
+                    title = "Internship Portfolios";
+                    desc = "Real-world project portfolios supported by industry mentorship and career credentials.";
                 } else if (cKey === "admissions") {
                     title = "Admissions Guidance";
                     desc = "Comprehensive mapping and guidance for school and college admissions.";
@@ -257,7 +257,7 @@ const ChatWidget = () => {
                                     `Tech Roxx integrates three major pillars:<br/>` +
                                     `• <strong>Academic Departments:</strong> Computing (Python, DSA, AI/ML, Generative AI, Full Stack MERN, Vibe Coding), Electra (IoT, Embedded Systems, PCB Design), and Arts & Management.<br/>` +
                                     `• <strong>Ecosystem Programs:</strong> Placement Assistance and Internship Programs.<br/>` +
-                                    `• <strong>Consultancy Wings:</strong> Foreign Education counseling, Real Estate, and R&D support.<br/><br/>` +
+                                    `• <strong>Industry Services:</strong> Corporate consultancy, hardware and electronics R&amp;D, prototyping, and mentored project portfolios.<br/><br/>` +
                                     `Opening the <strong>About Us</strong> page for you to view our team, leadership, and gallery...`;
                         shouldNavigate = `/about`;
                         break;
@@ -311,12 +311,10 @@ const ChatWidget = () => {
 
                     case 'consultancy':
                         replyHTML = `<strong>Tech Roxx Consultancy:</strong><br/>` +
-                                    `We provide consulting and project advisory in:<br/>` +
-                                    `• Real Estate Investment & Advisory<br/>` +
-                                    `• College & School Admissions Mapping<br/>` +
-                                    `• Foreign Education (University admissions, Visas, Scholarships)<br/>` +
-                                    `• R&D Support & Innovation Labs<br/>` +
-                                    `• STEM Initiatives & Sales Support<br/><br/>` +
+                                    `Tech Roxx provides:<br/>` +
+                                    `• Custom software solutions, business automation, and system integration<br/>` +
+                                    `• Electronic prototyping, PCB routing, and sensor telemetry<br/>` +
+                                    `• Hardware-software integration, project portfolios, and industry mentorship<br/><br/>` +
                                     `Redirecting you to our Services page to explore further...` +
                                     `<div class='chat-quick-replies'>` +
                                     `<button class='chat-quick-reply-btn' data-query='Contact Info'>Consultant Hotline</button>` +
@@ -336,7 +334,7 @@ const ChatWidget = () => {
 
                     case 'placement':
                         replyHTML = `<strong>Placement Program & Support:</strong><br/>` +
-                                    `We offer comprehensive career services including resume review, corporate training, and job alerts for both Product (Tier-1) and Service (Tier-2) companies.<br/><br/>` +
+                                    `Explore career resources, project portfolios, internship information, and job updates through our programs and community channels.<br/><br/>` +
                                     `Redirecting to the <strong>Placement Directory</strong>...` +
                                     `<div class='chat-quick-replies'>` +
                                     `<button class='chat-quick-reply-btn' data-query='Join WhatsApp Community'>WhatsApp Channel</button>` +
@@ -367,7 +365,7 @@ const ChatWidget = () => {
                                     `I can help you navigate or get information on:<br/>` +
                                     `• <strong>Syllabus/Courses:</strong> Python, DSA, AI/ML, Full Stack, IoT, Embedded systems.<br/>` +
                                     `• <strong>Careers:</strong> Placements, WhatsApp Job Updates, Internships.<br/>` +
-                                    `• <strong>Services:</strong> Consulting, Admissions, Foreign Education.<br/>` +
+                                    `• <strong>Services:</strong> Corporate consultancy, R&amp;D, hardware prototyping, and mentorship.<br/>` +
                                     `• <strong>Info:</strong> Contact details, leadership, locations.<br/><br/>` +
                                     `Please rephrase your query or select a quick option below:` +
                                     `<div class='chat-quick-replies'>` +

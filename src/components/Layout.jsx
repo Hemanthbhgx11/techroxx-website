@@ -14,68 +14,68 @@ const Layout = () => {
 
     useEffect(() => {
         // 1. Synchronous Title & Description defaults
-        let title = "Techroxx Ecosystem | Innovation, Employability, Technology & Industry Solutions";
-        let desc = "Techroxx is a technology ecosystem that bridges academics and industry by empowering students, professionals, organizations, and communities through innovation, employability, industry collaboration, technology services, events, mentorship, and real-world solutions.";
+        let title = "Tech Roxx Ecosystem | Innovation, Employability, Technology & Industry Solutions";
+        let desc = "Tech Roxx is a technology ecosystem that bridges academics and industry by empowering students, professionals, organizations, and communities through innovation, employability, industry collaboration, technology services, events, mentorship, and real-world solutions.";
 
         switch (location.pathname) {
             case '/':
-                title = "Techroxx Ecosystem | Bridging Industry, Innovation, Talent & Technology";
+                title = "Tech Roxx Ecosystem | Bridging Industry, Innovation, Talent & Technology";
                 break;
             case '/about':
-                title = "About Techroxx Ecosystem | Leadership, Vision & Mission";
-                desc = "Meet the leadership team behind Techroxx. Discover how we bridge academics, industry innovation, and employability platforms.";
+                title = "About Tech Roxx Ecosystem | Leadership, Vision & Mission";
+                desc = "Meet the leadership team behind Tech Roxx. Discover how we bridge academics, industry innovation, and employability platforms.";
                 break;
             case '/departments':
-                title = "Departments & Academic Tracks | Techroxx Ecosystem";
+                title = "Departments & Academic Tracks | Tech Roxx Ecosystem";
                 desc = "Explore our specialized innovation tracks in Computing (CSE), Electronics (ECE/EEE), and Business Management disciplines.";
                 break;
             case '/services':
-                title = "Ecosystem Services, R&D & Consultancy | Techroxx";
+                title = "Ecosystem Services, R&D & Consultancy | Tech Roxx";
                 desc = "Transforming organizations through technical R&D, corporate consultancy, student internships, hardware hackathons, and technology services.";
                 break;
             case '/gallery':
-                title = "Ecosystem Gallery & Project Showcases | Techroxx";
-                desc = "Explore visual proof of student PCB layouts, hackathon prototypes, speaking webinar events, and professional achievements inside the Techroxx community.";
+                title = "Ecosystem Gallery & Project Showcases | Tech Roxx";
+                desc = "Explore visual proof of student PCB layouts, hackathon prototypes, speaking webinar events, and professional achievements inside the Tech Roxx community.";
                 break;
             case '/events':
                 title = "Ecosystem Events | Hackathons, Sprints & Code Workshops";
-                desc = "Join Techroxx ecosystem challenges, ESP32 telemetry hackathons, cloud bootcamps, and business webinars. Partner with us to coordinate technical sprints.";
+                desc = "Join Tech Roxx ecosystem challenges, ESP32 telemetry hackathons, cloud bootcamps, and business webinars. Partner with us to coordinate technical sprints.";
                 break;
             case '/learn':
-                title = "Employability Directory & Placement pathways | Techroxx";
+                title = "Employability Directory & Placement pathways | Tech Roxx";
                 desc = "Access verified corporate recruitment pathways, job alerts, placement support, and guidebooks mapped for student careers.";
                 break;
             case '/contact':
-                title = "Connect with Techroxx Ecosystem | Partner or Enroll";
-                desc = "Get in touch for student enrollment, corporate consultancy, real estate, or to request hackathons and workshops at your campus.";
+                title = "Connect with Tech Roxx Ecosystem | Partner or Enroll";
+                desc = "Get in touch with Tech Roxx about student programs, corporate consultancy, R&D and prototyping, or workshops at your campus.";
                 break;
             default:
                 if (location.pathname.startsWith('/departments/')) {
                     const deptSlug = location.pathname.substring(13);
-                    title = `${deptSlug.toUpperCase()} Department details & Curriculum | Techroxx`;
+                    title = `${deptSlug.toUpperCase()} Department details & Curriculum | Tech Roxx`;
                 } else if (location.pathname.startsWith('/services/programs/')) {
-                    title = "Academic Programs | Techroxx Ecosystem";
+                    title = "Academic Programs | Tech Roxx Ecosystem";
                 } else if (location.pathname.startsWith('/learn/')) {
                     const learnSlug = location.pathname.substring(7);
                     if (learnSlug === 'iot-telemetry-esp32-guide') {
-                        title = "ESP32 Telemetry & IoT Architecture Guide | Techroxx";
+                        title = "ESP32 Telemetry & IoT Architecture Guide | Tech Roxx";
                         desc = "A deep-dive technical article explaining ESP32 architecture, sensor interfacing, edge processing, and MQTT telemetry pipelines.";
                     } else if (learnSlug === 'pcb-layout-design-guide') {
-                        title = "Advanced PCB Layout & Signal Integrity Guide | Techroxx";
+                        title = "Advanced PCB Layout & Signal Integrity Guide | Tech Roxx";
                         desc = "A professional guide detailing multi-layer board stackups, return paths, impedance matching, and decoupling techniques.";
                     } else if (learnSlug === 'agentic-ai-multi-agent-workflows') {
-                        title = "Enterprise Agentic AI & Orchestration Workflows | Techroxx";
+                        title = "Enterprise Agentic AI & Orchestration Workflows | Tech Roxx";
                         desc = "An in-depth article outlining cognitive agentic design patterns, tool integration, and orchestration (CrewAI vs LangGraph).";
                     } else if (learnSlug === 'mern-fullstack-career-strategies') {
-                        title = "MERN Stack Development & Production Optimization | Techroxx";
+                        title = "MERN Stack Development & Production Optimization | Tech Roxx";
                         desc = "A comprehensive career strategy guide for MERN developers, covering MongoDB indexing, Node security, and React caching.";
                     } else {
-                        title = "Placement Guide & Career Support | Techroxx";
+                        title = "Placement Guide & Career Support | Tech Roxx";
                     }
                 } else if (location.pathname.startsWith('/events/')) {
-                    title = "Event Overview & Outcomes | Techroxx Events";
+                    title = "Event Overview & Outcomes | Tech Roxx Events";
                 } else if (location.pathname.startsWith('/careers/')) {
-                    title = "Intern Professional Portfolio | Techroxx Careers";
+                    title = "Intern Professional Portfolio | Tech Roxx Careers";
                 }
                 break;
         }
@@ -156,10 +156,10 @@ const Layout = () => {
             const orgSchema = {
                 "@context": "https://schema.org",
                 "@type": "Organization",
-                "name": "Techroxx Ecosystem",
+                "name": "Tech Roxx Ecosystem",
                 "url": "https://techroxx.in",
                 "logo": "https://techroxx.in/logo_techroxx.webp",
-                "description": "Techroxx is a technology ecosystem focused on innovation, employability, industry collaboration, technology services, talent development, events, mentorship, and real-world problem solving.",
+                "description": "Tech Roxx is a technology ecosystem focused on innovation, employability, industry collaboration, technology services, talent development, events, mentorship, and real-world problem solving.",
                 "sameAs": [
                     "https://whatsapp.com/channel/0029VaDqiVd0rGiIrgvc0s3T"
                 ]
@@ -171,7 +171,7 @@ const Layout = () => {
                 finalSchema.push({
                     "@context": "https://schema.org",
                     "@type": "WebSite",
-                    "name": "Techroxx Ecosystem",
+                    "name": "Tech Roxx Ecosystem",
                     "url": "https://techroxx.in",
                     "description": desc
                 });
@@ -181,7 +181,7 @@ const Layout = () => {
                     "@type": "Person",
                     "name": "Srikanth",
                     "jobTitle": "COO",
-                    "worksFor": { "@type": "Organization", "name": "Techroxx Ecosystem" },
+                    "worksFor": { "@type": "Organization", "name": "Tech Roxx Ecosystem" },
                     "image": "https://techroxx.in/assets/images/team/srikanth.webp"
                 };
                 finalSchema.push(cooPerson);
@@ -191,15 +191,15 @@ const Layout = () => {
                     "@context": "https://schema.org",
                     "@type": "ImageObject",
                     "contentUrl": "https://techroxx.in/assets/images/team/srikanth.webp",
-                    "caption": "Srikanth, COO of Techroxx"
+                    "caption": "Srikanth, COO of Tech Roxx"
                 });
             } else if (location.pathname === "/contact") {
                 finalSchema.push({
                     "@context": "https://schema.org",
                     "@type": "ContactPage",
-                    "name": "Contact Techroxx Ecosystem",
+                    "name": "Contact Tech Roxx Ecosystem",
                     "url": "https://techroxx.in/contact",
-                    "description": "Get in touch with Techroxx for course enrollment, R&D sponsorships, workshops requests, and corporate training consultations."
+                    "description": "Get in touch with Tech Roxx for course enrollment, R&D sponsorships, workshops requests, and corporate training consultations."
                 });
             } else if (location.pathname === "/gallery") {
                 try {
@@ -211,8 +211,8 @@ const Layout = () => {
                                 "@context": "https://schema.org",
                                 "@type": "ImageObject",
                                 "contentUrl": item.image.startsWith('http') ? item.image : `https://techroxx.in${item.image}`,
-                                "name": item.title || "Techroxx Ecosystem Gallery",
-                                "description": item.description || "Project showcase, hackathon sprint, or academic achievement at Techroxx"
+                                "name": item.title || "Tech Roxx Ecosystem Gallery",
+                                "description": item.description || "Project showcase, hackathon sprint, or academic achievement at Tech Roxx"
                             });
                         });
                     }
@@ -228,8 +228,8 @@ const Layout = () => {
                         const activeEvent = eventsList.find(e => e.slug === eventSlug);
                         if (activeEvent) {
                             // Update title & description with rich event meta
-                            document.title = `${activeEvent.title} | Techroxx Events`;
-                            updateMeta("og:title", `${activeEvent.title} | Techroxx Events`);
+                            document.title = `${activeEvent.title} | Tech Roxx Events`;
+                            updateMeta("og:title", `${activeEvent.title} | Tech Roxx Events`);
                             updateMeta("og:description", activeEvent.description);
                             if (activeEvent.image) {
                                 const imgUrl = activeEvent.image.startsWith('http') ? activeEvent.image : `https://techroxx.in${activeEvent.image}`;
@@ -257,7 +257,7 @@ const Layout = () => {
                                     "url": `https://techroxx.in/events/${activeEvent.slug}`
                                 } : {
                                     "@type": "Place",
-                                    "name": activeEvent.venue || "Techroxx Hyderabad Lab",
+                                    "name": activeEvent.venue || "Tech Roxx Hyderabad Lab",
                                     "address": {
                                         "@type": "PostalAddress",
                                         "addressLocality": "Hyderabad",
@@ -267,7 +267,7 @@ const Layout = () => {
                                 },
                                 "organizer": {
                                     "@type": "Organization",
-                                    "name": activeEvent.organizer || "Techroxx Ecosystem",
+                                    "name": activeEvent.organizer || "Tech Roxx Ecosystem",
                                     "url": "https://techroxx.in"
                                 }
                             });
@@ -309,15 +309,15 @@ const Layout = () => {
                                     const linkedin = getRowVal(activeRow, linkedinIdx);
                                     const image = getRowVal(activeRow, imageIdx);
 
-                                    document.title = `${name} | ${role} Portfolio | Techroxx Careers`;
-                                    updateMeta("og:title", `${name} | ${role} Portfolio | Techroxx Careers`);
+                                    document.title = `${name} | ${role} Portfolio | Tech Roxx Careers`;
+                                    updateMeta("og:title", `${name} | ${role} Portfolio | Tech Roxx Careers`);
 
                                     const personSchema = {
                                         "@context": "https://schema.org",
                                         "@type": "Person",
                                         "name": name,
                                         "jobTitle": role,
-                                        "worksFor": { "@type": "Organization", "name": "Techroxx Ecosystem", "url": "https://techroxx.in" }
+                                        "worksFor": { "@type": "Organization", "name": "Tech Roxx Ecosystem", "url": "https://techroxx.in" }
                                     };
                                     if (linkedin) personSchema.sameAs = [linkedin];
                                     if (image) personSchema.image = image;

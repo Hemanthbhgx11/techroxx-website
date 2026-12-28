@@ -74,24 +74,24 @@ const About = () => {
     const getFallbackBio = (name, role) => {
         const lowerRole = role ? role.toLowerCase() : '';
         if (lowerRole.includes('project manager')) {
-            return `${name} manages critical technology initiatives at TechRoxx with dedication and expertise. He excels at roadmap planning, milestone tracking, and guiding cross-functional hardware and software teams to deliver premium production-ready prototypes.`;
+            return `${name} is part of the Tech Roxx project management team, supporting technology programs, project work, and coordination.`;
         }
         if (lowerRole.includes('outreach manager')) {
-            return `${name} leads strategic partnerships, educational outreach, and institutional alliances for TechRoxx. He is committed to expanding our technology ecosystem's reach and fostering connections across active student and engineering communities.`;
+            return `${name} is part of the Tech Roxx outreach team, supporting communication and connections with students, institutions, and industry.`;
         }
         if (lowerRole.includes('content creator') || lowerRole.includes('media') || lowerRole.includes('outreach')) {
-            return `${name} is the creative force behind TechRoxx's digital media and educational showcases. He translates complex engineering telemetry, circuit routings, and microcontroller workshops into highly accessible, premium visual content.`;
+            return `${name} is part of the Tech Roxx content team, helping share learning programs, events, and project work with the community.`;
         }
         if (lowerRole.includes('mentor') || lowerRole.includes('lead')) {
-            return `${name} provides deep technical guidance to our students and interns. With rich domain experience in advanced circuit design, VLSI routing, and PCB layouts, he bridges the gap between academic theory and physical hardware engineering.`;
+            return `${name} contributes to technical learning and project work at Tech Roxx.`;
         }
         if (lowerRole.includes('operations')) {
-            return `${name} orchestrates day-to-day workshop logistics, operational flows, and training programs at TechRoxx. Her structured leadership ensures all events run perfectly and students receive a seamless training experience.`;
+            return `${name} is part of the Tech Roxx operations team, supporting the delivery of programs and events.`;
         }
         if (lowerRole.includes('founder') || lowerRole.includes('ceo')) {
-            return `${name} is the driving visionary behind TechRoxx. He has established a premiere technology ecosystem dedicated to hands-on VLSI routing, IoT, AI integration, and professional engineering mentorship.`;
+            return `${name} is part of the Tech Roxx leadership team, working to connect technology learning, industry projects, and career development.`;
         }
-        return `${name} is a key contributor to the TechRoxx ecosystem, dedicating skills and expertise to accelerate core technical programs, student training systems, and hands-on prototype challenges.`;
+        return `${name} is part of the Tech Roxx team, contributing to its learning programs, projects, events, or industry services.`;
     };
 
     return (
@@ -130,11 +130,11 @@ const About = () => {
                                 <div className="modal-extra-details">
                                     <div className="detail-row">
                                         <span className="detail-lbl"><Mail size={14} className="inline mr-1" /> Email:</span>
-                                        <span className="detail-val">{selectedMember.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@techroxx.in</span>
+                                        <span className="detail-val">{selectedMember.email || 'Contact Tech Roxx for details'}</span>
                                     </div>
                                     <div className="detail-row">
                                         <span className="detail-lbl"><MapPin size={14} className="inline mr-1" /> Location:</span>
-                                        <span className="detail-val">TechRoxx HQ, India</span>
+                                        <span className="detail-val">Hyderabad, India</span>
                                     </div>
                                 </div>
                                 
@@ -158,15 +158,15 @@ const About = () => {
                 <div className="container relative z-10">
                     <div className="page-header-content">
                         <span className="page-header-badge">
-                            <Sparkles size={14} className="inline mr-1" /> Pioneering Next-Gen Learning
+                            <Sparkles size={14} className="inline mr-1" /> Learn. Build. Connect.
                         </span>
                         <h1 className="page-header-title">The Tech Roxx Ecosystem</h1>
                         <p className="page-header-desc">
-                            We are a premier technical training and career development academy, designed to bridge the gap between academic education and industry performance. Through state-of-the-art labs, real-time industrial projects, and elite mentorship, we prepare students for engineering dominance.
+                            Tech Roxx connects academic learning with industry through practical programs, real-world projects, events, mentorship, engineering services, and career support.
                         </p>
                         <div className="flex items-center gap-3 mt-6 flex-wrap">
                             <a href="#ecosystem-hub" className="btn btn-primary">Explore Our Ecosystem</a>
-                            <Link to="/contact" className="btn btn-secondary" style={{ background: 'rgba(255, 255, 255, 0.12)', color: '#ffffff', borderColor: 'rgba(255, 255, 255, 0.35)', backdropFilter: 'blur(8px)' }}>Enroll Today</Link>
+                            <Link to="/contact" className="btn btn-secondary">Contact Tech Roxx</Link>
                         </div>
                     </div>
                 </div>
@@ -180,17 +180,17 @@ const About = () => {
                         <div className="about-intro-text">
                             <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 15px 0' }}>Our Core Mission</h2>
                             <p className="intro-lead">
-                                At Tech Roxx, we focus on real skills. Our approach centers on practical projects, hands-on labs, and direct industry relevance.
+                                Tech Roxx focuses on practical learning and industry-relevant skills.
                             </p>
                             <p className="intro-body">
-                                Students join Tech Roxx to get beyond passive theory. Here, you write real code, build cloud-connected IoT devices, design working circuit boards, and prepare for high-impact technical roles. We provide the guidance, tools, and mentorship that turn learning into real career success.
+                                Programs span software and computing, electronics and IoT, and business skills. Students can apply what they learn through project work, events, mentorship, and career portfolios.
                             </p>
                         </div>
                         <div className="about-intro-visual">
                             <div className="visual-box">
                                 <div className="glowing-border-element"></div>
                                 <div className="visual-content">
-                                    <Boxes className="visual-icon text-[#3B1021] mx-auto mb-3" size={40} />
+                                    <Boxes className="visual-icon text-[#171715] mx-auto mb-3" size={40} />
                                     <h4>360° Academic &amp; Career Guidance</h4>
                                     <p>From programming foundations to project portfolios and career support, we guide you through every milestone.</p>
                                 </div>
@@ -209,7 +209,7 @@ const About = () => {
                         <span className="section-pretitle">Interactive Services Directory</span>
                         <h2 className="section-title">An Interconnected Technical Network</h2>
                         <p className="section-subtitle" style={{ maxWidth: '700px', margin: '0 auto' }}>
-                            Tech Roxx integrates three major pillars: advanced academic training, corporate development programs, and multi-sector consultancy. Explore each wing and navigate to its dedicated page below.
+                            Tech Roxx brings together academic training, career programs, events, corporate consultancy, and engineering R&amp;D. Explore each area below.
                         </p>
                     </div>
 
@@ -219,21 +219,21 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar blue-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><GraduationCap size={24} className="text-[#3B1021]" /></div>
+                                <div className="col-icon-box"><GraduationCap size={24} className="text-[#171715]" /></div>
                                 <h3>Academic Departments</h3>
                             </div>
-                            <p className="col-teaser">Rigorous training curricula mapping core engineering paths directly to corporate engineering tasks.</p>
+                            <p className="col-teaser">Training and curriculum across software, electronics, IoT, and business management.</p>
                             
                             <div className="ecosystem-subcards">
                                 <div className="ecosystem-subcard">
                                     <h5>Computing & Systems (CSE / MCA / BCA)</h5>
                                     <p>Master Python syntax, Data Structures (DSA), AI/ML modeling, Computer Vision, Generative AI (LLMs, RAG, autonomous agents), MERN Full Stack, and AI-assisted programming (Vibe Coding).</p>
-                                    <Link to="/services/computing" className="ecosystem-action-link">Explore Computing Tracks <ArrowRight size={14} /></Link>
+                                    <Link to="/services/cse" className="ecosystem-action-link">Explore Computing Tracks <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
-                                    <h5>Electra Engineering (ECE / EEE / EIE)</h5>
+                                    <h5>Electronics &amp; Communications (ECE / EEE)</h5>
                                     <p>Connect physical devices to the cloud. Focuses on Internet of Things (IoT) protocols, Embedded Systems (Arduino, ESP32), Microcontrollers & Sensors, and EDA PCB Design.</p>
-                                    <Link to="/services/electra" className="ecosystem-action-link">Explore Electra Tracks <ArrowRight size={14} /></Link>
+                                    <Link to="/services/ece" className="ecosystem-action-link">Explore Electronics Tracks <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
                                     <h5>Arts, Management & Analytics</h5>
@@ -247,7 +247,7 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar red-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><Laptop size={24} className="text-[#3B1021]" /></div>
+                                <div className="col-icon-box"><Laptop size={24} className="text-[#171715]" /></div>
                                 <h3>Ecosystem Programs</h3>
                             </div>
                             <p className="col-teaser">Ongoing career events, community gatherings, hackathons, and placement pipelines to launch careers.</p>
@@ -275,26 +275,26 @@ const About = () => {
                         <div className="ecosystem-col-glass">
                             <div className="col-indicator-bar purple-glow"></div>
                             <div className="col-header-wrap">
-                                <div className="col-icon-box"><Briefcase size={24} className="text-[#3B1021]" /></div>
+                                <div className="col-icon-box"><Briefcase size={24} className="text-[#171715]" /></div>
                                 <h3>Consultancy Wings</h3>
                             </div>
-                            <p className="col-teaser">Specialized professional advisory divisions, visa processing units, and industrial R&D solutions.</p>
+                            <p className="col-teaser">Software consultancy, hardware prototyping, and project portfolios connect engineering ideas with industry needs.</p>
                             
                             <div className="ecosystem-subcards">
                                 <div className="ecosystem-subcard">
-                                    <h5>Foreign Education Counselling</h5>
-                                    <p>Complete advising for school and college admissions abroad, university profile matching, visa processing, and international scholarship applications.</p>
-                                    <Link to="/services/consultancy/foreign-education" className="ecosystem-action-link">Open Study Abroad Advising <ArrowRight size={14} /></Link>
+                                    <h5>Corporate Consultancy</h5>
+                                    <p>Custom software solutions, business automation, and system integration for organizations.</p>
+                                    <Link to="/services/consultancy/corporate-consultancy" className="ecosystem-action-link">Explore Consultancy <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
-                                    <h5>Real Estate & Admissions Mapping</h5>
-                                    <p>Expert advisory for buying, selling, and investing in high-yield properties, along with college admissions guidance for professional engineering courses.</p>
-                                    <Link to="/services" className="ecosystem-action-link">Explore Domestic Consulting <ArrowRight size={14} /></Link>
+                                    <h5>R&amp;D and Hardware Prototyping</h5>
+                                    <p>PCB routing, sensor telemetry, electronic prototyping, and hardware-software integration.</p>
+                                    <Link to="/services/consultancy/r-and-d" className="ecosystem-action-link">Explore R&amp;D Services <ArrowRight size={14} /></Link>
                                 </div>
                                 <div className="ecosystem-subcard">
-                                    <h5>R&D, STEM Initiatives & Product Sales</h5>
-                                    <p>Providing innovation labs setups for startups, STEM curriculum programs, and sales channel optimization analysis.</p>
-                                    <Link to="/services" className="ecosystem-action-link">Explore R&D Initiatives <ArrowRight size={14} /></Link>
+                                    <h5>Industry Mentorship and Portfolios</h5>
+                                    <p>Build real-world project portfolios with industry mentorship and verified career credentials.</p>
+                                    <Link to="/services/consultancy/internship-portfolios" className="ecosystem-action-link">Build Your Portfolio <ArrowRight size={14} /></Link>
                                 </div>
                             </div>
                         </div>
@@ -305,7 +305,7 @@ const About = () => {
             </section>
 
             {/* MEET OUR TEAM SECTION */}
-            <section className="section-padding team-section" style={{ background: 'var(--bg-dark)', borderTop: '1px solid rgba(201, 182, 192, 0.3)' }}>
+            <section className="section-padding team-section" style={{ background: 'var(--bg-dark)', borderTop: '1px solid rgba(200, 242, 102, 0.3)' }}>
                 <div className="container">
                     <h2 className="section-title">Meet Our Team</h2>
                     <p className="section-subtitle">The Engineers &amp; Mentors Behind Tech Roxx</p>
@@ -317,7 +317,7 @@ const About = () => {
                             ))}
                         </div>
                     ) : team.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '45px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(201, 182, 192, 0.3)', marginTop: '40px' }}>
+                        <div className="glass-panel" style={{ padding: '45px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(200, 242, 102, 0.3)', marginTop: '40px' }}>
                             <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 600 }}>Leadership profile is currently updating.</p>
                         </div>
                     ) : (
@@ -356,7 +356,7 @@ const About = () => {
                                         </div>
                                         <h3 className="vision-title">Empowering the Next Generation of Hardware & Software Engineers</h3>
                                         <p className="vision-quote">
-                                            "At TechRoxx, our mission is to build a premier technology learning ecosystem that connects deep-tech theory with rigorous, real-world hardware and software prototyping. We are empowering young engineers to build, fail, iterate, and ultimately create outstanding technology solutions."
+                                            "At Tech Roxx, our mission is to build a premier technology learning ecosystem that connects deep-tech theory with rigorous, real-world hardware and software prototyping. We are empowering young engineers to build, fail, iterate, and ultimately create outstanding technology solutions."
                                         </p>
                                         <div className="vision-details">
                                             <div className="vision-detail-item">
@@ -380,10 +380,10 @@ const About = () => {
 
                             {/* COO Spotlight Block */}
                             {cooMember && (
-                                <div className="ceo-spotlight-container" style={{ marginTop: '40px', background: 'linear-gradient(135deg, rgba(59, 16, 33, 0.03), rgba(201, 182, 192, 0.05))' }}>
+                                <div className="ceo-spotlight-container" style={{ marginTop: '40px', background: 'linear-gradient(135deg, rgba(23, 23, 21, 0.03), rgba(200, 242, 102, 0.05))' }}>
                                     <div className="ceo-card-column animate-enter">
-                                        <div className="ceo-img-card" style={{ borderColor: 'rgba(201, 182, 192, 0.35)', boxShadow: '0 15px 35px rgba(59, 16, 33, 0.15)' }}>
-                                            <div className="ceo-avatar-bg" style={{ background: 'radial-gradient(circle, rgba(201, 182, 192, 0.3) 0%, transparent 70%)' }}></div>
+                                        <div className="ceo-img-card" style={{ borderColor: 'rgba(200, 242, 102, 0.35)', boxShadow: '0 15px 35px rgba(23, 23, 21, 0.15)' }}>
+                                            <div className="ceo-avatar-bg" style={{ background: 'radial-gradient(circle, rgba(200, 242, 102, 0.3) 0%, transparent 70%)' }}></div>
                                             <img 
                                                 src={cooMember.image} 
                                                 alt={`${cooMember.name} - COO at Tech Roxx Hyderabad`} 
@@ -407,23 +407,23 @@ const About = () => {
                                         </div>
                                     </div>
                                     <div className="ceo-vision-column animate-enter">
-                                        <div className="vision-badge" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', border: '1px solid rgba(201, 182, 192, 0.45)' }}>
+                                        <div className="vision-badge" style={{ background: 'rgba(23, 23, 21, 0.08)', color: 'var(--primary-brand)', border: '1px solid rgba(200, 242, 102, 0.45)' }}>
                                             <Quote size={14} className="inline mr-1" /> Operational Vision
                                         </div>
                                         <h3 className="vision-title" style={{ color: 'var(--primary-brand)' }}>Driving Operational &amp; Program Excellence</h3>
                                         <p className="vision-quote">
-                                            "Execution is the key to real learning. At TechRoxx, we ensure every workshop, sprint, and training program is delivered with hands-on practice, helping students build genuine technical confidence."
+                                            "Execution is the key to real learning. At Tech Roxx, we ensure every workshop, sprint, and training program is delivered with hands-on practice, helping students build genuine technical confidence."
                                         </p>
                                         <div className="vision-details">
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)' }}><Zap size={20} /></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(23, 23, 21, 0.08)', color: 'var(--primary-brand)' }}><Zap size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>Hands-on Training Sprints</strong>
                                                     <span>Directing practical workshops, active hackathons, and engineering bootcamps.</span>
                                                 </div>
                                             </div>
                                             <div className="vision-detail-item">
-                                                <div className="detail-icon" style={{ background: 'rgba(201, 182, 192, 0.2)', color: 'var(--primary-brand)' }}><GraduationCap size={20} /></div>
+                                                <div className="detail-icon" style={{ background: 'rgba(200, 242, 102, 0.2)', color: 'var(--primary-brand)' }}><GraduationCap size={20} /></div>
                                                 <div className="detail-text">
                                                     <strong>Career Pathways &amp; Hiring</strong>
                                                     <span>Connecting student project portfolios directly with hiring companies and industry opportunities.</span>
@@ -440,7 +440,7 @@ const About = () => {
                                     <h3 className="core-team-heading" style={{ borderLeft: '4px solid var(--primary-brand)', paddingLeft: '15px' }}>Our Core Team</h3>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '30px', marginTop: '25px' }}>
                                         {coreTeam.map(member => (
-                                            <div key={member.id} className="team-card" onClick={() => setSelectedMember(member)} style={{ cursor: 'pointer', background: 'var(--bg-panel)', border: '1px solid rgba(201, 182, 192, 0.35)', borderRadius: '24px', overflow: 'hidden', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'all 0.3s' }}>
+                                            <div key={member.id} className="team-card" onClick={() => setSelectedMember(member)} style={{ cursor: 'pointer', background: 'var(--bg-panel)', border: '1px solid rgba(200, 242, 102, 0.35)', borderRadius: '24px', overflow: 'hidden', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'all 0.3s' }}>
                                                 <div className="team-img-wrapper" style={{ width: '100%', height: '220px', borderRadius: '16px', overflow: 'hidden', position: 'relative' }}>
                                                     <img 
                                                         src={member.image} 

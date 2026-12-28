@@ -108,7 +108,7 @@ const EventDetails = () => {
     }, [event]);
 
     const injectSEO = (evt, metrics) => {
-        document.title = evt.seoTitle || `${evt.title} | Techroxx Ecosystem`;
+        document.title = evt.seoTitle || `${evt.title} | Tech Roxx Ecosystem`;
         
         let descMeta = document.querySelector('meta[name="description"]');
         if (!descMeta) {
@@ -137,7 +137,7 @@ const EventDetails = () => {
                         "url": "https://techroxx.in/events"
                     } : {
                         "@type": "Place",
-                        "name": evt.venue || "Techroxx Hyderabad Lab",
+                        "name": evt.venue || "Tech Roxx Hyderabad Lab",
                         "address": {
                             "@type": "PostalAddress",
                             "addressLocality": "Hyderabad",
@@ -150,7 +150,7 @@ const EventDetails = () => {
                     ],
                     "organizer": {
                         "@type": "Organization",
-                        "name": evt.organizer || "Techroxx Ecosystem",
+                        "name": evt.organizer || "Tech Roxx Ecosystem",
                         "url": "https://techroxx.in"
                     }
                 },
@@ -190,7 +190,7 @@ const EventDetails = () => {
 
     const handleShare = (platform) => {
         const url = window.location.href;
-        const text = `${event?.title} by Techroxx. Explore outcomes, metrics and achievements portal:`;
+        const text = `${event?.title} by Tech Roxx. Explore outcomes, metrics and achievements portal:`;
         
         if (platform === 'linkedin') {
             window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
@@ -336,7 +336,7 @@ const EventDetails = () => {
                                     fontSize: '0.72rem', 
                                     fontWeight: 800, 
                                     textTransform: 'uppercase',
-                                    background: isCompleted ? 'rgba(34, 197, 94, 0.12)' : (isOngoing ? 'rgba(59, 130, 246, 0.12)' : 'rgba(59, 16, 33, 0.12)'),
+                                    background: isCompleted ? 'rgba(34, 197, 94, 0.12)' : (isOngoing ? 'rgba(59, 130, 246, 0.12)' : 'rgba(23, 23, 21, 0.12)'),
                                     color: isCompleted ? '#22c55e' : (isOngoing ? '#3b82f6' : 'var(--primary-brand)')
                                 }}>
                                     ● {event.status}
@@ -345,7 +345,7 @@ const EventDetails = () => {
 
                             {/* Impact Score Display */}
                             {event.impactScore && (
-                                <div style={{ background: 'rgba(59, 16, 33, 0.05)', border: '1px solid rgba(59, 16, 33, 0.15)', padding: '12px 20px', borderRadius: '16px', textAlign: 'center' }}>
+                                <div style={{ background: 'rgba(23, 23, 21, 0.05)', border: '1px solid rgba(23, 23, 21, 0.15)', padding: '12px 20px', borderRadius: '16px', textAlign: 'center' }}>
                                     <div style={{ fontSize: '1.25rem', fontWeight: 900, color: 'var(--primary-brand)' }}>{event.impactScore}/100</div>
                                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>Ecosystem Impact</div>
                                 </div>
@@ -380,7 +380,7 @@ const EventDetails = () => {
                                     <div>
                                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>MODE & VENUE</div>
                                         <div style={{ fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 700 }}>
-                                            {event.mode === 'online' ? 'Online Bootcamp' : (event.venue || 'Techroxx Lab')}
+                                            {event.mode === 'online' ? 'Online Bootcamp' : (event.venue || 'Tech Roxx Lab')}
                                         </div>
                                     </div>
                                 </div>
@@ -395,7 +395,7 @@ const EventDetails = () => {
                                     <div className="meta-icon"><i className="fas fa-user-shield"></i></div>
                                     <div>
                                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>ORGANIZATION</div>
-                                        <div style={{ fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 700 }}>{event.organizer || 'Techroxx Ecosystem'}</div>
+                                        <div style={{ fontSize: '0.95rem', color: 'var(--text-main)', fontWeight: 700 }}>{event.organizer || 'Tech Roxx Ecosystem'}</div>
                                     </div>
                                 </div>
                             </div>
@@ -752,7 +752,7 @@ const EventDetails = () => {
                                                 </svg>
                                             )}
                                         </div>
-                                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--primary-brand)', background: 'rgba(59, 16, 33,0.08)', padding: '3px 8px', borderRadius: '10px', textTransform: 'uppercase' }}>
+                                        <span style={{ fontSize: '0.65rem', fontWeight: 800, color: 'var(--primary-brand)', background: 'rgba(23, 23, 21,0.08)', padding: '3px 8px', borderRadius: '10px', textTransform: 'uppercase' }}>
                                             {doc.type}
                                         </span>
                                     </div>
@@ -908,17 +908,17 @@ const EventDetails = () => {
                             <div>
                                 <h3 className="celebrating-title">Celebrating Learning, Innovation & Growth</h3>
                                 <p className="celebrating-message">
-                                    Ignite AI 2026 represents the spirit of the Techroxx Ecosystem — learning by building, collaborating, innovating, and creating real-world impact through technology. These performers represent the future generation of innovators, builders, and leaders emerging from the Techroxx Ecosystem.
+                                    Ignite AI 2026 represents the spirit of the Tech Roxx Ecosystem — learning by building, collaborating, innovating, and creating real-world impact through technology. These performers represent the future generation of innovators, builders, and leaders emerging from the Tech Roxx Ecosystem.
                                 </p>
                             </div>
                             <div className="celebrating-signature-block">
                                 <img 
                                     src="/logo_techroxx.webp" 
-                                    alt="Techroxx Management" 
+                                    alt="Tech Roxx Management" 
                                     className="ceo-photo"
                                 />
-                                <h4 className="ceo-name">Techroxx Management</h4>
-                                <p className="ceo-role">Techroxx Ecosystem</p>
+                                <h4 className="ceo-name">Tech Roxx Management</h4>
+                                <p className="ceo-role">Tech Roxx Ecosystem</p>
                             </div>
                         </div>
                         <img src="/icons.svg" className="org-seal" alt="Verification Seal" />
@@ -939,7 +939,7 @@ const EventDetails = () => {
                                 Why We Organize Events
                             </h2>
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', maxWidth: '600px', margin: '8px auto 0' }}>
-                                Fostering talent and innovation is at the heart of the Techroxx community.
+                                Fostering talent and innovation is at the heart of the Tech Roxx community.
                             </p>
                         </div>
                         
@@ -962,7 +962,7 @@ const EventDetails = () => {
                 {/* 16. CORPORATE COLLABORATION CTA BANNER */}
                 <section className="corporate-cta-section" style={{ position: 'relative', zIndex: 1 }}>
                     <div className="corporate-cta-card">
-                        <h2 className="corporate-title">Empower Your Organization Through Techroxx</h2>
+                        <h2 className="corporate-title">Empower Your Organization Through Tech Roxx</h2>
                         <p className="corporate-desc">
                             Partner with us to host hackathons, customize bootcamps, recruit certified talent, or drive innovation within your institution or corporate ecosystem. Let's build the future together.
                         </p>
@@ -971,7 +971,7 @@ const EventDetails = () => {
                                 <i className="fas fa-calendar-alt"></i> Schedule a Discussion
                             </a>
                             <a href="/contact?subject=partnership" className="btn-corp btn-corp-secondary">
-                                <i className="fas fa-handshake"></i> Partner With Techroxx
+                                <i className="fas fa-handshake"></i> Partner With Tech Roxx
                             </a>
                             <a href="/contact?subject=event-inquiry" className="btn-corp btn-corp-tertiary">
                                 <i className="fas fa-envelope"></i> Contact Event Team

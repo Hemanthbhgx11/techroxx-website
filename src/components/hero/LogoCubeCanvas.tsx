@@ -18,13 +18,13 @@ interface PlateConfig {
 }
 
 // 6 solid plates — one per face, no subdivisions
-// Start rotation [0.46, 0.65, 0] shows Top (+Y, #521830), Left-Front (-X, #3B1021), Right-Front (+Z, #270915)
+// Start rotation [0.46, 0.65, 0] shows Top (+Y, #ff4b23), Left-Front (-X, #171715), Right-Front (+Z, #111110)
 const PLATES: PlateConfig[] = [
   {
     id: 'right-front',
     normal: [0, 0, 1],
     baseRot: [0, 0, 0],
-    color: '#270915',
+    color: '#111110',
     sepDist: 2.9,
     targetSpin: [0.3, 0.75, 0.2],
     driftPhase: 0.0,
@@ -33,7 +33,7 @@ const PLATES: PlateConfig[] = [
     id: 'left-front',
     normal: [-1, 0, 0],
     baseRot: [0, -Math.PI / 2, 0],
-    color: '#3B1021',
+    color: '#171715',
     sepDist: 3.1,
     targetSpin: [-0.4, 0.55, -0.3],
     driftPhase: 1.1,
@@ -42,7 +42,7 @@ const PLATES: PlateConfig[] = [
     id: 'top',
     normal: [0, 1, 0],
     baseRot: [-Math.PI / 2, 0, 0],
-    color: '#521830',
+    color: '#ff4b23',
     sepDist: 2.7,
     targetSpin: [0.45, -0.35, 0.35],
     driftPhase: 2.2,
@@ -51,7 +51,7 @@ const PLATES: PlateConfig[] = [
     id: 'back-left',
     normal: [0, 0, -1],
     baseRot: [0, Math.PI, 0],
-    color: '#3B1021',
+    color: '#171715',
     sepDist: 3.2,
     targetSpin: [-0.45, -0.6, 0.25],
     driftPhase: 3.3,
@@ -60,7 +60,7 @@ const PLATES: PlateConfig[] = [
     id: 'back-right',
     normal: [1, 0, 0],
     baseRot: [0, Math.PI / 2, 0],
-    color: '#270915',
+    color: '#111110',
     sepDist: 3.1,
     targetSpin: [0.35, -0.7, -0.35],
     driftPhase: 4.4,
@@ -69,7 +69,7 @@ const PLATES: PlateConfig[] = [
     id: 'bottom',
     normal: [0, -1, 0],
     baseRot: [Math.PI / 2, 0, 0],
-    color: '#270915',
+    color: '#111110',
     sepDist: 2.8,
     targetSpin: [-0.5, 0.4, -0.25],
     driftPhase: 5.5,
@@ -120,8 +120,8 @@ const CubeScene: React.FC<CubeSceneProps> = ({
   const plateGeom = useMemo(() => new RoundedBoxGeometry(1.75, 1.75, 0.06, 3, 0.14), []);
   const edgeGeom = useMemo(() => new THREE.EdgesGeometry(plateGeom, 18), [plateGeom]);
 
-  const accentColor = useMemo(() => new THREE.Color('#C9B6C0'), []);
-  const brightColor = useMemo(() => new THREE.Color('#F4EFF2'), []);
+  const accentColor = useMemo(() => new THREE.Color('#c8f266'), []);
+  const brightColor = useMemo(() => new THREE.Color('#efeee9'), []);
   const tempColor = useMemo(() => new THREE.Color(), []);
   const smoothParallax = useRef({ x: 0, y: 0 });
 
@@ -210,12 +210,12 @@ const CubeScene: React.FC<CubeSceneProps> = ({
   return (
     <>
       <group ref={groupRef} rotation={[0.46, -0.65, 0]}>
-        {/* Core sphere inside the cube (#C9B6C0) */}
+        {/* Core sphere inside the cube (#c8f266) */}
         <mesh ref={coreRef} visible={false}>
           <sphereGeometry args={[0.42, 24, 24]} />
           <meshStandardMaterial
-            color="#C9B6C0"
-            emissive="#C9B6C0"
+            color="#c8f266"
+            emissive="#c8f266"
             emissiveIntensity={0.4}
             roughness={0.3}
           />
@@ -251,7 +251,7 @@ const CubeScene: React.FC<CubeSceneProps> = ({
                 ref={(el) => {
                   edgeMatRefs.current[idx] = el;
                 }}
-                color="#C9B6C0"
+                color="#c8f266"
                 transparent
                 opacity={0.6}
               />
@@ -301,8 +301,8 @@ const LogoCubeCanvas: React.FC<LogoCubeCanvasProps> = ({
       />
 
       <ambientLight intensity={0.75} />
-      <directionalLight position={[-4, 5, 4]} intensity={1.1} color="#F4EFF2" />
-      <pointLight position={[0, 0, -2.5]} intensity={0.9} color="#C9B6C0" />
+      <directionalLight position={[-4, 5, 4]} intensity={1.1} color="#efeee9" />
+      <pointLight position={[0, 0, -2.5]} intensity={0.9} color="#c8f266" />
 
       <LocalEnvironment enabled={false} />
 

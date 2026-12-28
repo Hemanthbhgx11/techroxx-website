@@ -248,7 +248,7 @@ const Learn = () => {
 
                         {filteredCatalog.length === 0 ? (
                             <div className="glass-panel" style={{ padding: '60px 20px', textAlign: 'center', border: 'var(--glass-border)', borderRadius: '24px', marginTop: '30px' }}>
-                                <Search size={40} className="text-[#3B1021] mx-auto mb-3 opacity-40" />
+                                <Search size={40} className="text-[#171715] mx-auto mb-3 opacity-40" />
                                 <h2 style={{ color: 'var(--text-main)', fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: '1.5rem', margin: '0 0 10px 0' }}>No Results Found</h2>
                                 <p style={{ color: 'var(--text-muted)', maxWidth: '400px', margin: '8px auto' }}>Please adjust your search keywords.</p>
                             </div>
@@ -304,7 +304,7 @@ const Learn = () => {
                                                     position: 'absolute',
                                                     top: '15px',
                                                     left: '15px',
-                                                    background: item.type === 'guide' ? 'rgba(59, 16, 33, 0.9)' : 'rgba(82, 24, 48, 0.9)',
+                                                    background: item.type === 'guide' ? 'rgba(23, 23, 21, 0.9)' : 'rgba(82, 24, 48, 0.9)',
                                                     backdropFilter: 'blur(4px)',
                                                     color: 'white',
                                                     border: '1px solid rgba(255,255,255,0.2)',
@@ -348,7 +348,7 @@ const Learn = () => {
                                                 <ul style={{ padding: 0, listStyle: 'none', margin: '0 0 25px 0', display: 'grid', gap: '8px' }}>
                                                     {item.features.slice(0, 3).map((f, i) => (
                                                         <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: 'var(--text-main)' }}>
-                                                            <CheckCircle2 size={13} className="text-[#3B1021] shrink-0" /> {f}
+                                                            <CheckCircle2 size={13} className="text-[#171715] shrink-0" /> {f}
                                                         </li>
                                                     ))}
                                                 </ul>
@@ -368,9 +368,9 @@ const Learn = () => {
                                                         }}
                                                         className="btn btn-primary"
                                                         style={{
-                                                            background: '#3B1021',
+                                                            background: '#171715',
                                                             color: '#ffffff',
-                                                            border: '1px solid rgba(201, 182, 192, 0.4)',
+                                                            border: '1px solid rgba(200, 242, 102, 0.4)',
                                                             padding: '10px 22px',
                                                             borderRadius: '30px',
                                                             fontWeight: 700,
@@ -380,7 +380,7 @@ const Learn = () => {
                                                             display: 'flex',
                                                             alignItems: 'center',
                                                             gap: '8px',
-                                                            boxShadow: '0 4px 12px rgba(59, 16, 33, 0.25)'
+                                                            boxShadow: '0 4px 12px rgba(23, 23, 21, 0.25)'
                                                         }}
                                                     >
                                                         {item.type === 'guide' ? <FolderOpen size={15} color="#ffffff" /> : <BookOpen size={15} color="#ffffff" />}
@@ -443,7 +443,7 @@ const Learn = () => {
                                                             setActiveBranch(category);
                                                             setIsSidebarOpen(false);
                                                         }}
-                                                        style={{ padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700, transition: '0.2s', background: isActive ? 'linear-gradient(135deg, rgba(59, 16, 33, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', borderLeft: isActive ? '3px solid var(--primary-brand)' : '3px solid transparent', color: isActive ? 'var(--primary-brand)' : 'var(--text-muted)' }}
+                                                        style={{ padding: '8px 12px', borderRadius: '8px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 700, transition: '0.2s', background: isActive ? 'linear-gradient(135deg, rgba(23, 23, 21, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', borderLeft: isActive ? '3px solid var(--primary-brand)' : '3px solid transparent', color: isActive ? 'var(--primary-brand)' : 'var(--text-muted)' }}
                                                     >
                                                         <i className="fas fa-filter" style={{ marginRight: '8px', fontSize: '0.72rem', opacity: 0.7 }}></i>
                                                         {category}
@@ -486,7 +486,7 @@ const Learn = () => {
                                                                     fontSize: '0.85rem', 
                                                                     fontWeight: isActive ? 800 : 600, 
                                                                     transition: '0.2s', 
-                                                                    background: isActive ? 'linear-gradient(135deg, rgba(59, 16, 33, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', 
+                                                                    background: isActive ? 'linear-gradient(135deg, rgba(23, 23, 21, 0.05), rgba(100, 116, 139, 0.05))' : 'transparent', 
                                                                     borderLeft: isActive ? `3px solid ${activeCourse.color}` : '3px solid transparent', 
                                                                     color: isActive ? 'var(--text-main)' : 'var(--text-muted)',
                                                                     display: 'flex',
@@ -556,7 +556,7 @@ const Learn = () => {
                                         /* RENDER: Placement Directory */
                                         <div className="animate-enter guide-content-render">
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                                                <span style={{ background: 'rgba(59, 16, 33, 0.08)', color: 'var(--primary-brand)', fontSize: '0.78rem', fontWeight: 800, padding: '5px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                                <span style={{ background: 'rgba(23, 23, 21, 0.08)', color: 'var(--primary-brand)', fontSize: '0.78rem', fontWeight: 800, padding: '5px 14px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                     Careers & Recruitment
                                                 </span>
                                                 <span className="catalog-difficulty-badge directory">
@@ -565,7 +565,7 @@ const Learn = () => {
                                             </div>
 
                                             <div className="static-guide-content-reader">
-                                                <h2 style={{ fontSize: '2.2rem', fontFamily: 'var(--font-head)', fontWeight: 900, color: 'var(--text-main)', margin: '15px 0 25px', borderBottom: '1px solid rgba(59, 16, 33, 0.1)', paddingBottom: '15px' }}>
+                                                <h2 style={{ fontSize: '2.2rem', fontFamily: 'var(--font-head)', fontWeight: 900, color: 'var(--text-main)', margin: '15px 0 25px', borderBottom: '1px solid rgba(23, 23, 21, 0.1)', paddingBottom: '15px' }}>
                                                     Placement Directory
                                                 </h2>
                                                 
@@ -575,9 +575,9 @@ const Learn = () => {
                                                 </div>
 
                                                 <div style={{ marginTop: '30px' }} className="animate-enter">
-                                                    <div style={{ marginBottom: '45px', padding: '35px', background: 'linear-gradient(135deg, rgba(59, 16, 33, 0.03), rgba(100, 116, 139, 0.03))', borderRadius: '20px', border: '1px solid rgba(59, 16, 33, 0.12)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(0, 0, 0, 0.02)', position: 'relative', overflow: 'hidden' }}>
+                                                    <div style={{ marginBottom: '45px', padding: '35px', background: 'linear-gradient(135deg, rgba(23, 23, 21, 0.03), rgba(100, 116, 139, 0.03))', borderRadius: '20px', border: '1px solid rgba(23, 23, 21, 0.12)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 30px rgba(0, 0, 0, 0.02)', position: 'relative', overflow: 'hidden' }}>
                                                         <div style={{ position: 'absolute', top: '-50px', right: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(100, 116, 139, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
-                                                        <div style={{ position: 'absolute', bottom: '-50px', left: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(59, 16, 33, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
+                                                        <div style={{ position: 'absolute', bottom: '-50px', left: '-50px', width: '200px', height: '200px', background: 'radial-gradient(circle, rgba(23, 23, 21, 0.08) 0%, transparent 70%)', filter: 'blur(30px)' }}></div>
 
                                                         <h3 style={{ fontSize: '1.4rem', fontFamily: 'var(--font-head)', fontWeight: 800, color: 'var(--text-main)', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                                                             <i className="fas fa-rocket" style={{ color: 'var(--primary-brand)' }}></i> Placement Success Portal
@@ -592,7 +592,7 @@ const Learn = () => {
                                                                 target="_blank" 
                                                                 rel="noreferrer" 
                                                                 className="wa-glow-btn"
-                                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--primary-brand)', color: 'white', fontSize: '0.9rem', padding: '12px 24px', borderRadius: '30px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 15px rgba(59, 16, 33, 0.35)', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
+                                                                style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--primary-brand)', color: 'white', fontSize: '0.9rem', padding: '12px 24px', borderRadius: '30px', fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 15px rgba(23, 23, 21, 0.35)', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)' }}
                                                             >
                                                                 <i className="fab fa-whatsapp" style={{ fontSize: '1.25rem' }}></i> Join WhatsApp Community
                                                             </a>
@@ -721,7 +721,7 @@ const Learn = () => {
                                                             border: 1px solid #334155;
                                                         }
                                                         .info-note {
-                                                            background: rgba(59, 16, 33, 0.05);
+                                                            background: rgba(23, 23, 21, 0.05);
                                                             border-left: 4px solid var(--primary-brand);
                                                             padding: 15px 20px;
                                                             border-radius: 4px 10px 10px 4px;
@@ -778,7 +778,7 @@ const Learn = () => {
                                                     {activeChapter.quiz && (
                                                         <div className="guides-quiz-container">
                                                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-                                                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(59, 16, 33, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-brand)' }}>
+                                                                <div style={{ width: '36px', height: '36px', borderRadius: '8px', background: 'rgba(23, 23, 21, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-brand)' }}>
                                                                     <i className="fas fa-question-circle"></i>
                                                                 </div>
                                                                 <h4 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-main)' }}>Test Yourself (Quick Checkpoint)</h4>
@@ -980,7 +980,7 @@ const Learn = () => {
                             padding: '36px 32px',
                             maxWidth: '460px',
                             width: '100%',
-                            boxShadow: '0 24px 60px rgba(59, 16, 33, 0.22)',
+                            boxShadow: '0 24px 60px rgba(23, 23, 21, 0.22)',
                             border: '1px solid rgba(200, 184, 173, 0.55)',
                             textAlign: 'center',
                             position: 'relative',
@@ -1006,7 +1006,7 @@ const Learn = () => {
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 cursor: 'pointer',
-                                color: '#6B5B53',
+                                color: '#66645e',
                                 transition: 'all 0.2s ease',
                             }}
                             title="Close"
@@ -1020,13 +1020,13 @@ const Learn = () => {
                                 width: '56px',
                                 height: '56px',
                                 borderRadius: '50%',
-                                background: '#F4EFF2',
-                                border: '1px solid rgba(59, 16, 33, 0.15)',
+                                background: '#efeee9',
+                                border: '1px solid rgba(23, 23, 21, 0.15)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 margin: '0 auto 16px',
-                                color: '#3B1021',
+                                color: '#171715',
                             }}
                         >
                             <Lock size={26} />
@@ -1039,8 +1039,8 @@ const Learn = () => {
                                 fontWeight: 800,
                                 letterSpacing: '1.2px',
                                 textTransform: 'uppercase',
-                                color: '#3B1021',
-                                background: '#F4EFF2',
+                                color: '#171715',
+                                background: '#efeee9',
                                 padding: '4px 10px',
                                 borderRadius: '20px',
                                 marginBottom: '12px',
@@ -1053,7 +1053,7 @@ const Learn = () => {
                             style={{
                                 fontSize: '22px',
                                 fontWeight: 800,
-                                color: '#1A0E14',
+                                color: '#171715',
                                 margin: '0 0 10px',
                                 letterSpacing: '-0.3px',
                             }}
@@ -1064,18 +1064,18 @@ const Learn = () => {
                         <p
                             style={{
                                 fontSize: '13.5px',
-                                color: '#6B5B53',
+                                color: '#66645e',
                                 lineHeight: 1.55,
                                 margin: '0 0 24px',
                             }}
                         >
                             {pendingItem?.title ? (
                                 <>
-                                    Access to <strong style={{ color: '#1A0E14' }}>{pendingItem.title}</strong> and its interactive syllabus, live code compiler, and career placement resources requires an active Techroxx account.
+                                    Access to <strong style={{ color: '#171715' }}>{pendingItem.title}</strong> and its interactive syllabus, live code compiler, and career placement resources requires an active Tech Roxx account.
                                 </>
                             ) : (
                                 <>
-                                    Techroxx curriculum guides, interactive code sandboxes, and career tracks require an active account to track your progress and protect proprietary content.
+                                    Tech Roxx curriculum guides, interactive code sandboxes, and career tracks require an active account to track your progress and protect proprietary content.
                                 </>
                             )}
                         </p>
@@ -1093,7 +1093,7 @@ const Learn = () => {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     gap: '8px',
-                                    background: '#3B1021',
+                                    background: '#171715',
                                     color: '#FFFFFF',
                                     border: 'none',
                                     padding: '12px 20px',
@@ -1101,7 +1101,7 @@ const Learn = () => {
                                     fontSize: '13.5px',
                                     fontWeight: 700,
                                     cursor: 'pointer',
-                                    boxShadow: '0 4px 14px rgba(59, 16, 33, 0.25)',
+                                    boxShadow: '0 4px 14px rgba(23, 23, 21, 0.25)',
                                     transition: 'all 0.2s ease',
                                 }}
                             >
@@ -1117,7 +1117,7 @@ const Learn = () => {
                                     justifyContent: 'center',
                                     gap: '8px',
                                     background: '#F5EDE7',
-                                    color: '#1A0E14',
+                                    color: '#171715',
                                     border: '1px solid rgba(200, 184, 173, 0.6)',
                                     padding: '12px 20px',
                                     borderRadius: '12px',
@@ -1139,7 +1139,7 @@ const Learn = () => {
                                 style={{
                                     background: 'transparent',
                                     border: 'none',
-                                    color: '#6B5B53',
+                                    color: '#66645e',
                                     fontSize: '12.5px',
                                     fontWeight: 600,
                                     cursor: 'pointer',

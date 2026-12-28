@@ -18,13 +18,10 @@ const departmentImages = {
 
 const renderConsultancyIcon = (key) => {
     switch (key) {
-        case 'real-estate': return <Home size={28} className="text-[#3B1021]" />;
-        case 'admissions': return <GraduationCap size={28} className="text-[#3B1021]" />;
-        case 'foreign-education': return <Globe size={28} className="text-[#3B1021]" />;
-        case 'product-sales': return <ShoppingBag size={28} className="text-[#3B1021]" />;
-        case 'r-and-d': return <FlaskConical size={28} className="text-[#3B1021]" />;
-        case 'stem': return <Atom size={28} className="text-[#3B1021]" />;
-        default: return <Briefcase size={28} className="text-[#3B1021]" />;
+        case 'corporate-consultancy': return <Briefcase size={28} className="text-[#171715]" />;
+        case 'r-and-d': return <FlaskConical size={28} className="text-[#171715]" />;
+        case 'internship-portfolios': return <FolderGit2 size={28} className="text-[#171715]" />;
+        default: return <Briefcase size={28} className="text-[#171715]" />;
     }
 };
 
@@ -49,16 +46,16 @@ const Services = () => {
 
     // Training Programs list - Placement Guide has been moved to /guides!
     const trainingPrograms = [
-        { id: 'workshops', icon: <Presentation size={22} className="text-[#3B1021]" />, text: 'Workshops', desc: 'Participate in hands-on practical masterclasses led by industry mentors.' },
-        { id: 'webservices', icon: <Globe size={22} className="text-[#3B1021]" />, text: 'Web Services & Portfolio', desc: 'Accelerate your digital footprint with custom portfolio development and hosting services.' },
-        { id: 'webinars', icon: <Video size={22} className="text-[#3B1021]" />, text: 'Webinars', desc: 'Join online sessions covering trending tech subjects, career roadmaps, and tool integrations.' },
-        { id: 'hackathons', icon: <Code size={22} className="text-[#3B1021]" />, text: 'Hackathons', desc: 'Collaborate in real-time building coding prototypes solving physical user problems.' },
-        { id: 'meetups', icon: <Users size={22} className="text-[#3B1021]" />, text: 'Meetups', desc: 'Connect with developers and electronics innovators in local community gatherings.' },
-        { id: 'projects', icon: <FolderGit2 size={22} className="text-[#3B1021]" />, text: 'Real-Time Projects', desc: 'Elevate your portfolio with real production-grade corporate hardware and software solutions.' },
-        { id: 'internships', icon: <Briefcase size={22} className="text-[#3B1021]" />, text: 'Internship Assist', desc: 'Gain access to premium verified internship openings and application coaching.' },
-        { id: 'roadmaps', icon: <Compass size={22} className="text-[#3B1021]" />, text: 'Industry Roadmaps', desc: 'Follow structured curriculum paths mapped to top technical positions.' },
-        { id: 'certifications', icon: <Award size={22} className="text-[#3B1021]" />, text: 'Certifications', desc: 'Earn verified credentials proving your expertise across emerging sectors.' },
-        { id: 'job-architect', icon: <Target size={22} className="text-[#3B1021]" />, text: 'Job Architect', desc: 'Get expert guidance to mold your career architecture and land top technical roles.' }
+        { id: 'workshops', icon: <Presentation size={22} className="text-[#171715]" />, text: 'Workshops', desc: 'Participate in hands-on practical masterclasses led by industry mentors.' },
+        { id: 'webservices', icon: <Globe size={22} className="text-[#171715]" />, text: 'Web Services & Portfolio', desc: 'Accelerate your digital footprint with custom portfolio development and hosting services.' },
+        { id: 'webinars', icon: <Video size={22} className="text-[#171715]" />, text: 'Webinars', desc: 'Join online sessions covering trending tech subjects, career roadmaps, and tool integrations.' },
+        { id: 'hackathons', icon: <Code size={22} className="text-[#171715]" />, text: 'Hackathons', desc: 'Collaborate in real-time building coding prototypes solving physical user problems.' },
+        { id: 'meetups', icon: <Users size={22} className="text-[#171715]" />, text: 'Meetups', desc: 'Connect with developers and electronics innovators in local community gatherings.' },
+        { id: 'projects', icon: <FolderGit2 size={22} className="text-[#171715]" />, text: 'Real-Time Projects', desc: 'Elevate your portfolio with real production-grade corporate hardware and software solutions.' },
+        { id: 'internships', icon: <Briefcase size={22} className="text-[#171715]" />, text: 'Internship Assist', desc: 'Gain access to premium verified internship openings and application coaching.' },
+        { id: 'roadmaps', icon: <Compass size={22} className="text-[#171715]" />, text: 'Industry Roadmaps', desc: 'Follow structured curriculum paths mapped to top technical positions.' },
+        { id: 'certifications', icon: <Award size={22} className="text-[#171715]" />, text: 'Certifications', desc: 'Earn verified credentials proving your expertise across emerging sectors.' },
+        { id: 'job-architect', icon: <Target size={22} className="text-[#171715]" />, text: 'Job Architect', desc: 'Get expert guidance to mold your career architecture and land top technical roles.' }
     ];
 
     if (error) {
@@ -99,8 +96,8 @@ const Services = () => {
                             {[1, 2, 3].map(i => (
                                 <div key={i} className="glass-panel" style={{ height: '180px', padding: '30px', position: 'relative', overflow: 'hidden' }}>
                                     <div className="skeleton-pulse" style={{ height: '30px', width: '60%', backgroundColor: 'rgba(139, 92, 246, 0.1)', borderRadius: '4px', marginBottom: '15px' }}></div>
-                                    <div className="skeleton-pulse" style={{ height: '15px', width: '90%', backgroundColor: 'rgba(201, 182, 192, 0.2)', borderRadius: '4px', marginBottom: '10px' }}></div>
-                                    <div className="skeleton-pulse" style={{ height: '15px', width: '80%', backgroundColor: 'rgba(201, 182, 192, 0.2)', borderRadius: '4px' }}></div>
+                                    <div className="skeleton-pulse" style={{ height: '15px', width: '90%', backgroundColor: 'rgba(200, 242, 102, 0.2)', borderRadius: '4px', marginBottom: '10px' }}></div>
+                                    <div className="skeleton-pulse" style={{ height: '15px', width: '80%', backgroundColor: 'rgba(200, 242, 102, 0.2)', borderRadius: '4px' }}></div>
                                 </div>
                             ))}
                         </div>
@@ -114,7 +111,7 @@ const Services = () => {
                                     style={{ 
                                         borderRadius: '16px', 
                                         cursor: 'pointer',
-                                        border: '1px solid rgba(201, 182, 192, 0.35)',
+                                        border: '1px solid rgba(200, 242, 102, 0.35)',
                                         boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.05)',
                                         background: 'var(--bg-panel)',
                                         backdropFilter: 'blur(16px)',
@@ -200,7 +197,7 @@ const Services = () => {
                         <div key={item.id} className="neon-card" onClick={() => item.id === 'job-architect' ? navigate('/services/job-architect') : navigate(`/services/programs/${item.id}`)} style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '210px', height: '100%' }}>
                             <div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px', minHeight: '50px', marginBottom: '10px' }}>
-                                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(59, 16, 33, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                    <div style={{ width: '38px', height: '38px', borderRadius: '10px', background: 'rgba(23, 23, 21, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         {item.icon}
                                     </div>
                                     <div className="neon-text" style={{ fontSize: '1rem', fontWeight: 700 }}>{item.text}</div>
@@ -239,7 +236,7 @@ const Services = () => {
                             style={{ 
                                 background: 'var(--bg-panel)', 
                                 borderRadius: '16px', 
-                                border: '1px solid rgba(201, 182, 192, 0.35)', 
+                                border: '1px solid rgba(200, 242, 102, 0.35)', 
                                 padding: '30px',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -269,17 +266,17 @@ const Services = () => {
                     borderRadius: '24px',
                     background: '#FFFFFF',
                     border: '1px solid rgba(200, 184, 173, 0.45)',
-                    boxShadow: '0 4px 20px rgba(59, 16, 33, 0.04)',
+                    boxShadow: '0 4px 20px rgba(23, 23, 21, 0.04)',
                     textAlign: 'center',
                     maxWidth: '820px',
                     marginLeft: 'auto',
                     marginRight: 'auto'
                 }}>
-                    <h3 style={{ fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: '1.4rem', color: '#1A0E14', marginBottom: '8px' }}>
+                    <h3 style={{ fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: '1.4rem', color: '#171715', marginBottom: '8px' }}>
                         Ready to Explore Production-Grade Engineering Projects?
                     </h3>
-                    <p style={{ color: '#6B5B53', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 24px', lineHeight: 1.6 }}>
-                        Discover live software, hardware, and embedded solutions built by Techroxx engineering cohorts and research fellows.
+                    <p style={{ color: '#66645e', fontSize: '0.92rem', maxWidth: '580px', margin: '0 auto 24px', lineHeight: 1.6 }}>
+                        Discover live software, hardware, and embedded solutions built by Tech Roxx engineering cohorts and research fellows.
                     </p>
                     <button className="btn btn-primary inline-flex items-center gap-2" onClick={() => navigate('/services/programs/projects')}>
                         <FolderGit2 size={16} /> View Featured Projects <ArrowRight size={14} />

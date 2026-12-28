@@ -39,7 +39,7 @@ const Contact = () => {
                         <span className="page-header-badge">
                             <Sparkles size={14} className="inline mr-1" /> Direct Channels
                         </span>
-                        <h1 className="page-header-title">Connect with Techroxx</h1>
+                        <h1 className="page-header-title">Connect with Tech Roxx</h1>
                         <p className="page-header-desc">
                             Have questions about our practical tracks, workshops, or corporate partnerships? Send an inquiry or reach our team directly.
                         </p>
@@ -57,7 +57,7 @@ const Contact = () => {
                             
                             {/* Primary Direct Box */}
                             <div className="bg-[var(--surface-primary)] border border-[var(--border)] rounded-2xl p-7 shadow-sm">
-                                <span className="text-xs font-bold uppercase tracking-wider text-[#3B1021] block mb-2">Direct Hotline</span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-[#171715] block mb-2">Direct Hotline</span>
                                 <h2 className="text-2xl font-black text-[var(--text-main)] font-heading mb-4">Speak with an Advisor</h2>
                                 <p className="text-[var(--text-muted)] text-sm mb-6 leading-relaxed">
                                     Our admissions and technical counseling desk is active Monday through Saturday, 9:00 AM – 7:00 PM IST.
@@ -66,14 +66,14 @@ const Contact = () => {
                                 <div className="space-y-4">
                                     <a
                                         href="tel:+917659906008"
-                                        className="flex items-center gap-3 p-3.5 rounded-xl border border-[var(--border)] hover:border-[#3B1021] bg-[var(--surface-secondary)] hover:bg-[#3B1021]/5 transition-all text-decoration-none group"
+                                        className="flex items-center gap-3 p-3.5 rounded-xl border border-[var(--border)] hover:border-[#171715] bg-[var(--surface-secondary)] hover:bg-[#171715]/5 transition-all text-decoration-none group"
                                     >
-                                        <div className="w-10 h-10 rounded-lg bg-[#3B1021]/10 text-[#3B1021] flex items-center justify-center shrink-0">
+                                        <div className="w-10 h-10 rounded-lg bg-[#171715]/10 text-[#171715] flex items-center justify-center shrink-0">
                                             <Phone size={18} />
                                         </div>
                                         <div>
                                             <div className="text-xs text-[var(--text-muted)] font-medium">Telephone Direct</div>
-                                            <div className="text-base font-bold text-[var(--text-main)] group-hover:text-[#3B1021] transition-colors">+91 7659906008</div>
+                                            <div className="text-base font-bold text-[var(--text-main)] group-hover:text-[#171715] transition-colors">+91 7659906008</div>
                                         </div>
                                     </a>
 
@@ -88,12 +88,12 @@ const Contact = () => {
                                         </div>
                                         <div>
                                             <div className="text-xs text-[var(--text-muted)] font-medium">WhatsApp Community</div>
-                                            <div className="text-base font-bold text-[var(--text-main)] group-hover:text-[#10B981] transition-colors">Join Techroxx Official Channel</div>
+                                            <div className="text-base font-bold text-[var(--text-main)] group-hover:text-[#10B981] transition-colors">Join Tech Roxx Official Channel</div>
                                         </div>
                                     </a>
 
                                     <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]">
-                                        <div className="w-10 h-10 rounded-lg bg-[#3B1021]/10 text-[#3B1021] flex items-center justify-center shrink-0">
+                                        <div className="w-10 h-10 rounded-lg bg-[#171715]/10 text-[#171715] flex items-center justify-center shrink-0">
                                             <Mail size={18} />
                                         </div>
                                         <div>
@@ -103,12 +103,12 @@ const Contact = () => {
                                     </div>
 
                                     <div className="flex items-center gap-3 p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)]">
-                                        <div className="w-10 h-10 rounded-lg bg-[#3B1021]/10 text-[#3B1021] flex items-center justify-center shrink-0">
+                                        <div className="w-10 h-10 rounded-lg bg-[#171715]/10 text-[#171715] flex items-center justify-center shrink-0">
                                             <MapPin size={18} />
                                         </div>
                                         <div>
                                             <div className="text-xs text-[var(--text-muted)] font-medium">Headquarters</div>
-                                            <div className="text-sm font-bold text-[var(--text-main)]">Techroxx Innovation Labs, Hyderabad, India</div>
+                                            <div className="text-sm font-bold text-[var(--text-main)]">Tech Roxx Innovation Labs, Hyderabad, India</div>
                                         </div>
                                     </div>
                                 </div>
@@ -155,7 +155,7 @@ const Contact = () => {
                             <div className="bg-[var(--surface-primary)] border border-[var(--border)] rounded-2xl p-8 sm:p-10 shadow-sm relative overflow-hidden">
                                 
                                 <div className="mb-8">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-[#3B1021] block mb-2">Fast-Response Form</span>
+                                    <span className="text-xs font-bold uppercase tracking-wider text-[#171715] block mb-2">Fast-Response Form</span>
                                     <h2 className="text-3xl font-black text-[var(--text-main)] font-heading mb-2">Send an Inquiry</h2>
                                     <p className="text-[var(--text-muted)] text-sm">
                                         Fill in your details below and an academic advisor will get back to you with the complete syllabus and schedule within 24 hours.
@@ -183,7 +183,7 @@ const Contact = () => {
                                                 onChange={handleChange}
                                                 required
                                                 placeholder="e.g. Rahul Sharma"
-                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#3B1021] focus:ring-1 focus:ring-[#3B1021] transition-all"
+                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#171715] focus:ring-1 focus:ring-[#171715] transition-all"
                                             />
                                         </div>
 
@@ -198,7 +198,7 @@ const Contact = () => {
                                                 onChange={handleChange}
                                                 required
                                                 placeholder="e.g. rahul@example.com"
-                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#3B1021] focus:ring-1 focus:ring-[#3B1021] transition-all"
+                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#171715] focus:ring-1 focus:ring-[#171715] transition-all"
                                             />
                                         </div>
 
@@ -210,7 +210,7 @@ const Contact = () => {
                                                 name="track"
                                                 value={formData.track}
                                                 onChange={handleChange}
-                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#3B1021] focus:ring-1 focus:ring-[#3B1021] transition-all"
+                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#171715] focus:ring-1 focus:ring-[#171715] transition-all"
                                             >
                                                 <option>Computing &amp; Systems (CSE / MCA)</option>
                                                 <option>Electra Engineering (IoT &amp; Embedded ESP32)</option>
@@ -233,14 +233,14 @@ const Contact = () => {
                                                 required
                                                 rows="4"
                                                 placeholder="Tell us what you'd like to achieve or any specific questions you have..."
-                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#3B1021] focus:ring-1 focus:ring-[#3B1021] transition-all"
+                                                className="w-full px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] text-[var(--text-main)] text-sm focus:outline-none focus:border-[#171715] focus:ring-1 focus:ring-[#171715] transition-all"
                                             ></textarea>
                                         </div>
 
                                         <button
                                             type="submit"
                                             disabled={submitting}
-                                            className="w-full py-3.5 px-6 rounded-xl bg-[#3B1021] hover:bg-[#521830] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                                            className="w-full py-3.5 px-6 rounded-xl bg-[#171715] hover:bg-[#ff4b23] text-white font-bold text-sm transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                                         >
                                             {submitting ? (
                                                 <>Sending...</>

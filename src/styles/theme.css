@@ -1,25 +1,25 @@
 /* --- GLOBAL DESIGN TOKENS --- */
 :root {
-    /* Typography - Apple HIG System Hierarchy */
-    --font-head: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Montserrat", sans-serif;
-    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", "Montserrat", sans-serif;
+    /* Shared Tech Roxx display and body typography */
+    --font-head: "Manrope", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
-    /* Primary Palette (Burgundy & Muted Rose Grey) */
-    --burgundy-primary: #3B1021;
-    --burgundy-hover: #521830;
-    --burgundy-deep: #270915;
-    --burgundy-rgb: 59, 16, 33;
+    /* Tech Roxx palette inspired by the new warm editorial system */
+    --burgundy-primary: #171715;
+    --burgundy-hover: #ff4b23;
+    --burgundy-deep: #111110;
+    --burgundy-rgb: 23, 23, 21;
 
-    --rose-grey: #C9B6C0;
-    --rose-grey-light: #F4EFF2;
-    --rose-grey-border: rgba(201, 182, 192, 0.45);
-    --rose-grey-rgb: 201, 182, 192;
+    --rose-grey: #c8f266;
+    --rose-grey-light: #efeee9;
+    --rose-grey-border: rgba(23, 23, 21, 0.16);
+    --rose-grey-rgb: 200, 242, 102;
 
     /* Legacy Orange Aliases Mapped to Burgundy/Rose */
-    --orange-400: #C9B6C0;
-    --orange-500: #521830;
-    --orange-600: #3B1021;
-    --orange-700: #270915;
+    --orange-400: #c8f266;
+    --orange-500: #ff4b23;
+    --orange-600: #171715;
+    --orange-700: #111110;
 
     /* Secondary (Purple) */
     --purple-400: #A878F5;
@@ -38,28 +38,28 @@
     --error: #EF4444;
 
     /* Base Aliases (Clean Apple Light Theme) */
-    --bg-primary: #FBFBFD;
-    --bg-secondary: #FFFFFF;
-    --surface-primary: #FFFFFF;
-    --surface-secondary: #F8F8FA;
-    --border: rgba(200, 184, 173, 0.45);
+    --bg-primary: #efeee9;
+    --bg-secondary: #e4e2db;
+    --surface-primary: #f8f7f2;
+    --surface-secondary: #e9e7e0;
+    --border: rgba(23, 23, 21, 0.16);
     
-    --text-main: #1A0E14;
-    --text-muted: #6B5B53;
+    --text-main: #171715;
+    --text-muted: #66645e;
 
     /* Primary Brand Aliases (Burgundy & Rose Grey) */
-    --primary-brand: #3B1021;
-    --primary-brand-hover: #521830;
-    --primary-brand-rgb: 59, 16, 33;
+    --primary-brand: #171715;
+    --primary-brand-hover: #ff4b23;
+    --primary-brand-rgb: 23, 23, 21;
     --primary-brand-contrast: #ffffff;
     
-    --accent-rose: #C9B6C0;
-    --accent-rose-rgb: 201, 182, 192;
-    --accent-rose-border: rgba(201, 182, 192, 0.45);
+    --accent-rose: #c8f266;
+    --accent-rose-rgb: 200, 242, 102;
+    --accent-rose-border: rgba(23, 23, 21, 0.16);
     
-    --secondary-blue: #3B1021;
-    --secondary-blue-hover: #521830;
-    --secondary-blue-rgb: 59, 16, 33;
+    --secondary-blue: #ff4b23;
+    --secondary-blue-hover: #e63e1d;
+    --secondary-blue-rgb: 255, 75, 35;
 
     /* Layout Tokens */
     --radius-card: 16px;
@@ -67,7 +67,7 @@
     --radius-badge: 6px;
     
     --shadow-card: 0 8px 32px 0 rgba(28, 25, 23, 0.05);
-    --shadow-card-hover: 0 12px 40px 0 rgba(59, 16, 33, 0.14);
+    --shadow-card-hover: 0 12px 40px 0 rgba(23, 23, 21, 0.14);
     
     --glass-border: 1px solid var(--border);
     --glass-bg: var(--surface-primary);
@@ -78,9 +78,9 @@
 
 /* --- ACCESSIBILITY FOCUS RING --- */
 *:focus-visible {
-    outline: 2px solid var(--primary-brand);
+    outline: 2px solid #ff4b23;
     outline-offset: 3px;
-    box-shadow: 0 0 8px rgba(201, 182, 192, 0.6);
+    box-shadow: 0 0 8px rgba(255, 75, 35, 0.3);
 }
 
 /* --- REDUCED MOTION ACCESSIBILITY --- */

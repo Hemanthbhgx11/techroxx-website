@@ -35,8 +35,8 @@ export const getInitials = (name) => {
 
 // Random background color for initials avatar
 export const getAvatarBg = (name) => {
-    if (!name) return '#3B1021';
-    const colors = ['#3B1021', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4'];
+    if (!name) return '#171715';
+    const colors = ['#171715', '#3b82f6', '#10b981', '#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4'];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
         hash = name.charCodeAt(i) + ((hash << 5) - hash);
@@ -730,7 +730,7 @@ export const ParticipantExperiences = ({ performers = [], eventSlug = 'ignite-ai
                 <div className="mb-24">
                     <div className="text-center mb-12">
                         <span className="text-[var(--primary-brand)] font-bold tracking-widest uppercase text-sm mb-4 block">Community Moments</span>
-                        <h2 className="text-3xl md:text-4xl font-black text-[var(--text-main)] font-heading">Techroxx in Action</h2>
+                        <h2 className="text-3xl md:text-4xl font-black text-[var(--text-main)] font-heading">Tech Roxx in Action</h2>
                     </div>
                     
                     <div className="flex overflow-x-auto gap-4 pb-6 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>

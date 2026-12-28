@@ -77,20 +77,20 @@ export const HomeHero = () => {
             onKeyDown={handleKeyDown}
             style={{
                 background: 'radial-gradient(ellipse 90% 80% at 20% 30%, #2A0917 0%, #14040C 45%, #080205 100%)',
-                borderBottom: '1px solid rgba(201, 182, 192, 0.25)',
+                borderBottom: '1px solid rgba(200, 242, 102, 0.25)',
             }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
         >
             {/* Ambient Background Glows */}
-            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#521830]/35 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-[#C9B6C0]/12 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-1/4 -left-20 w-96 h-96 bg-[#ff4b23]/35 rounded-full blur-[120px] pointer-events-none" />
+            <div className="absolute top-1/3 -right-20 w-[550px] h-[550px] bg-[#c8f266]/12 rounded-full blur-[140px] pointer-events-none" />
             
             {/* Fine Geometric Dot Matrix Pattern */}
             <div
                 className="absolute inset-0 pointer-events-none opacity-20"
                 style={{
-                    backgroundImage: 'radial-gradient(rgba(201, 182, 192, 0.3) 1px, transparent 1px)',
+                    backgroundImage: 'radial-gradient(rgba(200, 242, 102, 0.3) 1px, transparent 1px)',
                     backgroundSize: '32px 32px',
                     maskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)',
                     WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%)'
@@ -106,16 +106,16 @@ export const HomeHero = () => {
                         
                         {/* Eyebrow Badge */}
                         <div className="mb-5 sm:mb-6">
-                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-[#C9B6C0] border border-[#C9B6C0]/40 bg-[#3B1021]/70 shadow-[0_4px_16px_rgba(59,16,33,0.35)] backdrop-blur-xs">
-                                <span className="w-2 h-2 rounded-full bg-[#C9B6C0] animate-pulse" />
+                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-[#c8f266] border border-[#c8f266]/40 bg-[#171715]/70 shadow-[0_4px_16px_rgba(23,23,21,0.35)] backdrop-blur-xs">
+                                <span className="w-2 h-2 rounded-full bg-[#c8f266] animate-pulse" />
                                 Practical Engineering &amp; Technology
                             </span>
                         </div>
 
                         {/* Main Hero Heading */}
                         <h1 className="text-4xl sm:text-5xl lg:text-[3.1rem] xl:text-[3.5rem] font-black text-white leading-[1.12] tracking-tight mb-6 font-heading">
-                            Bridging <span className="text-[#C9B6C0]">Technology</span>,<br className="hidden sm:inline" />
-                            <span className="text-[#C9B6C0]">Talent</span> &amp; Industry
+                            Bridging <span className="text-[#c8f266]">Technology</span>,<br className="hidden sm:inline" />
+                            <span className="text-[#c8f266]">Talent</span> &amp; Industry
                         </h1>
 
                         {/* Description */}
@@ -128,15 +128,15 @@ export const HomeHero = () => {
                             <button
                                 type="button"
                                 onClick={() => navigate('/services')}
-                                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#3B1021] text-white font-bold text-base hover:bg-[#521830] transition-all duration-300 border border-[#C9B6C0]/50 shadow-[0_8px_24px_rgba(59,16,33,0.55)] hover:shadow-[0_10px_32px_rgba(201,182,192,0.3)] hover:-translate-y-0.5 cursor-pointer group"
+                                className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#171715] text-white font-bold text-base hover:bg-[#ff4b23] transition-all duration-300 border border-[#c8f266]/50 shadow-[0_8px_24px_rgba(23,23,21,0.55)] hover:shadow-[0_10px_32px_rgba(200,242,102,0.3)] hover:-translate-y-0.5 cursor-pointer group"
                             >
                                 <span>Explore Programs</span>
-                                <ArrowRight className="w-5 h-5 text-[#C9B6C0] transition-transform duration-300 group-hover:translate-x-1" />
+                                <ArrowRight className="w-5 h-5 text-[#c8f266] transition-transform duration-300 group-hover:translate-x-1" />
                             </button>
                             <button
                                 type="button"
                                 onClick={() => navigate('/about')}
-                                className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/5 text-white/90 font-bold text-base hover:text-white hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-[#C9B6C0] cursor-pointer"
+                                className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/5 text-white/90 font-bold text-base hover:text-white hover:bg-white/10 transition-all duration-200 border border-white/20 hover:border-[#c8f266] cursor-pointer"
                             >
                                 Learn More
                             </button>
@@ -148,10 +148,10 @@ export const HomeHero = () => {
                         <div className="relative w-full max-w-2xl lg:max-w-none">
                             
                             {/* Decorative ambient backlight behind card */}
-                            <div className="absolute -inset-1 bg-gradient-to-r from-[#3B1021] to-[#C9B6C0]/35 rounded-3xl blur-2xl opacity-45 transition duration-500 pointer-events-none" />
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[#171715] to-[#c8f266]/35 rounded-3xl blur-2xl opacity-45 transition duration-500 pointer-events-none" />
 
                             {/* Outer Showcase Frame */}
-                            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#C9B6C0]/35 bg-[#17050E] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]">
+                            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#c8f266]/35 bg-[#17050E] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]">
                                 
                                 {/* Enlarged Carousel Slider Screen */}
                                 <div className="relative h-[360px] sm:h-[460px] lg:h-[500px] xl:h-[540px] w-full overflow-hidden bg-black/80">
@@ -200,7 +200,7 @@ export const HomeHero = () => {
                                         type="button"
                                         onClick={handlePrev}
                                         aria-label="Previous slide"
-                                        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#3B1021] text-white border border-white/30 hover:border-[#C9B6C0] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
+                                        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#171715] text-white border border-white/30 hover:border-[#c8f266] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
                                     >
                                         <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:-translate-x-0.5" />
                                     </button>
@@ -210,7 +210,7 @@ export const HomeHero = () => {
                                         type="button"
                                         onClick={handleNext}
                                         aria-label="Next slide"
-                                        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#3B1021] text-white border border-white/30 hover:border-[#C9B6C0] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
+                                        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center bg-black/70 hover:bg-[#171715] text-white border border-white/30 hover:border-[#c8f266] backdrop-blur-md transition-all duration-200 cursor-pointer shadow-2xl hover:scale-105 active:scale-95 group"
                                     >
                                         <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 transition-transform duration-200 group-hover:translate-x-0.5" />
                                     </button>
@@ -227,7 +227,7 @@ export const HomeHero = () => {
                                                     aria-label={`Switch to slide ${dotIdx + 1}`}
                                                     className={`transition-all duration-300 rounded-full cursor-pointer ${
                                                         isActive
-                                                            ? 'w-8 h-2.5 bg-[#C9B6C0] shadow-[0_0_10px_#C9B6C0]'
+                                                            ? 'w-8 h-2.5 bg-[#c8f266] shadow-[0_0_10px_#c8f266]'
                                                             : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/80'
                                                     }`}
                                                 />
@@ -237,14 +237,14 @@ export const HomeHero = () => {
                                 </div>
 
                                 {/* Card Footer Bar with Slide Context */}
-                                <div className="px-6 py-4 bg-[#19050F] border-t border-[#C9B6C0]/25 flex items-center justify-between">
+                                <div className="px-6 py-4 bg-[#19050F] border-t border-[#c8f266]/25 flex items-center justify-between">
                                     <div className="flex items-center gap-2.5 min-w-0 pr-3">
-                                        <Sparkles className="w-4 h-4 text-[#C9B6C0] shrink-0" />
+                                        <Sparkles className="w-4 h-4 text-[#c8f266] shrink-0" />
                                         <span className="text-xs sm:text-sm font-semibold text-white/95 truncate">
                                             {ORIGINAL_SLIDES[currentSlide]?.title}
                                         </span>
                                     </div>
-                                    <span className="text-xs font-mono text-[#C9B6C0] font-bold shrink-0 bg-[#3B1021]/70 px-3 py-1 rounded-md border border-[#C9B6C0]/25">
+                                    <span className="text-xs font-mono text-[#c8f266] font-bold shrink-0 bg-[#171715]/70 px-3 py-1 rounded-md border border-[#c8f266]/25">
                                         0{currentSlide + 1} / 0{ORIGINAL_SLIDES.length}
                                     </span>
                                 </div>

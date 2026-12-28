@@ -15,7 +15,7 @@ export const ScrollProgress: React.FC = () => {
       style={{
         scaleX,
         originX: 0,
-        background: 'linear-gradient(90deg, #3B1021, #C9B6C0)',
+        background: 'linear-gradient(90deg, #171715, #c8f266)',
       }}
       className="fixed left-0 right-0 top-0 z-[9999] h-[2px] pointer-events-none"
     />

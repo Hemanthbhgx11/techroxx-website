@@ -37,7 +37,7 @@ export const PlateDivider: React.FC<PlateDividerProps> = ({
               },
             },
           }}
-          className="h-2.5 w-2.5 rounded-[2px] border border-[#C9B6C0]/50 bg-[#3B1021]"
+          className="h-2.5 w-2.5 rounded-[2px] border border-[#c8f266]/50 bg-[#171715]"
         />
       ))}
     </motion.div>

@@ -45,7 +45,7 @@ const instagramHighlights = [
         title: "Cohort Success & Placements",
         imageUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600",
         link: "https://www.instagram.com/tech_roxx.ig",
-        desc: "Hear directly from our cohort interns about their skill journeys and interview preparation at Techroxx."
+        desc: "Hear directly from our cohort interns about their skill journeys and interview preparation at Tech Roxx."
     }
 ];
 
@@ -208,7 +208,7 @@ const Gallery = () => {
                                                 height: '38px', 
                                                 borderRadius: '6px', 
                                                 overflow: 'hidden', 
-                                                border: idx === activeImageIndex ? '2px solid var(--primary-brand)' : '1px solid rgba(201, 182, 192, 0.4)', 
+                                                border: idx === activeImageIndex ? '2px solid var(--primary-brand)' : '1px solid rgba(200, 242, 102, 0.4)', 
                                                 opacity: idx === activeImageIndex ? 1 : 0.4, 
                                                 cursor: 'pointer',
                                                 transition: 'all 0.3s',
@@ -276,8 +276,8 @@ const Gallery = () => {
                                     cursor: 'pointer',
                                     background: activeFilter === cat ? 'linear-gradient(135deg, var(--primary-brand), var(--primary-brand-hover))' : 'var(--bg-panel)',
                                     color: activeFilter === cat ? 'white' : 'var(--text-muted)',
-                                    border: activeFilter === cat ? '1px solid var(--accent-rose)' : '1px solid rgba(201, 182, 192, 0.4)',
-                                    boxShadow: activeFilter === cat ? '0 4px 15px rgba(59, 16, 33, 0.35)' : 'none'
+                                    border: activeFilter === cat ? '1px solid var(--accent-rose)' : '1px solid rgba(200, 242, 102, 0.4)',
+                                    boxShadow: activeFilter === cat ? '0 4px 15px rgba(23, 23, 21, 0.35)' : 'none'
                                 }}
                             >
                                 {getCategoryLabel(cat)}
@@ -293,7 +293,7 @@ const Gallery = () => {
                             ))}
                         </div>
                     ) : filteredGroups.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '50px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(201, 182, 192, 0.3)' }}>
+                        <div className="glass-panel" style={{ padding: '50px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(200, 242, 102, 0.3)' }}>
                             <i className="fas fa-images" style={{ fontSize: '2.5rem', color: 'var(--text-muted)', marginBottom: '15px' }}></i>
                             <h4 style={{ color: 'var(--text-main)', fontWeight: 700 }}>No gallery assets found</h4>
                             <p style={{ color: 'var(--text-muted)', maxWidth: '400px', margin: '8px auto 0' }}>We are currently updating our database catalog. Check back soon for beautiful tech showcases!</p>

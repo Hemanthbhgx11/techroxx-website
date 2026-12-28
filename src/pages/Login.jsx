@@ -49,7 +49,7 @@ const Login = () => {
   const handleQuickDemo = (type) => {
     if (type === 'admin') {
       setEmail('admin@techroxx.com');
-      setPassword('Admin@TechRoxx2026!');
+      setPassword('Admin@Tech Roxx2026!');
     } else {
       setEmail('student@techroxx.com');
       setPassword('Student@Tech2026!');
@@ -65,7 +65,7 @@ const Login = () => {
         {/* Header with Logo */}
         <div className="apple-auth-header">
           <Link to="/" className="apple-logo-badge">
-            <img src={logo} alt="Techroxx" className="apple-logo-img" />
+            <img src={logo} alt="Tech Roxx" className="apple-logo-img" />
             <span className="apple-logo-title">TECH ROXX</span>
           </Link>
 
@@ -76,7 +76,7 @@ const Login = () => {
 
           <h1 className="apple-auth-heading">Sign In</h1>
           <p className="apple-auth-subheading">
-            Access your courses, dashboard, and the Techroxx community.
+            Access your courses, dashboard, and the Tech Roxx community.
           </p>
         </div>
 
@@ -177,7 +177,7 @@ const Login = () => {
         </div>
 
         <div className="apple-auth-prompt">
-          <span>New to Techroxx?</span>
+          <span>New to Tech Roxx?</span>
           <Link to="/signup" className="apple-link-action">
             Create an account
           </Link>

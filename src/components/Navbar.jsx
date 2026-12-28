@@ -46,7 +46,7 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`site-navbar nav-light ${isScrolled ? 'scrolled' : ''} ${isHomePage && !isScrolled ? 'home-transparent' : ''}`}
+            className={`site-navbar nav-light rx-kringle-nav ${isScrolled ? 'scrolled' : ''} ${isHomePage && !isScrolled ? 'home-transparent' : ''}`}
         >
             <div className="nav-container">
                 <Link
@@ -70,7 +70,7 @@ const Navbar = () => {
                         className="logo-text"
                         style={{
                             textTransform: 'none',
-                            color: isHomePage || isScrolled ? '#3B1021' : '#FFFFFF',
+                            color: isHomePage || isScrolled ? '#171715' : '#FFFFFF',
                         }}
                     >
                         Tech Roxx
@@ -80,6 +80,12 @@ const Navbar = () => {
                     <i className={isMenuOpen ? "fas fa-times" : "fas fa-bars"}></i>
                 </div>
                 <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+                    {isHomePage ? <>
+                    <li><a href="#rx-pathways" onClick={() => setIsMenuOpen(false)}>Explore</a></li>
+                    <li><a href="#rx-programs" onClick={() => setIsMenuOpen(false)}>Programs</a></li>
+                    <li><Link to="/about" onClick={() => setIsMenuOpen(false)}>About</Link></li>
+                    <li><Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
+                    </> : <>
                     <li className={location.pathname === '/' ? 'active' : ''}>
                         <Link to="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
                     </li>
@@ -101,6 +107,7 @@ const Navbar = () => {
                     <li className={location.pathname === '/contact' ? 'active' : ''}>
                         <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link>
                     </li>
+                    </>}
 
                     {/* Apple UI Light Auth Actions */}
                     {isAuthenticated ? (
@@ -155,18 +162,18 @@ const Navbar = () => {
                 }
 
                 nav.site-navbar.home-transparent .nav-links > li:not(.apple-nav-auth-group):not(.apple-nav-auth-logged) {
-                    color: #1A0E14 !important;
+                    color: #171715 !important;
                 }
 
                 nav.site-navbar.home-transparent .nav-links > li:not(.apple-nav-auth-group):not(.apple-nav-auth-logged):hover,
                 nav.site-navbar.home-transparent .nav-links > li.active:not(.apple-nav-auth-group):not(.apple-nav-auth-logged),
                 nav.site-navbar.home-transparent .nav-links > li.active:not(.apple-nav-auth-group):not(.apple-nav-auth-logged) a {
-                    color: #3B1021 !important;
+                    color: #171715 !important;
                     text-shadow: none !important;
                 }
 
                 nav.site-navbar.home-transparent .mobile-toggle {
-                    color: #1A0E14 !important;
+                    color: #171715 !important;
                 }
 
                 @media (max-width: 1024px) {
@@ -177,8 +184,8 @@ const Navbar = () => {
                 }
 
                 nav.site-navbar.home-transparent .apple-nav-login {
-                    color: #1A0E14 !important;
-                    border: 1px solid rgba(59, 16, 33, 0.22);
+                    color: #171715 !important;
+                    border: 1px solid rgba(23, 23, 21, 0.22);
                     background: rgba(255, 255, 255, 0.65);
                 }
 
@@ -197,7 +204,7 @@ const Navbar = () => {
                     text-decoration: none;
                     padding: 8px 14px;
                     border-radius: 10px;
-                    border: 1px solid rgba(201, 182, 192, 0.3);
+                    border: 1px solid rgba(200, 242, 102, 0.3);
                     background: rgba(255, 255, 255, 0.05);
                     transition: all 0.2s ease;
                 }
@@ -205,24 +212,24 @@ const Navbar = () => {
                 .apple-nav-login:hover {
                     color: #FFFFFF !important;
                     background: rgba(255, 255, 255, 0.15);
-                    border-color: rgba(201, 182, 192, 0.6);
+                    border-color: rgba(200, 242, 102, 0.6);
                 }
 
                 nav.site-navbar.scrolled .apple-nav-login {
-                    color: #1A0E14 !important;
+                    color: #171715 !important;
                     border: 1px solid rgba(0, 0, 0, 0.12);
                     background: transparent;
                 }
 
                 nav.site-navbar.scrolled .apple-nav-login:hover {
-                    color: #3B1021 !important;
-                    background: rgba(59, 16, 33, 0.06);
-                    border-color: #3B1021;
+                    color: #171715 !important;
+                    background: rgba(23, 23, 21, 0.06);
+                    border-color: #171715;
                 }
 
                 .apple-nav-signup {
-                    background: #3B1021;
-                    border: 1px solid rgba(201, 182, 192, 0.45);
+                    background: #171715;
+                    border: 1px solid rgba(200, 242, 102, 0.45);
                     color: #ffffff !important;
                     font-weight: 700;
                     font-size: 12px;
@@ -231,15 +238,15 @@ const Navbar = () => {
                     padding: 8px 18px;
                     border-radius: 10px;
                     text-decoration: none;
-                    box-shadow: 0 2px 8px rgba(59, 16, 33, 0.2);
+                    box-shadow: 0 2px 8px rgba(23, 23, 21, 0.2);
                     transition: all 0.2s ease;
                 }
 
                 .apple-nav-signup:hover {
-                    background: #521830;
+                    background: #ff4b23;
                     transform: translateY(-1px);
-                    box-shadow: 0 4px 14px rgba(59, 16, 33, 0.35);
-                    border-color: #C9B6C0;
+                    box-shadow: 0 4px 14px rgba(23, 23, 21, 0.35);
+                    border-color: #c8f266;
                 }
 
                 .apple-nav-auth-logged {
@@ -253,7 +260,7 @@ const Navbar = () => {
                     display: inline-flex;
                     align-items: center;
                     gap: 6px;
-                    background: #3B1021;
+                    background: #171715;
                     color: #ffffff !important;
                     padding: 7px 16px;
                     border-radius: 10px;
@@ -261,12 +268,12 @@ const Navbar = () => {
                     font-weight: 700;
                     letter-spacing: 0.3px;
                     text-decoration: none;
-                    box-shadow: 0 2px 8px rgba(59, 16, 33, 0.2);
+                    box-shadow: 0 2px 8px rgba(23, 23, 21, 0.2);
                     transition: all 0.2s ease;
                 }
 
                 .apple-nav-dash-btn:hover {
-                    background: #521830;
+                    background: #ff4b23;
                     transform: translateY(-1px);
                 }
 

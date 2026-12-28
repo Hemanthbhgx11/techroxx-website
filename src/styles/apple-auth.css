@@ -9,7 +9,7 @@
   position: relative;
   overflow: hidden;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #1A0E14;
+  color: #171715;
 }
 
 .apple-ambient-glow {
@@ -25,7 +25,7 @@
   height: 520px;
   top: -120px;
   left: -80px;
-  background: radial-gradient(circle, rgba(59, 16, 33, 0.1) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(23, 23, 21, 0.1) 0%, transparent 70%);
 }
 
 .apple-glow-2 {
@@ -33,7 +33,7 @@
   height: 480px;
   bottom: -60px;
   right: -80px;
-  background: radial-gradient(circle, rgba(201, 182, 192, 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(200, 242, 102, 0.35) 0%, transparent 70%);
 }
 
 .apple-auth-container {
@@ -44,10 +44,10 @@
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  border: 1px solid rgba(201, 182, 192, 0.45);
+  border: 1px solid rgba(200, 242, 102, 0.45);
   border-radius: 24px;
   padding: 38px 34px;
-  box-shadow: 0 20px 50px rgba(59, 16, 33, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 20px 50px rgba(23, 23, 21, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
 .apple-signup-card {
@@ -71,14 +71,14 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid rgba(59, 16, 33, 0.15);
+  border: 1.5px solid rgba(23, 23, 21, 0.15);
 }
 
 .apple-logo-title {
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 1.5px;
-  color: #3B1021;
+  color: #171715;
 }
 
 .apple-pill-tag {
@@ -86,27 +86,27 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: #F4EFF2;
-  border: 1px solid rgba(201, 182, 192, 0.5);
+  background: #efeee9;
+  border: 1px solid rgba(200, 242, 102, 0.5);
   border-radius: 20px;
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  color: #521830;
+  color: #ff4b23;
   margin-bottom: 12px;
 }
 
 .apple-auth-heading {
   font-size: 26px;
   font-weight: 800;
-  color: #1A0E14;
+  color: #171715;
   margin: 0 0 6px;
   letter-spacing: -0.4px;
 }
 
 .apple-auth-subheading {
   font-size: 13px;
-  color: #6B5B53;
+  color: #66645e;
   line-height: 1.5;
   margin: 0;
 }
@@ -127,7 +127,7 @@
 .apple-demo-label {
   font-size: 11px;
   font-weight: 700;
-  color: #6B5B53;
+  color: #66645e;
   letter-spacing: 0.3px;
 }
 
@@ -152,26 +152,26 @@
 
 .chip-admin {
   background: #FFFFFF;
-  color: #3B1021;
-  border-color: rgba(59, 16, 33, 0.2);
+  color: #171715;
+  border-color: rgba(23, 23, 21, 0.2);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .chip-admin:hover {
-  background: #F4EFF2;
-  border-color: #3B1021;
+  background: #efeee9;
+  border-color: #171715;
 }
 
 .chip-user {
   background: #FFFFFF;
-  color: #6B5B53;
+  color: #66645e;
   border-color: rgba(107, 91, 83, 0.25);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .chip-user:hover {
-  background: #F4EFF2;
-  color: #1A0E14;
+  background: #efeee9;
+  color: #171715;
 }
 
 .apple-error-banner {
@@ -212,13 +212,13 @@
 .apple-label {
   font-size: 12px;
   font-weight: 700;
-  color: #1A0E14;
+  color: #171715;
   letter-spacing: 0.2px;
 }
 
 .apple-forgot-link {
   font-size: 11.5px;
-  color: #3B1021;
+  color: #171715;
   text-decoration: none;
   font-weight: 600;
 }
@@ -236,7 +236,7 @@
 .apple-input-icon {
   position: absolute;
   left: 14px;
-  color: #6B5B53;
+  color: #66645e;
   pointer-events: none;
 }
 
@@ -244,7 +244,7 @@
   width: 100%;
   background: #FFFFFF;
   border: 1px solid rgba(200, 184, 173, 0.6);
-  color: #1A0E14;
+  color: #171715;
   border-radius: 12px;
   padding: 11px 14px 11px 40px;
   font-size: 13.5px;
@@ -259,8 +259,8 @@
 }
 
 .apple-input:focus {
-  border-color: #3B1021;
-  box-shadow: 0 0 0 3px rgba(59, 16, 33, 0.12);
+  border-color: #171715;
+  box-shadow: 0 0 0 3px rgba(23, 23, 21, 0.12);
   outline: none;
 }
 
@@ -269,7 +269,7 @@
   right: 12px;
   background: none;
   border: none;
-  color: #6B5B53;
+  color: #66645e;
   cursor: pointer;
   padding: 4px;
   display: flex;
@@ -286,7 +286,7 @@
 
 .apple-rules-label {
   font-size: 11px;
-  color: #6B5B53;
+  color: #66645e;
   font-weight: 700;
   display: block;
   margin-bottom: 6px;
@@ -303,7 +303,7 @@
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: #6B5B53;
+  color: #66645e;
 }
 
 .apple-rule-item svg {
@@ -322,8 +322,8 @@
 .apple-btn-primary {
   width: 100%;
   margin-top: 6px;
-  background: #3B1021;
-  border: 1px solid #270915;
+  background: #171715;
+  border: 1px solid #111110;
   color: #ffffff;
   padding: 12px 20px;
   border-radius: 12px;
@@ -336,14 +336,14 @@
   justify-content: center;
   gap: 8px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(59, 16, 33, 0.25);
+  box-shadow: 0 4px 14px rgba(23, 23, 21, 0.25);
   box-sizing: border-box;
 }
 
 .apple-btn-primary:hover {
-  background: #521830;
+  background: #ff4b23;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(59, 16, 33, 0.35);
+  box-shadow: 0 6px 18px rgba(23, 23, 21, 0.35);
 }
 
 .apple-spinner {
@@ -362,7 +362,7 @@
   gap: 6px;
   margin-top: 20px;
   font-size: 11px;
-  color: #6B5B53;
+  color: #66645e;
 }
 
 .apple-shield-icon {
@@ -373,11 +373,11 @@
   text-align: center;
   margin-top: 16px;
   font-size: 12.5px;
-  color: #6B5B53;
+  color: #66645e;
 }
 
 .apple-link-action {
-  color: #3B1021;
+  color: #171715;
   font-weight: 700;
   text-decoration: none;
   margin-left: 5px;

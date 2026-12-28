@@ -24,15 +24,15 @@
 .btn-primary {
     background: var(--primary-brand);
     color: var(--primary-brand-contrast) !important;
-    border: 1px solid rgba(201, 182, 192, 0.4);
-    box-shadow: 0 4px 15px rgba(59, 16, 33, 0.25);
+    border: 1px solid rgba(200, 242, 102, 0.4);
+    box-shadow: 0 4px 15px rgba(23, 23, 21, 0.25);
 }
 
 .btn-primary:hover {
     transform: translateY(-3px);
     background: var(--primary-brand-hover);
     border-color: var(--accent-rose);
-    box-shadow: 0 8px 24px rgba(59, 16, 33, 0.4);
+    box-shadow: 0 8px 24px rgba(23, 23, 21, 0.4);
 }
 
 .btn-primary:active {
@@ -43,14 +43,14 @@
 .btn-secondary {
     background: transparent;
     color: var(--primary-brand);
-    border: 1.5px solid var(--accent-rose, #C9B6C0);
+    border: 1.5px solid var(--accent-rose, #c8f266);
 }
 
 .btn-secondary:hover {
     background: var(--primary-brand);
     color: var(--primary-brand-contrast) !important;
     border-color: var(--primary-brand);
-    box-shadow: 0 6px 20px rgba(59, 16, 33, 0.25);
+    box-shadow: 0 6px 20px rgba(23, 23, 21, 0.25);
     transform: translateY(-3px);
 }
 

@@ -88,7 +88,7 @@ const DepartmentDetails = () => {
         return (
             <section className="section-padding animate-enter" style={{ background: 'var(--bg-dark)' }}>
                 <div className="container" style={{ maxWidth: '900px' }}>
-                    <div className="skeleton-pulse" style={{ height: '50px', width: '30%', backgroundColor: 'rgba(59, 16, 33, 0.1)', borderRadius: '6px', marginBottom: '20px' }}></div>
+                    <div className="skeleton-pulse" style={{ height: '50px', width: '30%', backgroundColor: 'rgba(23, 23, 21, 0.1)', borderRadius: '6px', marginBottom: '20px' }}></div>
                     <div className="skeleton-pulse" style={{ height: '350px', width: '100%', backgroundColor: 'rgba(100, 116, 139, 0.05)', borderRadius: '16px', marginBottom: '40px' }}></div>
                     <div className="skeleton-pulse" style={{ height: '150px', width: '100%', backgroundColor: 'rgba(0, 0, 0, 0.05)', borderRadius: '16px' }}></div>
                 </div>
@@ -142,7 +142,7 @@ const DepartmentDetails = () => {
                     {/* BACK BUTTON */}
                     <div style={{ marginBottom: '30px' }}>
                         <button 
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-primary)] text-[var(--text-main)] hover:border-[#3B1021] hover:text-[#3B1021] text-sm font-semibold transition-all shadow-sm"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--surface-primary)] text-[var(--text-main)] hover:border-[#171715] hover:text-[#171715] text-sm font-semibold transition-all shadow-sm"
                             onClick={() => navigate('/services')}
                         >
                             <ArrowLeft size={16} /> Back to Services
@@ -156,11 +156,11 @@ const DepartmentDetails = () => {
                         marginBottom: '50px', 
                         position: 'relative', 
                         overflow: 'hidden',
-                        border: '1px solid rgba(59, 16, 33, 0.12)',
+                        border: '1px solid rgba(23, 23, 21, 0.12)',
                         background: 'var(--bg-panel)',
-                        boxShadow: '0 10px 40px -10px rgba(59, 16, 33, 0.08)'
+                        boxShadow: '0 10px 40px -10px rgba(23, 23, 21, 0.08)'
                     }}>
-                        <div style={{ position: 'absolute', top: '-100px', right: '-100px', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(59, 16, 33, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }}></div>
+                        <div style={{ position: 'absolute', top: '-100px', right: '-100px', width: '300px', height: '300px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(23, 23, 21, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }}></div>
                         <div style={{ position: 'absolute', bottom: '-80px', left: '-80px', width: '250px', height: '250px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(100, 116, 139, 0.05) 0%, transparent 70%)', pointerEvents: 'none' }}></div>
                         
                         <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '800px', margin: 0 }}>{department.about}</p>
@@ -172,7 +172,7 @@ const DepartmentDetails = () => {
                     <p style={{ color: 'var(--text-muted)', marginBottom: '30px', fontSize: '0.95rem' }}>Specialized educational subsets and hands-on modules in this track</p>
                     
                     {domains.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(59, 16, 33, 0.1)' }}>
+                        <div className="glass-panel" style={{ padding: '30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(23, 23, 21, 0.1)' }}>
                             <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 600 }}>Content will be updated soon</p>
                         </div>
                     ) : (
@@ -181,7 +181,7 @@ const DepartmentDetails = () => {
                                 <div key={idx} className="glass-panel tilt-card" style={{ 
                                     padding: '30px', 
                                     borderRadius: '16px', 
-                                    border: '1px solid rgba(59, 16, 33, 0.08)', 
+                                    border: '1px solid rgba(23, 23, 21, 0.08)', 
                                     background: 'var(--bg-panel)',
                                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.02)',
                                     display: 'flex',
@@ -213,7 +213,7 @@ const DepartmentDetails = () => {
                         
                         {/* Category Filter Pills (Bonus UX) */}
                         {events.length > 0 && (
-                            <div style={{ display: 'flex', gap: '8px', background: 'var(--bg-panel)', border: '1px solid rgba(59, 16, 33, 0.08)', padding: '5px', borderRadius: '30px', flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', gap: '8px', background: 'var(--bg-panel)', border: '1px solid rgba(23, 23, 21, 0.08)', padding: '5px', borderRadius: '30px', flexWrap: 'wrap' }}>
                                 {['All', 'Hackathon', 'Workshop', 'Webinar'].map(cat => (
                                     <button 
                                         key={cat}
@@ -226,7 +226,7 @@ const DepartmentDetails = () => {
                                             fontWeight: 600, 
                                             cursor: 'pointer',
                                             transition: '0.3s',
-                                            background: selectedCategory === cat ? '#3B1021' : 'transparent',
+                                            background: selectedCategory === cat ? '#171715' : 'transparent',
                                             color: selectedCategory === cat ? 'white' : 'var(--text-muted)'
                                         }}
                                     >
@@ -238,8 +238,8 @@ const DepartmentDetails = () => {
                     </div>
 
                     {filteredEvents.length === 0 ? (
-                        <div className="glass-panel" style={{ padding: '40px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(59, 16, 33, 0.1)' }}>
-                            <Calendar size={32} className="text-[#3B1021] mx-auto mb-2 opacity-50" />
+                        <div className="glass-panel" style={{ padding: '40px 30px', textAlign: 'center', borderRadius: '16px', border: '1px solid rgba(23, 23, 21, 0.1)' }}>
+                            <Calendar size={32} className="text-[#171715] mx-auto mb-2 opacity-50" />
                             <p style={{ color: 'var(--text-muted)', margin: 0, fontWeight: 600 }}>No active programs available</p>
                         </div>
                     ) : (
@@ -273,7 +273,7 @@ const DepartmentDetails = () => {
                                                 background: 'var(--bg-panel)', 
                                                 borderRadius: '16px', 
                                                 overflow: 'hidden', 
-                                                border: '1px solid rgba(59, 16, 33, 0.12)',
+                                                border: '1px solid rgba(23, 23, 21, 0.12)',
                                                 boxShadow: '0 8px 30px rgba(0, 0, 0, 0.05)',
                                                 display: 'flex',
                                                 flexDirection: 'column',
@@ -294,7 +294,7 @@ const DepartmentDetails = () => {
                                                     }}
                                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                                 />
-                                                <div style={{ position: 'absolute', top: '15px', right: '15px', background: '#3B1021', color: 'white', fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                                                <div style={{ position: 'absolute', top: '15px', right: '15px', background: '#171715', color: 'white', fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                                                     {event.category}
                                                 </div>
                                             </div>
@@ -363,7 +363,7 @@ const DepartmentDetails = () => {
                     <div className="glass-panel" style={{ 
                         padding: '35px 30px', 
                         borderRadius: '16px', 
-                        border: '1px solid rgba(59, 16, 33, 0.08)', 
+                        border: '1px solid rgba(23, 23, 21, 0.08)', 
                         background: 'var(--bg-panel)',
                         boxShadow: '0 4px 25px rgba(0, 0, 0, 0.05)',
                         minHeight: '120px'

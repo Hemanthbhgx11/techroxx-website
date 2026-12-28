@@ -15,7 +15,7 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
           justifyContent: 'center',
           minHeight: '75vh',
           background: 'var(--bg-secondary, #EDE0D8)',
-          color: 'var(--text-main, #1A0E14)',
+          color: 'var(--text-main, #171715)',
           fontFamily: 'Montserrat, sans-serif',
         }}
       >
@@ -24,8 +24,8 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
             style={{
               width: '40px',
               height: '40px',
-              border: '3px solid rgba(59, 16, 33, 0.12)',
-              borderTopColor: 'var(--burgundy-primary, #3B1021)',
+              border: '3px solid rgba(23, 23, 21, 0.12)',
+              borderTopColor: 'var(--burgundy-primary, #171715)',
               borderRadius: '50%',
               animation: 'spin 0.8s linear infinite',
               margin: '0 auto 16px',
@@ -36,7 +36,7 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
               letterSpacing: '1.5px',
               fontSize: '11px',
               fontWeight: 700,
-              color: 'var(--text-muted, #6B5B53)',
+              color: 'var(--text-muted, #66645e)',
               textTransform: 'uppercase',
             }}
           >

@@ -89,7 +89,7 @@ const Signup = () => {
         {/* Header */}
         <div className="apple-auth-header">
           <Link to="/" className="apple-logo-badge">
-            <img src={logo} alt="Techroxx" className="apple-logo-img" />
+            <img src={logo} alt="Tech Roxx" className="apple-logo-img" />
             <span className="apple-logo-title">TECH ROXX</span>
           </Link>
 

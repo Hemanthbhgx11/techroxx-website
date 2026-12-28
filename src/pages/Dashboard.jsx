@@ -38,11 +38,11 @@ import { loadGlobalData } from '../utils/dataLoader';
 const defaultFeed = [
   {
     id: 'post-1',
-    authorName: 'Techroxx Leadership',
+    authorName: 'Tech Roxx Leadership',
     authorRole: 'SUPER_ADMIN',
-    title: 'Techroxx AI Ecosystem & 2026 Curriculum Architecture',
+    title: 'Tech Roxx AI Ecosystem & 2026 Curriculum Architecture',
     content:
-      'Welcome to the official Techroxx Developer Community. Our 3-tier backend architecture with Supabase PostgreSQL and Argon2id session security is now active. Explore the Learning Vault and upcoming Hackathons directly from your navigation panel.',
+      'Welcome to the official Tech Roxx Developer Community. Our 3-tier backend architecture with Supabase PostgreSQL and Argon2id session security is now active. Explore the Learning Vault and upcoming Hackathons directly from your navigation panel.',
     category: 'OFFICIAL ANNOUNCEMENT',
     isPinned: true,
     likesCount: 42,
@@ -115,18 +115,18 @@ const Dashboard = () => {
 <head>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #FAF7F5; padding: 30px; text-align: center; }
-    h1 { color: #3B1021; margin-bottom: 8px; font-weight: 800; }
-    p { color: #6B5B53; font-size: 15px; }
-    .card { background: #FFFFFF; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(59, 16, 33, 0.06); max-width: 400px; margin: 20px auto; border: 1px solid rgba(200, 184, 173, 0.5); }
-    button { background: #3B1021; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    button:hover { background: #521830; }
+    h1 { color: #171715; margin-bottom: 8px; font-weight: 800; }
+    p { color: #66645e; font-size: 15px; }
+    .card { background: #FFFFFF; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(23, 23, 21, 0.06); max-width: 400px; margin: 20px auto; border: 1px solid rgba(200, 184, 173, 0.5); }
+    button { background: #171715; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    button:hover { background: #ff4b23; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Techroxx Sandbox</h1>
+    <h1>Tech Roxx Sandbox</h1>
     <p>Live interactive code execution inside your workspace dashboard.</p>
-    <button onclick="alert('Hello from Techroxx Interactive Code!')">Click to Test</button>
+    <button onclick="alert('Hello from Tech Roxx Interactive Code!')">Click to Test</button>
   </div>
 </body>
 </html>`,
@@ -176,7 +176,7 @@ const Dashboard = () => {
           setEventsList([
             {
               slug: 'techroxx-ai-hackathon-2026',
-              title: 'Techroxx AI Hackathon 2026',
+              title: 'Tech Roxx AI Hackathon 2026',
               date: '2026-12-15',
               location: 'Virtual / Hyderabad',
               category: 'Hackathon',
@@ -197,7 +197,7 @@ const Dashboard = () => {
         setEventsList([
           {
             slug: 'techroxx-ai-hackathon-2026',
-            title: 'Techroxx AI Hackathon 2026',
+            title: 'Tech Roxx AI Hackathon 2026',
             date: '2026-12-15',
             location: 'Virtual / Hyderabad',
             category: 'Hackathon',
@@ -292,7 +292,7 @@ const Dashboard = () => {
 
     const postObj = {
       id: 'post-' + Date.now(),
-      authorName: user?.role === 'SUPER_ADMIN' ? 'Techroxx Leadership' : 'Techroxx Admin',
+      authorName: user?.role === 'SUPER_ADMIN' ? 'Tech Roxx Leadership' : 'Tech Roxx Admin',
       authorRole: user?.role || 'ADMIN',
       title: newPost.title,
       content: newPost.content,
@@ -353,7 +353,7 @@ const Dashboard = () => {
       <aside className="apple-dash-sidebar">
         <div className="apple-sidebar-top">
           <Link to="/" className="apple-brand-box">
-            <img src={logo} alt="Techroxx logo" className="apple-brand-img" />
+            <img src={logo} alt="Tech Roxx logo" className="apple-brand-img" />
             <div>
               <span className="apple-brand-name">TECH ROXX</span>
               <span className="apple-brand-ver">WORKSPACE</span>
@@ -467,7 +467,7 @@ const Dashboard = () => {
             <div className="apple-banner-card">
               <div className="apple-banner-tag">
                 <Sparkles size={13} />
-                <span>TECHROXX CLOUD ECOSYSTEM</span>
+                <span>TECH ROXX CLOUD ECOSYSTEM</span>
               </div>
               <h1 className="apple-banner-title">
                 Welcome back, {user?.firstName || 'Developer'}
@@ -572,7 +572,7 @@ const Dashboard = () => {
           <div className="apple-pane">
             <div className="apple-channel-header">
               <div>
-                <h1 className="apple-channel-title">Techroxx Community Channel</h1>
+                <h1 className="apple-channel-title">Tech Roxx Community Channel</h1>
                 <p className="apple-channel-desc">
                   Official announcements from leadership. Engage in live discussions, share insights, and collaborate.
                 </p>
@@ -592,7 +592,7 @@ const Dashboard = () => {
                     <span>ADMIN BROADCAST COMPOSER</span>
                   </div>
                   <span className="apple-composer-hint">
-                    Posts created here broadcast to all Techroxx members.
+                    Posts created here broadcast to all Tech Roxx members.
                   </span>
                 </div>
                 <form onSubmit={handleCreatePost} className="apple-composer-form">
@@ -1058,7 +1058,7 @@ const Dashboard = () => {
           display: flex;
           min-height: 100vh;
           background: #F9F6F3;
-          color: #1A0E14;
+          color: #171715;
           font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
@@ -1098,20 +1098,20 @@ const Dashboard = () => {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          border: 1.5px solid rgba(59, 16, 33, 0.15);
+          border: 1.5px solid rgba(23, 23, 21, 0.15);
         }
 
         .apple-brand-name {
           font-size: 15px;
           font-weight: 800;
           letter-spacing: 1px;
-          color: #3B1021;
+          color: #171715;
           display: block;
         }
 
         .apple-brand-ver {
           font-size: 9.5px;
-          color: #6B5B53;
+          color: #66645e;
           letter-spacing: 1.2px;
           font-weight: 700;
         }
@@ -1139,7 +1139,7 @@ const Dashboard = () => {
           border-radius: 12px;
           background: transparent;
           border: 1px solid transparent;
-          color: #6B5B53;
+          color: #66645e;
           font-family: inherit;
           font-size: 13px;
           font-weight: 700;
@@ -1153,13 +1153,13 @@ const Dashboard = () => {
 
         .apple-nav-item:hover {
           background: #F5EDE7;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-nav-item.active {
-          background: #3B1021;
+          background: #171715;
           color: #ffffff !important;
-          box-shadow: 0 4px 12px rgba(59, 16, 33, 0.2);
+          box-shadow: 0 4px 12px rgba(23, 23, 21, 0.2);
         }
 
         .apple-badge-live {
@@ -1175,8 +1175,8 @@ const Dashboard = () => {
 
         .apple-admin-item {
           margin-top: 10px;
-          border-color: rgba(59, 16, 33, 0.15);
-          background: #F4EFF2;
+          border-color: rgba(23, 23, 21, 0.15);
+          background: #efeee9;
         }
 
         .apple-sidebar-footer {
@@ -1198,7 +1198,7 @@ const Dashboard = () => {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          background: #3B1021;
+          background: #171715;
           color: #ffffff;
           display: flex;
           align-items: center;
@@ -1216,7 +1216,7 @@ const Dashboard = () => {
         .apple-user-title {
           font-size: 13px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1239,8 +1239,8 @@ const Dashboard = () => {
         }
 
         .role-user {
-          background: #F4EFF2;
-          color: #521830;
+          background: #efeee9;
+          color: #ff4b23;
         }
 
         .apple-logout-action {
@@ -1302,7 +1302,7 @@ const Dashboard = () => {
         .apple-search-input {
           background: transparent;
           border: none;
-          color: #1A0E14;
+          color: #171715;
           font-size: 12.5px;
           font-family: inherit;
           width: 100%;
@@ -1313,7 +1313,7 @@ const Dashboard = () => {
         }
 
         .apple-search-icon {
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-topbar-right {
@@ -1347,11 +1347,11 @@ const Dashboard = () => {
           gap: 6px;
           font-size: 11.5px;
           font-weight: 700;
-          color: #3B1021;
+          color: #171715;
           text-decoration: none;
           padding: 6px 12px;
           border-radius: 8px;
-          background: #F4EFF2;
+          background: #efeee9;
           transition: all 0.2s ease;
         }
 
@@ -1373,7 +1373,7 @@ const Dashboard = () => {
           border-radius: 20px;
           padding: 34px 32px;
           margin-bottom: 26px;
-          box-shadow: 0 4px 20px rgba(59, 16, 33, 0.04);
+          box-shadow: 0 4px 20px rgba(23, 23, 21, 0.04);
         }
 
         .apple-banner-tag {
@@ -1383,8 +1383,8 @@ const Dashboard = () => {
           font-size: 10.5px;
           font-weight: 800;
           letter-spacing: 1.2px;
-          color: #3B1021;
-          background: #F4EFF2;
+          color: #171715;
+          background: #efeee9;
           padding: 4px 10px;
           border-radius: 20px;
           margin-bottom: 10px;
@@ -1393,14 +1393,14 @@ const Dashboard = () => {
         .apple-banner-title {
           font-size: 26px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin: 0 0 8px;
           letter-spacing: -0.4px;
         }
 
         .apple-banner-desc {
           font-size: 13.5px;
-          color: #6B5B53;
+          color: #66645e;
           max-width: 600px;
           line-height: 1.5;
           margin-bottom: 22px;
@@ -1416,7 +1416,7 @@ const Dashboard = () => {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: #3B1021;
+          background: #171715;
           color: #ffffff;
           padding: 10px 18px;
           border-radius: 10px;
@@ -1427,11 +1427,11 @@ const Dashboard = () => {
           cursor: pointer;
           font-family: inherit;
           transition: all 0.2s ease;
-          box-shadow: 0 2px 8px rgba(59, 16, 33, 0.2);
+          box-shadow: 0 2px 8px rgba(23, 23, 21, 0.2);
         }
 
         .apple-btn-solid:hover {
-          background: #521830;
+          background: #ff4b23;
           transform: translateY(-1px);
         }
 
@@ -1441,7 +1441,7 @@ const Dashboard = () => {
           gap: 8px;
           background: #F5EDE7;
           border: 1px solid rgba(200, 184, 173, 0.6);
-          color: #1A0E14;
+          color: #171715;
           padding: 10px 18px;
           border-radius: 10px;
           font-size: 12.5px;
@@ -1468,7 +1468,7 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.45);
           border-radius: 16px;
           padding: 20px;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.03);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.03);
         }
 
         .apple-metric-top {
@@ -1480,7 +1480,7 @@ const Dashboard = () => {
 
         .apple-metric-heading {
           font-size: 11.5px;
-          color: #6B5B53;
+          color: #66645e;
           font-weight: 700;
           letter-spacing: 0.3px;
         }
@@ -1488,20 +1488,20 @@ const Dashboard = () => {
         .apple-metric-num {
           font-size: 21px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin-bottom: 4px;
         }
 
         .apple-metric-foot {
           font-size: 11px;
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-section-header {
           font-size: 17px;
           font-weight: 800;
           margin-bottom: 16px;
-          color: #1A0E14;
+          color: #171715;
         }
 
         /* PORTALS */
@@ -1522,13 +1522,13 @@ const Dashboard = () => {
           text-decoration: none;
           color: inherit;
           transition: all 0.2s ease;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.02);
         }
 
         .apple-portal-card:hover {
-          border-color: #3B1021;
+          border-color: #171715;
           transform: translateY(-2px);
-          box-shadow: 0 8px 22px rgba(59, 16, 33, 0.06);
+          box-shadow: 0 8px 22px rgba(23, 23, 21, 0.06);
         }
 
         .apple-portal-icon {
@@ -1539,27 +1539,27 @@ const Dashboard = () => {
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          background: #F4EFF2;
-          color: #3B1021;
+          background: #efeee9;
+          color: #171715;
         }
 
         .apple-portal-details h3 {
           margin: 0 0 3px;
           font-size: 14px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-portal-details p {
           margin: 0;
           font-size: 12px;
-          color: #6B5B53;
+          color: #66645e;
           line-height: 1.4;
         }
 
         .apple-chevron {
           margin-left: auto;
-          color: #6B5B53;
+          color: #66645e;
           flex-shrink: 0;
         }
 
@@ -1577,12 +1577,12 @@ const Dashboard = () => {
           font-size: 22px;
           font-weight: 800;
           margin: 0 0 4px;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-channel-desc {
           font-size: 12.5px;
-          color: #6B5B53;
+          color: #66645e;
           margin: 0;
         }
 
@@ -1608,11 +1608,11 @@ const Dashboard = () => {
         /* COMPOSER */
         .apple-composer-box {
           background: #FFFFFF;
-          border: 1px solid rgba(59, 16, 33, 0.2);
+          border: 1px solid rgba(23, 23, 21, 0.2);
           border-radius: 18px;
           padding: 22px;
           margin-bottom: 24px;
-          box-shadow: 0 3px 15px rgba(59, 16, 33, 0.04);
+          box-shadow: 0 3px 15px rgba(23, 23, 21, 0.04);
         }
 
         .apple-composer-top {
@@ -1629,12 +1629,12 @@ const Dashboard = () => {
           font-size: 11px;
           font-weight: 800;
           letter-spacing: 0.8px;
-          color: #3B1021;
+          color: #171715;
         }
 
         .apple-composer-hint {
           font-size: 11px;
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-composer-form {
@@ -1648,7 +1648,7 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.5);
           border-radius: 10px;
           padding: 10px 14px;
-          color: #1A0E14;
+          color: #171715;
           font-size: 13.5px;
           font-weight: 600;
           font-family: inherit;
@@ -1659,7 +1659,7 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.5);
           border-radius: 10px;
           padding: 11px 14px;
-          color: #1A0E14;
+          color: #171715;
           font-size: 13px;
           font-family: inherit;
           resize: vertical;
@@ -1683,7 +1683,7 @@ const Dashboard = () => {
           background: #F5EDE7;
           border: 1px solid rgba(200, 184, 173, 0.5);
           border-radius: 8px;
-          color: #1A0E14;
+          color: #171715;
           padding: 6px 12px;
           font-size: 11.5px;
           font-family: inherit;
@@ -1695,7 +1695,7 @@ const Dashboard = () => {
           align-items: center;
           gap: 5px;
           font-size: 11.5px;
-          color: #6B5B53;
+          color: #66645e;
           font-weight: 600;
           cursor: pointer;
         }
@@ -1704,7 +1704,7 @@ const Dashboard = () => {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          background: #3B1021;
+          background: #171715;
           border: none;
           color: #ffffff;
           padding: 8px 16px;
@@ -1717,7 +1717,7 @@ const Dashboard = () => {
         }
 
         .apple-btn-publish:hover {
-          background: #521830;
+          background: #ff4b23;
         }
 
         /* FEED LIST */
@@ -1732,11 +1732,11 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.45);
           border-radius: 18px;
           padding: 22px;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.02);
         }
 
         .is-pinned {
-          border-color: rgba(59, 16, 33, 0.35);
+          border-color: rgba(23, 23, 21, 0.35);
           background: #FAF7F5;
         }
 
@@ -1747,7 +1747,7 @@ const Dashboard = () => {
           font-size: 10px;
           font-weight: 800;
           letter-spacing: 0.8px;
-          color: #3B1021;
+          color: #171715;
           margin-bottom: 10px;
         }
 
@@ -1762,7 +1762,7 @@ const Dashboard = () => {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          background: #3B1021;
+          background: #171715;
           color: #ffffff;
           display: flex;
           align-items: center;
@@ -1781,15 +1781,15 @@ const Dashboard = () => {
         .apple-author-name {
           font-size: 13.5px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-verified-pill {
           display: inline-flex;
           align-items: center;
           gap: 3px;
-          background: #F4EFF2;
-          color: #521830;
+          background: #efeee9;
+          color: #ff4b23;
           font-size: 9px;
           font-weight: 800;
           padding: 2px 5px;
@@ -1801,7 +1801,7 @@ const Dashboard = () => {
           padding: 2px 7px;
           border-radius: 4px;
           background: #EDE0D8;
-          color: #6B5B53;
+          color: #66645e;
           font-weight: 600;
         }
 
@@ -1810,19 +1810,19 @@ const Dashboard = () => {
           align-items: center;
           gap: 4px;
           font-size: 11px;
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-post-heading {
           font-size: 16px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin: 0 0 8px;
         }
 
         .apple-post-text {
           font-size: 13px;
-          color: #6B5B53;
+          color: #66645e;
           line-height: 1.5;
           margin: 0 0 14px;
         }
@@ -1842,7 +1842,7 @@ const Dashboard = () => {
           gap: 5px;
           background: transparent;
           border: none;
-          color: #6B5B53;
+          color: #66645e;
           font-size: 12px;
           font-weight: 700;
           font-family: inherit;
@@ -1851,7 +1851,7 @@ const Dashboard = () => {
         }
 
         .apple-action-btn:hover {
-          color: #3B1021;
+          color: #171715;
         }
 
         /* THREAD BOX */
@@ -1875,7 +1875,7 @@ const Dashboard = () => {
           width: 26px;
           height: 26px;
           border-radius: 50%;
-          background: #521830;
+          background: #ff4b23;
           color: #ffffff;
           display: flex;
           align-items: center;
@@ -1903,17 +1903,17 @@ const Dashboard = () => {
         .apple-comment-name {
           font-size: 11.5px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-comment-time {
           font-size: 9.5px;
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-comment-body {
           font-size: 12px;
-          color: #1A0E14;
+          color: #171715;
           margin: 0;
           line-height: 1.4;
         }
@@ -1931,18 +1931,18 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.5);
           border-radius: 8px;
           padding: 8px 12px;
-          color: #1A0E14;
+          color: #171715;
           font-size: 12px;
           font-family: inherit;
         }
 
         .apple-reply-input:focus {
           outline: none;
-          border-color: #3B1021;
+          border-color: #171715;
         }
 
         .apple-reply-send {
-          background: #3B1021;
+          background: #171715;
           border: none;
           color: #ffffff;
           width: 32px;
@@ -1969,19 +1969,19 @@ const Dashboard = () => {
           padding: 20px;
           cursor: pointer;
           transition: all 0.2s ease;
-          box-shadow: 0 2px 8px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 8px rgba(23, 23, 21, 0.02);
         }
 
         .apple-course-card:hover {
-          border-color: #3B1021;
+          border-color: #171715;
           transform: translateY(-2px);
-          box-shadow: 0 8px 20px rgba(59, 16, 33, 0.06);
+          box-shadow: 0 8px 20px rgba(23, 23, 21, 0.06);
         }
 
         .course-selected {
-          border-color: #3B1021;
+          border-color: #171715;
           background: #FAF7F5;
-          box-shadow: 0 4px 14px rgba(59, 16, 33, 0.1);
+          box-shadow: 0 4px 14px rgba(23, 23, 21, 0.1);
         }
 
         .apple-course-top {
@@ -1996,28 +1996,28 @@ const Dashboard = () => {
           font-weight: 800;
           letter-spacing: 0.8px;
           text-transform: uppercase;
-          color: #521830;
-          background: #F4EFF2;
+          color: #ff4b23;
+          background: #efeee9;
           padding: 3px 8px;
           border-radius: 6px;
         }
 
         .apple-course-chapters-badge {
           font-size: 11px;
-          color: #6B5B53;
+          color: #66645e;
           font-weight: 600;
         }
 
         .apple-course-title {
           font-size: 16px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin: 0 0 6px;
         }
 
         .apple-course-desc {
           font-size: 12.5px;
-          color: #6B5B53;
+          color: #66645e;
           line-height: 1.4;
           margin: 0 0 14px;
         }
@@ -2032,7 +2032,7 @@ const Dashboard = () => {
 
         .apple-course-tag {
           font-size: 11px;
-          color: #3B1021;
+          color: #171715;
           font-weight: 700;
         }
 
@@ -2043,7 +2043,7 @@ const Dashboard = () => {
           border-radius: 18px;
           padding: 24px;
           margin-top: 16px;
-          box-shadow: 0 3px 15px rgba(59, 16, 33, 0.03);
+          box-shadow: 0 3px 15px rgba(23, 23, 21, 0.03);
         }
 
         .apple-syllabus-header {
@@ -2058,7 +2058,7 @@ const Dashboard = () => {
         .apple-syllabus-title {
           font-size: 19px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin: 4px 0 0;
         }
 
@@ -2081,7 +2081,7 @@ const Dashboard = () => {
         .apple-chapter-idx {
           font-size: 13px;
           font-weight: 800;
-          color: #3B1021;
+          color: #171715;
           font-family: monospace;
         }
 
@@ -2095,7 +2095,7 @@ const Dashboard = () => {
         .apple-chapter-name {
           font-size: 13.5px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-chapter-diff {
@@ -2110,7 +2110,7 @@ const Dashboard = () => {
         .apple-btn-small {
           background: #FFFFFF;
           border: 1px solid rgba(200, 184, 173, 0.5);
-          color: #3B1021;
+          color: #171715;
           padding: 6px 12px;
           border-radius: 8px;
           font-size: 11.5px;
@@ -2120,8 +2120,8 @@ const Dashboard = () => {
         }
 
         .apple-btn-small:hover {
-          background: #F4EFF2;
-          border-color: #3B1021;
+          background: #efeee9;
+          border-color: #171715;
         }
 
         /* EVENTS TAB STYLES */
@@ -2133,7 +2133,7 @@ const Dashboard = () => {
         .apple-filter-btn {
           background: #FFFFFF;
           border: 1px solid rgba(200, 184, 173, 0.5);
-          color: #6B5B53;
+          color: #66645e;
           padding: 6px 14px;
           border-radius: 20px;
           font-size: 12px;
@@ -2144,9 +2144,9 @@ const Dashboard = () => {
         }
 
         .apple-filter-btn.active {
-          background: #3B1021;
+          background: #171715;
           color: #ffffff;
-          border-color: #3B1021;
+          border-color: #171715;
         }
 
         .apple-events-grid {
@@ -2160,7 +2160,7 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.45);
           border-radius: 18px;
           padding: 22px;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.02);
           display: flex;
           flex-direction: column;
         }
@@ -2177,8 +2177,8 @@ const Dashboard = () => {
           font-weight: 800;
           letter-spacing: 0.8px;
           text-transform: uppercase;
-          color: #3B1021;
-          background: #F4EFF2;
+          color: #171715;
+          background: #efeee9;
           padding: 3px 8px;
           border-radius: 6px;
         }
@@ -2188,20 +2188,20 @@ const Dashboard = () => {
           align-items: center;
           gap: 4px;
           font-size: 11.5px;
-          color: #6B5B53;
+          color: #66645e;
           font-weight: 600;
         }
 
         .apple-event-title {
           font-size: 16.5px;
           font-weight: 800;
-          color: #1A0E14;
+          color: #171715;
           margin: 0 0 8px;
         }
 
         .apple-event-desc {
           font-size: 12.5px;
-          color: #6B5B53;
+          color: #66645e;
           line-height: 1.4;
           margin: 0 0 16px;
           flex: 1;
@@ -2219,7 +2219,7 @@ const Dashboard = () => {
           align-items: center;
           gap: 4px;
           font-size: 11.5px;
-          color: #6B5B53;
+          color: #66645e;
         }
 
         .apple-ticket-btn {
@@ -2235,13 +2235,13 @@ const Dashboard = () => {
           cursor: pointer;
           font-family: inherit;
           transition: all 0.2s ease;
-          background: #3B1021;
+          background: #171715;
           color: #ffffff;
           border: none;
         }
 
         .apple-ticket-btn:hover {
-          background: #521830;
+          background: #ff4b23;
         }
 
         .ticket-registered {
@@ -2266,7 +2266,7 @@ const Dashboard = () => {
           display: flex;
           flex-direction: column;
           overflow: hidden;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.02);
         }
 
         .apple-pane-label {
@@ -2278,7 +2278,7 @@ const Dashboard = () => {
           gap: 8px;
           font-size: 12px;
           font-weight: 700;
-          color: #3B1021;
+          color: #171715;
         }
 
         .apple-code-textarea {
@@ -2289,7 +2289,7 @@ const Dashboard = () => {
           background: #FAF7F5;
           font-family: 'Fira Code', 'Courier New', monospace;
           font-size: 12.5px;
-          color: #1A0E14;
+          color: #171715;
           resize: none;
           box-sizing: border-box;
           line-height: 1.5;
@@ -2322,7 +2322,7 @@ const Dashboard = () => {
           width: 44px;
           height: 44px;
           border-radius: 12px;
-          background: #F4EFF2;
+          background: #efeee9;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -2333,12 +2333,12 @@ const Dashboard = () => {
           font-size: 20px;
           font-weight: 800;
           margin: 0 0 3px;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-admin-sub {
           font-size: 12px;
-          color: #6B5B53;
+          color: #66645e;
           margin: 0;
           line-height: 1.4;
         }
@@ -2348,7 +2348,7 @@ const Dashboard = () => {
           border: 1px solid rgba(200, 184, 173, 0.45);
           border-radius: 16px;
           overflow: hidden;
-          box-shadow: 0 2px 10px rgba(59, 16, 33, 0.02);
+          box-shadow: 0 2px 10px rgba(23, 23, 21, 0.02);
         }
 
         .apple-table-title-bar {
@@ -2359,7 +2359,7 @@ const Dashboard = () => {
           gap: 8px;
           font-size: 13px;
           font-weight: 700;
-          color: #1A0E14;
+          color: #171715;
         }
 
         .apple-data-table {
@@ -2373,7 +2373,7 @@ const Dashboard = () => {
           padding: 11px 18px;
           font-size: 11px;
           font-weight: 700;
-          color: #6B5B53;
+          color: #66645e;
           text-transform: uppercase;
           letter-spacing: 0.5px;
         }
@@ -2382,12 +2382,12 @@ const Dashboard = () => {
           padding: 13px 18px;
           font-size: 12.5px;
           border-top: 1px solid rgba(200, 184, 173, 0.25);
-          color: #1A0E14;
+          color: #171715;
         }
 
         .mono-cell {
           font-family: monospace;
-          color: #521830;
+          color: #ff4b23;
           font-weight: 600;
         }
 
